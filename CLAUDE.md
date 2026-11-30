@@ -32,7 +32,10 @@ The net48 test targets build everywhere but run only on Windows (CI matrix).
 
 - Targets: libraries `netstandard2.0;net462;net48;net8.0`, tests `net8.0;net48`.
   No APIs beyond netstandard2.0 in library code; modern C# syntax is fine (LangVersion latest + PolySharp).
-- Public API changes only via `PublicAPI.Unshipped.txt`; no breaking changes.
+- Public API changes only via `PublicAPI.Unshipped.txt`; no breaking changes. Undeclared changes fail the
+  build (RS0016/RS0017). To declare new members:
+  `dotnet format analyzers <project>.csproj --diagnostics RS0016 --severity info`.
+  `PublicAPI.Shipped.txt` holds the API inherited from ZUGFeRD-csharp 18.0.1.
 - Keep type names such as `ZUGFeRDVersion`/`ZUGFeRDFormats` (they name the standard).
 - Every element: BT/BG reference in a comment, profile gate, element order per XSD.
 - Every change: reader + writer for each affected version, test with an official sample file,
