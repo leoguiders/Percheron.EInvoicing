@@ -1,0 +1,562 @@
+set,group,input,version,profile,format,validator,status,errors
+generate,generated,gen_Version20_BasicWL_CII,Version20,BasicWL,CII,,library-error,LIBRARY
+generate,generated,gen_Version20_BasicWL_UBL,Version20,BasicWL,UBL,,library-error,LIBRARY
+generate,generated,gen_Version20_Basic_UBL,Version20,Basic,UBL,,library-error,LIBRARY
+generate,generated,gen_Version20_Comfort_UBL,Version20,Comfort,UBL,,library-error,LIBRARY
+generate,generated,gen_Version20_Extended_UBL,Version20,Extended,UBL,,library-error,LIBRARY
+generate,generated,gen_Version20_Minimum_UBL,Version20,Minimum,UBL,,library-error,LIBRARY
+generate,generated,gen_Version20_XRechnung_CII,Version20,XRechnung,CII,,library-error,LIBRARY
+generate,generated,gen_Version20_XRechnung_UBL,Version20,XRechnung,UBL,,library-error,LIBRARY
+generate,generated,gen_Version23_BasicWL_CII,Version23,BasicWL,CII,,library-error,LIBRARY
+generate,generated,gen_Version23_BasicWL_UBL,Version23,BasicWL,UBL,,library-error,LIBRARY
+generate,generated,gen_Version23_Basic_UBL,Version23,Basic,UBL,,library-error,LIBRARY
+generate,generated,gen_Version23_Comfort_UBL,Version23,Comfort,UBL,,library-error,LIBRARY
+generate,generated,gen_Version23_Extended_UBL,Version23,Extended,UBL,,library-error,LIBRARY
+generate,generated,gen_Version23_Minimum_UBL,Version23,Minimum,UBL,,library-error,LIBRARY
+generate,generated,generate/gen_Version20_Basic_CII.xml,Version20,Basic,CII,mustang,invalid,CII-SR-465 XSD
+generate,generated,generate/gen_Version20_Comfort_CII.xml,Version20,Comfort,CII,mustang,invalid,CII-SR-465
+generate,generated,generate/gen_Version20_Extended_CII.xml,Version20,Extended,CII,mustang,invalid,CII-SR-465
+generate,generated,generate/gen_Version20_Minimum_CII.xml,Version20,Minimum,CII,mustang,invalid,XSD
+generate,generated,generate/gen_Version23_Basic_CII.xml,Version23,Basic,CII,mustang,valid,
+generate,generated,generate/gen_Version23_Comfort_CII.xml,Version23,Comfort,CII,mustang,invalid,CII-SR-465
+generate,generated,generate/gen_Version23_Extended_CII.xml,Version23,Extended,CII,mustang,invalid,CII-SR-465
+generate,generated,generate/gen_Version23_Minimum_CII.xml,Version23,Minimum,CII,mustang,invalid,XSD
+generate,generated,generate/gen_Version23_XRechnung_CII.xml,Version23,XRechnung,CII,kosit,invalid,
+generate,generated,generate/gen_Version23_XRechnung_UBL.xml,Version23,XRechnung,UBL,kosit,valid,
+generate,generated-pdf,generate/gen_Version23_Basic_CII.pdf,Version23,Basic,CII,mustang,valid,
+generate,generated-pdf,generate/gen_Version23_Comfort_CII.pdf,Version23,Comfort,CII,mustang,invalid,CII-SR-465
+generate,generated-pdf,generate/gen_Version23_Extended_CII.pdf,Version23,Extended,CII,mustang,invalid,CII-SR-465
+generate,generated-pdf,generate/gen_Version23_Minimum_CII.pdf,Version23,Minimum,CII,mustang,invalid,XSD
+generate,generated-pdf,generate/gen_Version23_XRechnung_CII.pdf,Version23,XRechnung,CII,mustang,valid,
+original,demodata,demodata/ZUGFeRD-invoice-1.0.xml,,,,mustang,valid,
+original,demodata,demodata/ZUGFeRD-invoice-pdflib.xml,,,,mustang,invalid,XSD
+original,demodata,demodata/pha2ma5v.vpc.xml,,,,mustang,invalid,XSD
+original,demodata,demodata/xRechnung/01.01a-INVOICE_ubl.xml,,,,kosit,no-scenario,
+original,demodata,demodata/xRechnung/maxRechnung_creditnote.xml,,,,kosit,valid,
+original,demodata,demodata/xRechnung/non_rsm_zugferd-invoice.xml,,,,mustang,invalid,FX-SCH-A-000704
+original,demodata,demodata/xRechnung/ubl-cn-br-de-17-test-557-code-326.xml,,,,kosit,invalid,BR-CL-01 UBL-SR-53
+original,demodata,demodata/xRechnung/ubl-cn-br-de-17-test-559-code-384.xml,,,,kosit,invalid,BR-CL-01 UBL-SR-53
+original,demodata,demodata/xRechnung/xRechnung CII - without qdt.xml,,,,kosit,no-scenario,
+original,demodata,demodata/xRechnung/xRechnung CII.xml,,,,kosit,no-scenario,
+original,demodata,demodata/xRechnung/xRechnung UBL.xml,,,,kosit,no-scenario,
+original,demodata,demodata/xRechnung/xRechnung with LineId.xml,,,,kosit,valid,
+original,demodata,demodata/xRechnung/xrechnung with trade line settlement data.xml,,,,kosit,no-scenario,
+original,demodata,demodata/xRechnung/xrechnung with trade line settlement empty.xml,,,,kosit,no-scenario,
+original,demodata,demodata/zugferd10/ZUGFeRD_1p0_BASIC_Einfach.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Einfach.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Rabatte.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd10/ZUGFeRD_1p0_EXTENDED_Warenrechnung.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd20/zugferd_2p0_BASIC_Einfach.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd20/zugferd_2p0_EN16931_OEPNV.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd20/zugferd_2p0_EXTENDED_Warenrechnung.xml,,,,mustang,invalid,FX-SCH-A-001084
+original,demodata,demodata/zugferd21/zugferd_2p1_BASIC-WL_Einfach-factur-x.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd21/zugferd_2p1_EREPORTING-factur-x.xml,,,,mustang,invalid,OTHER
+original,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml,,,,mustang,valid,
+original,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,,,,mustang,invalid,XSD
+original,demodata,demodata/zugferd22/zugferd_23_local_namespaces.xml,,,,mustang,invalid,BR-02 BR-03 BR-04 BR-05 BR-06 BR-07 BR-08 BR-09 BR-10 BR-11 BR-16 XSD
+original,demodata,demodata/zugferd22/zugferd_23_namespace.xml,,,,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R008 PEPPOL-EN16931-R110
+original,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,,,,mustang,invalid,FX-SCH-A-000704 FX-SCH-A-000973 FX-SCH-A-001137
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.01a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.02a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.04a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.05a-INVOICE_uncefact.xml,,,,kosit,valid,BR-CL-10 BR-CL-21
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/05.01a-INVOICE_ubl.xml,,,,kosit,valid,BR-CO-16
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.02a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.02a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.03a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.03a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.05a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.05a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.06a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.06a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.07a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.07a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.08a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.08a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.09a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.09a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.10a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.10a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.11a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.11a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.12a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.12a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.13a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.13a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.14a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.14a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.17a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.17a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.18a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.18a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.19a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.19a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.02a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.02a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.03a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.03a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_ubl.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_uncefact.xml,,,,kosit,valid,
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_ubl.xml,,,,kosit,valid,BR-CL-13
+original,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_uncefact.xml,,,,kosit,valid,BR-CL-13
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung.xml,,,,mustang,valid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,,,,kosit,no-scenario,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,,,,kosit,invalid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,,,,kosit,invalid,
+original,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,,,,kosit,invalid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron_Anlage_XML.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kleinunternehmer_ohne_USt_ID/EN16931_Kleinunternehmer_ohneUStId.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Photovoltaik/EN16931_Photovoltaik.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Herkunftsland Zolltarif-Nr_HS_UNSPSC_TST_eClass_STQ/Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3__.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4__.xml,,,,mustang,invalid,BR-S-05
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml,,,,mustang,valid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,,,,kosit,no-scenario,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,,,,kosit,invalid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,,,,kosit,invalid,
+original,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,,,,kosit,invalid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron_Anlage_XML_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kleinunternehmer_ohne_USt_ID/EN16931_Kleinunternehmer_ohneUStId_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Photovoltaik/EN16931_Photovoltaik_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr__fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Herkunftsland Zolltarif-Nr_HS_UNSPSC_TST_eClass_STQ/Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3___fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4___fx.pdf,,,,mustang,invalid,BR-S-05
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf,,,,mustang,valid,
+original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung_fx.pdf,,,,mustang,valid,
+roundtrip,demodata,demodata/ZUGFeRD-invoice-1.0.xml,Version1,Extended,CII,mustang,invalid,OTHER XSD
+roundtrip,demodata,demodata/ZUGFeRD-invoice-pdflib.xml,,,,,library-error,LIBRARY
+roundtrip,demodata,demodata/pha2ma5v.vpc.xml,,,,,library-error,LIBRARY
+roundtrip,demodata,demodata/xRechnung/01.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
+roundtrip,demodata,demodata/xRechnung/maxRechnung_creditnote.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,demodata,demodata/xRechnung/non_rsm_zugferd-invoice.xml,Version20,Extended,CII,mustang,valid,
+roundtrip,demodata,demodata/xRechnung/ubl-cn-br-de-17-test-557-code-326.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,demodata,demodata/xRechnung/ubl-cn-br-de-17-test-559-code-384.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,demodata,demodata/xRechnung/xRechnung CII - without qdt.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,demodata,demodata/xRechnung/xRechnung CII.xml,Version23,XRechnung1,CII,kosit,no-scenario,
+roundtrip,demodata,demodata/xRechnung/xRechnung UBL.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
+roundtrip,demodata,demodata/xRechnung/xRechnung with LineId.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,demodata,demodata/xRechnung/xrechnung with trade line settlement data.xml,Version23,XRechnung1,CII,kosit,no-scenario,
+roundtrip,demodata,demodata/xRechnung/xrechnung with trade line settlement empty.xml,Version23,XRechnung1,CII,kosit,no-scenario,
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_BASIC_Einfach.xml,Version1,Basic,CII,mustang,invalid,OTHER XSD
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Einfach.xml,Version1,Comfort,CII,mustang,invalid,XSD
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Rabatte.xml,Version1,Comfort,CII,mustang,invalid,OTHER XSD
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_EXTENDED_Warenrechnung.xml,Version1,Extended,CII,mustang,invalid,OTHER XSD
+roundtrip,demodata,demodata/zugferd20/zugferd_2p0_BASIC_Einfach.xml,Version20,Basic,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EXTENDED_Warenrechnung.xml,Version20,Extended,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC-WL_Einfach-factur-x.xml,,,,,library-error,LIBRARY
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EREPORTING-factur-x.xml,Version23,EReporting,CII,mustang,invalid,OTHER
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,demodata,demodata/zugferd22/zugferd_23_local_namespaces.xml,Version23,Extended,CII,mustang,invalid,BR-02 BR-03 BR-06 BR-07 BR-08 BR-09 BR-10 BR-11 BR-13 BR-14 BR-15 BR-16 BR-CO-18 BR-FXEXT-CO-13 BR-FXEXT-CO-15 BR-FXEXT-CO-16 FX-SCH-A-000041 FX-SCH-A-000043 FX-SCH-A-000044 FX-SCH-A-000173 FX-SCH-A-000265 XSD
+roundtrip,demodata,demodata/zugferd22/zugferd_23_namespace.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000704
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CL-23
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CL-23
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.05a-INVOICE_uncefact.xml,,,,,library-error,LIBRARY
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/05.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CO-16
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.02a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.03a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-DE-14 BR-O-05
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.06a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.06a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.07a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.07a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.08a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.08a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.09a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.09a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.10a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.10a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.11a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.11a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.12a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.12a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.13a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.13a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.14a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R008
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.14a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.17a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.17a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.18a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.18a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.19a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.19a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R042
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.02a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.03a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-DE-14 BR-O-05
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_uncefact.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut.xml,Version23,Comfort,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R008 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron_Anlage_XML.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kleinunternehmer_ohne_USt_ID/EN16931_Kleinunternehmer_ohneUStId.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Photovoltaik/EN16931_Photovoltaik.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung.xml,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Herkunftsland Zolltarif-Nr_HS_UNSPSC_TST_eClass_STQ/Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3__.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4__.xml,Version23,Extended,CII,mustang,invalid,BR-S-05 FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R008 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung_fx.pdf,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach_fx.pdf,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach_fx.pdf,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur_fx.pdf,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt_fx.pdf,Version23,Basic,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron_Anlage_XML_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kleinunternehmer_ohne_USt_ID/EN16931_Kleinunternehmer_ohneUStId_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Photovoltaik/EN16931_Photovoltaik_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung_fx.pdf,Version23,Comfort,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr__fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Herkunftsland Zolltarif-Nr_HS_UNSPSC_TST_eClass_STQ/Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3___fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4___fx.pdf,Version23,Extended,CII,mustang,invalid,BR-S-05 FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung_fx.pdf,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R008 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung_fx.pdf,Version23,XRechnung,CII,kosit,invalid,

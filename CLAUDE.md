@@ -17,7 +17,9 @@ Main consumers run on .NET Framework 4.8, so Framework compatibility is a hard r
 - `*.Test/` – MSTest projects.
 - `Percheron.EInvoicing.Excel*/` – currently broken upstream; not part of the solution.
 - `documentation/`, `demodata/` – vendored specifications and sample files (third-party terms, see NOTICE.txt).
-- `docs/` – user documentation.
+- `docs/` – user documentation; `docs/validation/` holds the validation baseline.
+- `tools/validation/` – validation baseline: pinned validators (`validators.json`), `fetch_validators.py`, `baseline.py`.
+- `tools/Percheron.EInvoicing.Baseline/` – console helper that writes library output for the baseline (not in the solution).
 
 ## Build and test
 
