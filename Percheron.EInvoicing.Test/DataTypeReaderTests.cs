@@ -108,11 +108,11 @@ namespace Percheron.EInvoicing.Test
 
         private DateTime? InvokeReadFormattedIssueDateTime(params object?[] methodParams)
         {
-            ArgumentNullException.ThrowIfNull(_DataTypeReader);
+            Assert.IsNotNull(_DataTypeReader);
 
             var method = _DataTypeReader.GetMethod("ReadFormattedIssueDateTime", BindingFlags.NonPublic | BindingFlags.Static);
 
-            ArgumentNullException.ThrowIfNull(method);
+            Assert.IsNotNull(method);
 
             return (DateTime?)method.Invoke(null, methodParams);
         }

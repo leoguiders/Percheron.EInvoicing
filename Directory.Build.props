@@ -1,0 +1,24 @@
+<Project>
+  <!--
+    Shared build settings for all projects in this repository.
+    Copyright 2026 The Percheron.EInvoicing contributors. Licensed under the Apache License, Version 2.0.
+  -->
+  <PropertyGroup>
+    <!-- Target frameworks: keep .NET Framework 4.6.2+ supported (see CLAUDE.md). -->
+    <PercheronLibraryTargetFrameworks>netstandard2.0;net462;net48;net8.0;net10.0</PercheronLibraryTargetFrameworks>
+    <PercheronTestTargetFrameworks>net8.0;net10.0</PercheronTestTargetFrameworks>
+    <!-- .NET Framework tests can only run on Windows; they still build elsewhere when requested explicitly. -->
+    <PercheronTestTargetFrameworks Condition="'$(OS)' == 'Windows_NT' Or '$(PercheronBuildNetFrameworkTests)' == 'true'">$(PercheronTestTargetFrameworks);net48</PercheronTestTargetFrameworks>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Modern C# syntax on all targets; PolySharp supplies the missing attribute types for older frameworks. -->
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Several tests open shared sample files exclusively (File.Open without FileShare),
+         so test runs for different target frameworks must not run in parallel. -->
+    <TestTfmsInParallel>false</TestTfmsInParallel>
+  </PropertyGroup>
+</Project>
