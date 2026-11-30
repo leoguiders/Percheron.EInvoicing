@@ -1,0 +1,89 @@
+# Validation baseline (2026-11-30)
+
+Starting point for Phase 2: how the library behaves against the official validators before any functional change.
+Base: `main` at `44d70e3`. Raw results per file: [baseline-results.csv](baseline-results.csv).
+
+## Setup
+
+| Tool | Version | Used for |
+|---|---|---|
+| KoSIT validator | 1.6.3 | UBL and XRechnung CII |
+| XRechnung configuration | 2026-08-31 (XRechnung 3.0.2) | rules for the KoSIT validator |
+| Mustang | 2.26.0 (rules `ZF_250`, i.e. ZUGFeRD 2.5) | other CII (ZUGFeRD/Factur-X) and PDF/A |
+| KoSIT XRechnung test suite | v2026-08-31 | 86 official XRechnung test invoices |
+
+Versions and checksums are pinned in [`tools/validation/validators.json`](../../tools/validation/validators.json).
+
+Three sets:
+
+- **original** – the official samples as published. Checks the corpus and the validators.
+- **roundtrip** – each sample loaded with `InvoiceDescriptor.Load` (or `InvoicePdfProcessor.LoadFromPdf`) and written again
+  with the detected version, profile and format.
+- **generate** – the unit-test invoice (`InvoiceProvider`) written for every version, profile and format.
+
+The key figure is the roundtrip of samples whose original is valid: every failure there is caused by the library.
+
+## Result
+
+| Corpus | Samples | Original valid | Roundtrip valid | Library error on load/save |
+|---|---:|---:|---:|---:|
+| ZUGFeRD 2.4 samples (XML) | 55 | 50 | **40 / 50** | 2 |
+| ZUGFeRD 2.4 samples (PDF) | 55 | 54 | **40 / 54** | 2 |
+| ZUGFeRD 2.3.3 samples (XML) | 39 | 35 | **30 / 35** | 2 |
+| KoSIT XRechnung test suite | 86 | 86 | **33 / 86** | 2 |
+| `demodata/` (legacy, own test files) | 31 | 14 | 7 / 14 | 1 |
+
+ZUGFeRD/Factur-X CII is mostly fine. XRechnung, especially UBL, is the weak spot: 53 of 86 official test invoices
+no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 wherever the XML is valid.
+
+## Findings (library)
+
+Ordered by number of affected samples. Each line is a candidate issue/PR.
+
+| # | Finding | Rule | Affected | Area |
+|---|---|---|---:|---|
+| 1 | CII writer omits the mandatory (possibly empty) `ram:ApplicableHeaderTradeDelivery` when there is no delivery data | XSD | 27 (20 XRechnung, 7 FeRD) | CII writer 2.3 |
+| 2 | UBL writer puts `cac:AddressLine` (BT-162/165) before `cbc:CityName`; the UBL schema expects it after `CountrySubentity` | XSD | 13 | UBL writer |
+| 3 | Absent optional code lists are read as enum value `0` and written back as `0`: `ReceivableSpecifiedTradeAccountingAccount/TypeCode`, `AdditionalDocumentReference/DocumentTypeCode` | FX-SCH-A-000949, UBL-SR-43 | 17 | readers (enum default) |
+| 4 | BASIC WL samples cannot be written: `UnsupportedException: Invalid profile used for ZUGFeRD 2.x invoice` | – | 6 (+ generated) | profile handling |
+| 5 | Empty elements written (e.g. `ram:Description`) | PEPPOL-EN16931-R008 | 5 | CII writer |
+| 6 | UBL `cac:CardAccount` without the mandatory `cbc:NetworkID` | XSD | 3 | UBL writer |
+| 7 | Unit codes: unknown code (e.g. `MTS`) is lost; sub-invoice lines without unit get `unitCode=""` | BR-CL-23 | 2 (37 lines) | code lists, UBL writer |
+| 8 | XRechnung extension and CVD documents are not recognised (`Unsupported profile for ZUGFeRD version 21`, `No ZUGFeRD invoice reader was able to parse this file`) | – | 2 (+1 demodata) | readers / format detection |
+| 9 | VAT category `O` (not subject to VAT): line VAT rate written, breakdown rate missing | BR-O-05, BR-DE-14 | 2 | UBL writer |
+| 10 | Single cases: tax representative (BR-18/BR-56), amount due (BR-CO-16), allowance percentage (PEPPOL-R042), `cbc:ItemClassificationCode` position (XSD) | various | 4 | UBL writer |
+
+Generated invoices (`InvoiceProvider`) additionally show:
+
+- **Profile gates for MINIMUM:** `ram:GlobalID` (2.3) and `ram:IncludedNote` (2.0) are written although the MINIMUM schema does not allow them.
+- **2.0 BASIC:** `ram:SellerAssignedID` written where the schema expects `ram:Name` first.
+- **CII-SR-465:** contact with both `PersonName` and `DepartmentName` (BT-41). Mustang treats it as an error; the KoSIT
+  XRechnung configuration rejects the document. Caused by the test data, but the writer could map it.
+
+## Findings (corpus)
+
+Not caused by the library, but relevant for the test corpus:
+
+- The FeRD XRechnung samples in both 2.3.3 and 2.4 (`XRECHNUNG_Einfach`, `_Elektron`, `_Reisekostenabrechnung`) are
+  rejected by the current KoSIT configuration (CII-SR-465, CII-SR-475/476). `XRECHNUNG_Betriebskostenabrechnung` matches no
+  scenario.
+- `Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4` (2.4) violates BR-S-05 in the original.
+- 17 of 31 files in `demodata/` are invalid or match no current scenario (outdated XRechnung versions, deliberately broken
+  test files). They are unsuitable as a validation corpus.
+- Caveat: original XRechnung PDFs are checked with Mustang, their roundtrip XML with the stricter KoSIT validator.
+
+## Reproduce
+
+```bash
+python3 tools/validation/fetch_validators.py ../validators          # downloads and verifies the pinned tools
+python3 tools/validation/baseline.py --repo . --tools ../validators \
+        --testsuite ../validators/testsuite --out ../baseline-out
+```
+
+Needs .NET SDK 10 and Java 17+. Runtime about 80 seconds. Writes `results.json` (all messages) and `results.csv`.
+
+## Next steps
+
+1. Fix findings 1–3 (largest effect, small changes) and compare against this baseline.
+2. Turn the roundtrip into tests: one data-driven MSTest per official sample, validator run in a separate CI job.
+3. XSD validation directly in the .NET tests (`XmlSchemaSet`), so the most common errors fail on every target incl. net48.
