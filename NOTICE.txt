@@ -1,0 +1,37 @@
+Percheron.EInvoicing
+Copyright 2026 The Percheron.EInvoicing contributors
+
+This product is a fork of ZUGFeRD-csharp
+(https://github.com/stephanstapel/ZUGFeRD-csharp),
+Copyright 2013-2026 Stephan Stapel / STwo Industries GmbH,
+licensed under the Apache License, Version 2.0.
+
+The fork is based on upstream commit a9975a82a4d026792c5749fffa4226f3d619cde6
+("Merge pull request #988", 2026-10-27). All changes made after that commit
+were made by the Percheron.EInvoicing contributors and are not part of the
+original project. Modified files are not individually marked; the complete
+list of changes is available in the version control history of this
+repository.
+
+This project is maintained independently and is not affiliated with,
+endorsed by or supported by Stephan Stapel, STwo Industries GmbH,
+FeRD (Forum elektronische Rechnung Deutschland) or FNFE-MPE.
+ZUGFeRD and Factur-X are trademarks of their respective owners.
+
+Third-party material: the directory "documentation" and parts of the
+directory "demodata" contain specifications, schemas, code lists and sample
+invoices published by FeRD, FNFE-MPE, KoSIT and other parties. This material
+is subject to the terms of use of its respective publishers and is not
+licensed under the Apache License by this project.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
