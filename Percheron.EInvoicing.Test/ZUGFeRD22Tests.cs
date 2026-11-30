@@ -127,7 +127,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -402,7 +402,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -450,7 +450,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -504,7 +504,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -581,7 +581,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EREPORTING-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -601,7 +601,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_BASIC_Einfach-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -619,7 +619,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_BASIC_Einfach-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor originalDesc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -660,7 +660,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_BASIC-WL_Einfach-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -678,7 +678,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\documentation\zugferd240en\Examples\4. EXTENDED\EXTENDED_Warenrechnung\EXTENDED_Warenrechnung.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -714,7 +714,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_MINIMUM_Rechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -1204,7 +1204,7 @@ namespace Percheron.EInvoicing.Test
             var path = @"..\..\..\..\demodata\xRechnung\xrechnung with trade line settlement empty.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            var fileStream = File.Open(path, FileMode.Open);
+            var fileStream = File.OpenRead(path);
             var originalInvoiceDescriptor = InvoiceDescriptor.Load(fileStream);
             fileStream.Close();
 
@@ -1249,7 +1249,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\xRechnung\xrechnung with trade line settlement empty.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor originalInvoiceDescriptor = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -1296,7 +1296,7 @@ namespace Percheron.EInvoicing.Test
             var path = @"..\..\..\..\demodata\xRechnung\xrechnung with trade line settlement empty.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            var fileStream = File.Open(path, FileMode.Open);
+            var fileStream = File.OpenRead(path);
             var originalInvoiceDescriptor = InvoiceDescriptor.Load(fileStream);
             fileStream.Close();
 
@@ -1328,7 +1328,7 @@ namespace Percheron.EInvoicing.Test
             var path = @"..\..\..\..\demodata\xRechnung\xrechnung with trade line settlement empty.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            var fileStream = File.Open(path, FileMode.Open);
+            var fileStream = File.OpenRead(path);
             var originalInvoiceDescriptor = InvoiceDescriptor.Load(fileStream);
             fileStream.Close();
 
@@ -1361,7 +1361,7 @@ namespace Percheron.EInvoicing.Test
             var path = @"..\..\..\..\demodata\xRechnung\xrechnung with trade line settlement empty.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            var fileStream = File.Open(path, FileMode.Open);
+            var fileStream = File.OpenRead(path);
             var originalInvoiceDescriptor = InvoiceDescriptor.Load(fileStream);
             fileStream.Close();
 
@@ -1389,7 +1389,7 @@ namespace Percheron.EInvoicing.Test
             var path = @"..\..\..\..\demodata\xRechnung\xrechnung with trade line settlement empty.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            var fileStream = File.Open(path, FileMode.Open);
+            var fileStream = File.OpenRead(path);
             var originalInvoiceDescriptor = InvoiceDescriptor.Load(fileStream);
             fileStream.Close();
 
@@ -2150,7 +2150,7 @@ namespace Percheron.EInvoicing.Test
 
             DateTime timestamp = DateTime.Now.Date;
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             desc.OrderDate = timestamp;
             desc.OrderNo = "12345";
@@ -3571,7 +3571,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\documentation\xRechnung\XRechnung 3.0.1\xrechnung-3.0.1-schematron-2.0.1\generated\cii-br-de-18-freespace-test-869-identity.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -3603,7 +3603,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd22\zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -3985,7 +3985,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -4000,7 +4000,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -4014,7 +4014,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\zugferd21\zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 

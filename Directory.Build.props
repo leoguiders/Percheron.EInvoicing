@@ -16,12 +16,6 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <!-- Several tests open shared sample files exclusively (File.Open without FileShare),
-         so test runs for different target frameworks must not run in parallel. -->
-    <TestTfmsInParallel>false</TestTfmsInParallel>
-  </PropertyGroup>
-
   <!-- Shipped libraries: polyfills for modern C# on older targets and public API tracking. -->
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Percheron.EInvoicing' Or '$(MSBuildProjectName)' == 'Percheron.EInvoicing.Pdf' Or '$(MSBuildProjectName)' == 'Percheron.EInvoicing.Render'">
     <PercheronIsLibrary>true</PercheronIsLibrary>
