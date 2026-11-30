@@ -21,4 +21,20 @@
          so test runs for different target frameworks must not run in parallel. -->
     <TestTfmsInParallel>false</TestTfmsInParallel>
   </PropertyGroup>
+
+  <!-- Shipped libraries: polyfills for modern C# on older targets and public API tracking. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Percheron.EInvoicing' Or '$(MSBuildProjectName)' == 'Percheron.EInvoicing.Pdf' Or '$(MSBuildProjectName)' == 'Percheron.EInvoicing.Render'">
+    <PercheronIsLibrary>true</PercheronIsLibrary>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PercheronIsLibrary)' == 'true'">
+    <!-- Undeclared public API additions (RS0016) or removals (RS0017) fail the build. -->
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PercheronIsLibrary)' == 'true'">
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+    <!-- 3.3.4 loads in every supported compiler (VS 2022, .NET SDK 8 and 10). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="3.3.4" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
 </Project>

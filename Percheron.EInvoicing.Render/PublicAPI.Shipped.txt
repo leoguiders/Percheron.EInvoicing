@@ -1,0 +1,3 @@
+Percheron.EInvoicing.Render.InvoiceDescriptorHtmlRenderer
+Percheron.EInvoicing.Render.InvoiceDescriptorHtmlRenderer.InvoiceDescriptorHtmlRenderer() -> void
+static Percheron.EInvoicing.Render.InvoiceDescriptorHtmlRenderer.RenderAsync(Percheron.EInvoicing.InvoiceDescriptor invoice) -> System.Threading.Tasks.Task<string>

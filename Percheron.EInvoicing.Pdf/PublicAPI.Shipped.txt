@@ -1,0 +1,14 @@
+Percheron.EInvoicing.Pdf.FontInfoProvider
+Percheron.EInvoicing.Pdf.InvoicePdfProcessor
+Percheron.EInvoicing.Pdf.InvoicePdfProcessor.InvoicePdfProcessor() -> void
+Percheron.EInvoicing.Pdf.SaveFailedException
+Percheron.EInvoicing.Pdf.SaveFailedException.SaveFailedException(System.Exception ex) -> void
+Percheron.EInvoicing.Pdf.SaveFailedException.SaveFailedException(string message, System.Exception ex) -> void
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.LoadFromPdf(System.IO.Stream pdfStream) -> Percheron.EInvoicing.InvoiceDescriptor
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.LoadFromPdf(string pdfPath) -> Percheron.EInvoicing.InvoiceDescriptor
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.LoadFromPdfAsync(System.IO.Stream pdfStream) -> System.Threading.Tasks.Task<Percheron.EInvoicing.InvoiceDescriptor>
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.LoadFromPdfAsync(string pdfPath) -> System.Threading.Tasks.Task<Percheron.EInvoicing.InvoiceDescriptor>
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.SaveToPdf(System.IO.Stream targetPdfStream, Percheron.EInvoicing.ZUGFeRDVersion version, Percheron.EInvoicing.Profile profile, Percheron.EInvoicing.ZUGFeRDFormats format, System.IO.Stream pdfSourceStream, Percheron.EInvoicing.InvoiceDescriptor descriptor, string password = null) -> void
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.SaveToPdf(string targetPdfPath, Percheron.EInvoicing.ZUGFeRDVersion version, Percheron.EInvoicing.Profile profile, Percheron.EInvoicing.ZUGFeRDFormats format, string pdfSourcePath, Percheron.EInvoicing.InvoiceDescriptor descriptor, string password = null) -> void
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.SaveToPdfAsync(System.IO.Stream targetPdfStream, Percheron.EInvoicing.ZUGFeRDVersion version, Percheron.EInvoicing.Profile profile, Percheron.EInvoicing.ZUGFeRDFormats format, System.IO.Stream pdfSourceStream, Percheron.EInvoicing.InvoiceDescriptor descriptor, string password = null) -> System.Threading.Tasks.Task
+static Percheron.EInvoicing.Pdf.InvoicePdfProcessor.SaveToPdfAsync(string targetPdfPath, Percheron.EInvoicing.ZUGFeRDVersion version, Percheron.EInvoicing.Profile profile, Percheron.EInvoicing.ZUGFeRDFormats format, string pdfSourcePath, Percheron.EInvoicing.InvoiceDescriptor descriptor, string password = null) -> System.Threading.Tasks.Task
