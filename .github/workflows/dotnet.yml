@@ -5,25 +5,71 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
-  build:
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu: net8.0/net10.0 tests; windows: additionally the net48 tests.
+        os: [ ubuntu-latest, windows-latest ]
 
-    runs-on: ubuntu-latest
- 
     steps:
-    - uses: actions/checkout@v3
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v2
+    - uses: actions/checkout@v7
       with:
-        dotnet-version: 8.0.x
-    - name: Restore dependencies test
-      run: dotnet restore Percheron.EInvoicing.Test/Percheron.EInvoicing.Test.csproj
-    - name: Build test
-      run: dotnet build Percheron.EInvoicing.Test/Percheron.EInvoicing.Test.csproj --no-restore        
-    - name: Actual test
-      run: dotnet test Percheron.EInvoicing.Test/Percheron.EInvoicing.Test.csproj --no-build --verbosity normal        
-    - name: Restore library dependencies 
-      run: dotnet restore Percheron.EInvoicing/Percheron.EInvoicing.csproj
-    - name: Build library
-      run: dotnet build Percheron.EInvoicing/Percheron.EInvoicing.csproj --no-restore
+        fetch-depth: 0   # SourceLink and versioning need the history
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: |
+          8.0.x
+          10.0.x
+
+    - name: Restore
+      run: dotnet restore Percheron.EInvoicing.sln
+
+    - name: Build
+      run: dotnet build Percheron.EInvoicing.sln --configuration Release --no-restore
+
+    - name: Test (Linux)
+      if: runner.os == 'Linux'
+      # The two font embedding tests need Arial, which the Linux runner does not have.
+      run: >-
+        dotnet test Percheron.EInvoicing.sln --configuration Release --no-build
+        --logger trx --results-directory TestResults
+        --filter "FullyQualifiedName!~BasicSaveFileAndEmbedFonts&FullyQualifiedName!~VeraPdfLikeFontEmbeddingTest"
+
+    - name: Test (Windows)
+      if: runner.os == 'Windows'
+      run: >-
+        dotnet test Percheron.EInvoicing.sln --configuration Release --no-build
+        --logger trx --results-directory TestResults
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: test-results-${{ matrix.os }}
+        path: TestResults/*.trx
+        if-no-files-found: ignore
+
+    - name: Upload packages
+      if: runner.os == 'Windows'
+      uses: actions/upload-artifact@v7
+      with:
+        name: packages
+        path: |
+          **/bin/Release/*.nupkg
+          **/bin/Release/*.snupkg
+        if-no-files-found: warn
