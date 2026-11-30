@@ -54,17 +54,17 @@ Percheron.EInvoicing will be published on NuGet as `Percheron.EInvoicing`. No pa
 
 Prerequisites:
 
-* Visual Studio >= 2017
+* Visual Studio 2022 or the .NET SDK 8 (or later)
 
-* .net Framework >= 4.6.1 (for .net Standard 2.0 support)
-
-
-
-Open ZUGFeRD/ZUGFeRD.sln solution file. Choose Release or Debug mode and hit 'Build'. That's it.
+* .NET Framework 4.6.2 or later to use the library on the Framework
 
 
 
-For running the tests, open ZUGFeRD-Test/ZUGFeRD-Test.sln and run the unit tests. The tests show good cases on how to use the library.
+Open Percheron.EInvoicing.sln in the repository root (or run `dotnet build Percheron.EInvoicing.sln`).
+
+
+
+The test projects are part of the same solution (`dotnet test Percheron.EInvoicing.sln`). The tests show good cases on how to use the library.
 
 
 
