@@ -46,19 +46,7 @@ Subject to the Apache license http://www.apache.org/licenses/LICENSE-2.0.html
 
 # Installation
 
-Just use nuget or Visual Studio Package Manager and download 'ZUGFeRD-csharp'.
-
-
-
-You can find more information about the nuget package here:
-
-
-
-[![NuGet](https://img.shields.io/nuget/v/ZUGFeRD-csharp?color=blue)](https://www.nuget.org/packages/ZUGFeRD-csharp/)
-
-
-
-https://www.nuget.org/packages/ZUGFeRD-csharp/
+Percheron.EInvoicing will be published on NuGet as `Percheron.EInvoicing`. No package has been published yet; until then, reference the project from this repository.
 
 
 
@@ -238,11 +226,7 @@ stream.Close();
 
 
 # Working with ZUGFeRD PDF files
-The ZUGFeRD-csharp component has a sister component which relies on [PDFSharp](https://github.com/empira/PDFsharp) to read and write PDF files.
-
-Download the package here:
-
-[![NuGet](https://img.shields.io/nuget/v/ZUGFeRD.PDF-csharp?color=blue)](https://www.nuget.org/packages/ZUGFeRD.PDF-csharp/)
+Percheron.EInvoicing has a sister component, Percheron.EInvoicing.Pdf, which relies on [PDFSharp](https://github.com/empira/PDFsharp) to read and write PDF files.
 
 The component makes loading the invoice from a pdf as easy as this:
 

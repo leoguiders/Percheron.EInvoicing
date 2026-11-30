@@ -18,12 +18,12 @@ jobs:
       with:
         dotnet-version: 8.0.x
     - name: Restore dependencies test
-      run: dotnet restore ZUGFeRD.Test/ZUGFeRD.Test.csproj
+      run: dotnet restore Percheron.EInvoicing.Test/Percheron.EInvoicing.Test.csproj
     - name: Build test
-      run: dotnet build ZUGFeRD.Test/ZUGFeRD.Test.csproj --no-restore        
+      run: dotnet build Percheron.EInvoicing.Test/Percheron.EInvoicing.Test.csproj --no-restore        
     - name: Actual test
-      run: dotnet test ZUGFeRD.Test/ZUGFeRD.Test.csproj --no-build --verbosity normal        
+      run: dotnet test Percheron.EInvoicing.Test/Percheron.EInvoicing.Test.csproj --no-build --verbosity normal        
     - name: Restore library dependencies 
-      run: dotnet restore ZUGFeRD/ZUGFeRD.csproj
+      run: dotnet restore Percheron.EInvoicing/Percheron.EInvoicing.csproj
     - name: Build library
-      run: dotnet build ZUGFeRD/ZUGFeRD.csproj --no-restore
+      run: dotnet build Percheron.EInvoicing/Percheron.EInvoicing.csproj --no-restore
