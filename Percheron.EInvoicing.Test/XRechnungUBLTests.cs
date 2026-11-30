@@ -39,7 +39,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\xRechnung\xRechnung UBL.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -780,7 +780,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\xRechnung\xRechnung with LineId.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -1260,7 +1260,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\xRechnung\ubl-cn-br-de-17-test-557-code-326.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
@@ -1281,7 +1281,7 @@ namespace Percheron.EInvoicing.Test
             string path = @"..\..\..\..\demodata\xRechnung\ubl-cn-br-de-17-test-559-code-384.xml";
             path = _makeSurePathIsCrossPlatformCompatible(path);
 
-            Stream s = File.Open(path, FileMode.Open);
+            Stream s = File.OpenRead(path);
             InvoiceDescriptor desc = InvoiceDescriptor.Load(s);
             s.Close();
 
