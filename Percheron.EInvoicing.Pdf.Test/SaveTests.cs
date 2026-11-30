@@ -17,8 +17,6 @@
  * under the License.
  */
 using System;
-using System.Formats.Asn1;
-using System.Reflection.Metadata;
 using PdfSharp.Pdf;
 using PdfSharp.Pdf.Advanced;
 using PdfSharp.Pdf.IO;
@@ -26,7 +24,6 @@ using PdfSharp.Pdf.Structure;
 using PdfSharp.Quality;
 using Percheron.EInvoicing;
 using Percheron.EInvoicing.Pdf;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Percheron.EInvoicing.Pdf.Test
 {
