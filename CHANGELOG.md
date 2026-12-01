@@ -13,6 +13,14 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   Opt-out: `InvoiceOptionsBuilder.Create().SkipValidation().Build()`.
 - ZUGFeRD 2.0/2.3 CII: elements that the MINIMUM or BASIC profile does not allow are no longer written.
 - Seller contact: `DepartmentName` is only written when `PersonName` is empty (CII-SR-465).
+- Reading codes: an unknown code is now `null` (or the enum default) instead of being parsed as the enum's
+  numeric value, e.g. unit code `999` no longer becomes whatever member has the value 999.
+
+### Code lists
+
+- Code list enums are generated from the official lists (`tools/codelists`). Existing members keep name and
+  numeric value; codes dropped from a list are marked `[Obsolete]`.
+- `QuantityCodes`: complete UN/ECE Rec 20 and Rec 21 (2162 codes instead of 169), from the EN16931 code lists v16.
 
 ### New API
 

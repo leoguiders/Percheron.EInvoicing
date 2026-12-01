@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+# Copyright 2026 The Percheron.EInvoicing contributors
+# Licensed under the Apache License, Version 2.0 (the "License"); see LICENSE.txt.
+"""Generates the code list enums from the official code list files (phase 3).
+
+Inputs:
+  tools/codelists/codelists.json   which enum comes from which sheet of which pinned source file
+  PublicAPI.Shipped/Unshipped.txt  numeric values of existing members; they never change
+  the existing enum file           member name -> code mapping and the license header
+
+Rules:
+  - existing members keep name and value; members whose code is no longer in the source get [Obsolete]
+  - new members get the next free values, in code order, and are added to PublicAPI.Unshipped.txt
+  - members are written in code order, every member carries [EnumStringValue]
+  - output is deterministic; --check fails if regenerating would change a file
+
+Only the Python standard library is used (the xlsx is read with zipfile/ElementTree).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+      "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+      "rel": "http://schemas.openxmlformats.org/package/2006/relationships"}
+NAMESPACE = "Percheron.EInvoicing"
+GENERATOR = "tools/codelists/generate.py"
+
+
+# ---------------------------------------------------------------- xlsx reading
+
+def _col_index(ref):
+    letters = re.match(r"[A-Z]+", ref).group(0)
+    n = 0
+    for ch in letters:
+        n = n * 26 + (ord(ch) - 64)
+    return n - 1
+
+
+def read_sheet(path, sheet_name):
+    """Returns the rows of a worksheet as lists of strings (None for empty cells)."""
+    with zipfile.ZipFile(path) as z:
+        shared = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
+                shared.append("".join(t.text or "" for t in si.iter("{%s}t" % NS["m"])))
+        wb = ET.fromstring(z.read("xl/workbook.xml"))
+        rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+        targets = {r.get("Id"): r.get("Target") for r in rels.findall("rel:Relationship", NS)}
+        target = None
+        for s in wb.find("m:sheets", NS).findall("m:sheet", NS):
+            if s.get("name") == sheet_name:
+                target = targets[s.get("{%s}id" % NS["r"])]
+        if target is None:
+            raise SystemExit("sheet '%s' not found in %s" % (sheet_name, path))
+        target = target.lstrip("/")
+        if not target.startswith("xl/"):
+            target = "xl/" + target
+        rows = []
+        for row in ET.fromstring(z.read(target)).find("m:sheetData", NS).findall("m:row", NS):
+            values = {}
+            for c in row.findall("m:c", NS):
+                t = c.get("t")
+                if t == "s":
+                    v = shared[int(c.find("m:v", NS).text)]
+                elif t == "inlineStr":
+                    v = "".join(x.text or "" for x in c.iter("{%s}t" % NS["m"]))
+                else:
+                    node = c.find("m:v", NS)
+                    v = node.text if node is not None else None
+                    if v is not None and re.fullmatch(r"-?\d+\.0", v):
+                        v = v[:-2]
+                values[_col_index(c.get("r"))] = v
+            if values:
+                rows.append([values.get(i) for i in range(max(values) + 1)])
+        return rows
+
+
+# ---------------------------------------------------------------- existing state
+
+def read_public_api(project_dir, enum):
+    """member -> value from PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt."""
+    members = {}
+    pattern = re.compile(r"^%s\.%s\.(\w+) = (-?\d+) -> %s\.%s$" % (re.escape(NAMESPACE), enum, re.escape(NAMESPACE), enum))
+    for name in ("PublicAPI.Shipped.txt", "PublicAPI.Unshipped.txt"):
+        path = os.path.join(project_dir, name)
+        if os.path.exists(path):
+            for line in open(path, encoding="utf-8-sig"):
+                m = pattern.match(line.strip())
+                if m:
+                    members[m.group(1)] = int(m.group(2))
+    return members
+
+
+def read_existing_enum(path):
+    """header comment, and member -> code (EnumStringValue or member name)."""
+    if not os.path.exists(path):
+        return None, {}
+    text = open(path, encoding="utf-8-sig").read()
+    header = None
+    m = re.match(r"\s*(/\*.*?\*/)", text, re.S)
+    if m:
+        header = m.group(1)
+    body = text[text.index("{", text.index("enum ")) + 1:]
+    codes = {}
+    pending = None
+    for line in body.splitlines():
+        s = line.strip()
+        a = re.match(r'\[EnumStringValue\("([^"]+)"', s)
+        if a:
+            pending = a.group(1)
+            continue
+        mm = re.match(r"(\w+)\s*(=\s*-?\d+)?\s*,?\s*$", s)
+        if mm and not s.startswith("//"):
+            codes[mm.group(1)] = pending if pending is not None else mm.group(1)
+            pending = None
+    return header, codes
+
+
+# ---------------------------------------------------------------- generation
+
+def member_name(code):
+    name = re.sub(r"[^A-Za-z0-9_]", "_", code)
+    return name if re.match(r"[A-Za-z]", name) else "_" + name
+
+
+def xml_escape(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def cs_string(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def generate(repo, cfg, spec, check):
+    src = cfg["sources"][spec["source"]]
+    src_path = os.path.join(repo, src["path"])
+    digest = hashlib.sha256(open(src_path, "rb").read()).hexdigest()
+    if digest != src["sha256"]:
+        raise SystemExit("%s: sha256 %s does not match the pinned %s" % (src["path"], digest, src["sha256"]))
+
+    rows = read_sheet(src_path, spec["sheet"])
+    header_row = rows[0]
+    col = {name: header_row.index(name) for name in header_row if name}
+    entries = {}
+    for r in rows[1:]:
+        code = (r[col[spec["codeColumn"]]] or "").strip() if col[spec["codeColumn"]] < len(r) else ""
+        if not code:
+            continue
+        name = r[col[spec["nameColumn"]]] if col[spec["nameColumn"]] < len(r) else None
+        group = r[col[spec["groupColumn"]]] if spec.get("groupColumn") and col[spec["groupColumn"]] < len(r) else None
+        if code in entries:
+            raise SystemExit("%s: duplicate code %s" % (spec["name"], code))
+        entries[code] = {"name": (name or "").strip(), "group": (group or "").strip()}
+
+    target = os.path.join(repo, spec["file"])
+    project_dir = os.path.dirname(target)
+    values = read_public_api(project_dir, spec["name"])
+    header, existing_codes = read_existing_enum(target)
+    if header is None:
+        header = open(os.path.join(repo, "tools", "codelists", "header.txt"), encoding="utf-8").read().strip()
+
+    # member -> (code, value, obsolete)
+    members = {}
+    code_to_member = {}
+    for member, value in values.items():
+        code = existing_codes.get(member, member)
+        members[member] = {"code": code, "value": value}
+        code_to_member[code] = member
+    next_value = max(values.values(), default=-1) + 1
+    added = []
+    for code in sorted(entries):
+        if code in code_to_member:
+            continue
+        member = member_name(code)
+        if member in members:
+            raise SystemExit("%s: member name %s for code %s already used by code %s" % (spec["name"], member, code, members[member]["code"]))
+        members[member] = {"code": code, "value": next_value}
+        code_to_member[code] = member
+        added.append(member)
+        next_value += 1
+
+    legacy = spec.get("legacyValues", {})
+    for code in legacy:
+        if code not in code_to_member:
+            raise SystemExit("%s: legacy values for unknown code %s" % (spec["name"], code))
+
+    out = ["﻿" + header, "", "// <auto-generated>",
+           "// Generated by %s from %s." % (GENERATOR, src["title"]),
+           "// Do not edit by hand: change tools/codelists/codelists.json and run the generator.",
+           "// </auto-generated>", "", "using System;", "", "namespace %s" % NAMESPACE, "{", "    /// <summary>"]
+    for line in spec["summary"]:
+        out.append("    /// " + xml_escape(line))
+    out += ["    ///", "    /// Source: " + xml_escape(src["title"]) + ", sheet '" + xml_escape(spec["sheet"]) + "'.", "    /// </summary>",
+            "    public enum %s" % spec["name"], "    {"]
+    ordered = sorted(members.items(), key=lambda kv: (kv[1]["code"].upper(), kv[1]["code"]))
+    for i, (member, m) in enumerate(ordered):
+        code = m["code"]
+        entry = entries.get(code)
+        out.append("        /// <summary>")
+        if entry is not None:
+            out.append("        /// " + xml_escape(entry["name"] or code))
+            if entry["group"]:
+                out.append("        /// (" + xml_escape(entry["group"]) + ")")
+        else:
+            out.append("        /// No longer part of the code list.")
+        out.append("        /// </summary>")
+        if entry is None:
+            out.append('        [Obsolete(%s)]' % cs_string("Code %s is no longer part of %s." % (code, src["title"])))
+        args = [cs_string(code)] + [cs_string(v) for v in legacy.get(code, [])]
+        out.append("        [EnumStringValue(%s)]" % ", ".join(args))
+        out.append("        %s = %d%s" % (member, m["value"], "," if i < len(ordered) - 1 else ""))
+        if i < len(ordered) - 1:
+            out.append("")
+    out += ["    }", "}", ""]
+    content = "\n".join(out)
+
+    changed = []
+    old = open(target, encoding="utf-8").read() if os.path.exists(target) else None
+    if old != content:
+        changed.append(spec["file"])
+        if not check:
+            with open(target, "w", encoding="utf-8", newline="\n") as f:
+                f.write(content)
+
+    if added:
+        unshipped = os.path.join(project_dir, "PublicAPI.Unshipped.txt")
+        lines = open(unshipped, encoding="utf-8").read().splitlines() if os.path.exists(unshipped) else []
+        new_lines = ["%s.%s.%s = %d -> %s.%s" % (NAMESPACE, spec["name"], m, members[m]["value"], NAMESPACE, spec["name"]) for m in added]
+        merged = sorted(set(lines) | set(new_lines), key=lambda l: l.lower())
+        changed.append(os.path.relpath(unshipped, repo))
+        if not check:
+            with open(unshipped, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join(merged) + "\n")
+
+    obsolete = sum(1 for m in members.values() if m["code"] not in entries)
+    print("%s: %d members (%d new, %d obsolete)" % (spec["name"], len(members), len(added), obsolete))
+    return changed
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--repo", default=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+    ap.add_argument("--check", action="store_true", help="fail if the generated files are not up to date")
+    ap.add_argument("--only", help="generate only this enum")
+    args = ap.parse_args()
+    cfg = json.load(open(os.path.join(args.repo, "tools", "codelists", "codelists.json"), encoding="utf-8"))
+    changed = []
+    for spec in cfg["enums"]:
+        if args.only and spec["name"] != args.only:
+            continue
+        changed += generate(args.repo, cfg, spec, args.check)
+    if args.check and changed:
+        print("::error::Code list enums are not up to date, run %s: %s" % (GENERATOR, ", ".join(changed)))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

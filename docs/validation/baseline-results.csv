@@ -325,7 +325,7 @@ roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd22/zugferd_23_local_namespaces.xml,Version23,Extended,CII,mustang,invalid,BR-02 BR-03 BR-06 BR-07 BR-08 BR-09 BR-10 BR-11 BR-13 BR-14 BR-15 BR-16 BR-CO-18 BR-FXEXT-CO-13 BR-FXEXT-CO-15 BR-FXEXT-CO-16 FX-SCH-A-000041 FX-SCH-A-000043 FX-SCH-A-000044 FX-SCH-A-000173 FX-SCH-A-000265 XSD
 roundtrip,demodata,demodata/zugferd22/zugferd_23_namespace.xml,Version23,XRechnung,CII,kosit,invalid,BR-DE-30 BR-DE-31 PEPPOL-EN16931-R001 PEPPOL-EN16931-R110
-roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000704
+roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,

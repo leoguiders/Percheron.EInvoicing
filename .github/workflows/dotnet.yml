@@ -36,6 +36,11 @@ jobs:
           8.0.x
           10.0.x
 
+    - name: Code list enums up to date
+      if: runner.os == 'Linux'
+      # Regenerates the enums from the pinned official code lists (tools/codelists) and fails on any difference.
+      run: python3 tools/codelists/generate.py --check
+
     - name: Restore
       run: dotnet restore Percheron.EInvoicing.sln
 
