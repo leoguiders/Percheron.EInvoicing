@@ -338,7 +338,7 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standa
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.02a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.03a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-DE-14 BR-O-05
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.04a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
@@ -406,7 +406,7 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R046
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-DE-14 BR-O-05
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
