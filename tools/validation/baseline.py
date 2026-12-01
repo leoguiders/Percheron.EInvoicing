@@ -192,6 +192,8 @@ def main():
     ap.add_argument("--testsuite", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    # absolute paths everywhere, so results do not depend on the working directory
+    a.repo, a.tools, a.testsuite = (os.path.abspath(x) for x in (a.repo, a.tools, a.testsuite))
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
 
