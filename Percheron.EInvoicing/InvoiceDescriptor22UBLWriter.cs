@@ -925,8 +925,8 @@ namespace Percheron.EInvoicing
                 return;
             }
 
-            writer.WriteStartElement("cac", "CommodityClassification");
-
+            // cac:CommodityClassification holds at most one cbc:ItemClassificationCode in UBL,
+            // so every classification (BT-158, 0..n) gets its own element
             foreach (DesignatedProductClassification classification in designatedProductClassifications)
             {
                 if (classification.ListID == null)
@@ -934,6 +934,7 @@ namespace Percheron.EInvoicing
                     continue;
                 }
 
+                writer.WriteStartElement("cac", "CommodityClassification");
                 writer.WriteStartElement("cbc", "ItemClassificationCode"); // BT-158
                 _Writer.WriteAttributeString("listID", classification.ListID.EnumToString()); // BT-158-1
 
@@ -945,10 +946,9 @@ namespace Percheron.EInvoicing
                 // no name attribute in Peppol Billing!
                 writer.WriteValue(classification.ClassCode, profile: ALL_PROFILES);
 
-                writer.WriteEndElement();
+                writer.WriteEndElement(); // !ItemClassificationCode
+                writer.WriteEndElement(); // !CommodityClassification
             }
-
-            writer.WriteEndElement();
         } // !_WriteCommodityClassification()
 
 
