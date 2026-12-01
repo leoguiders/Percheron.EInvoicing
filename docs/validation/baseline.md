@@ -41,7 +41,7 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 5, 11, 12.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 11, 12.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -63,6 +63,7 @@ schematron rules only on schema-valid documents):
 |---|---|---|---:|---|
 | 11 | UBL tax representative (BG-11): name and VAT identifier are lost on roundtrip, city and postcode written empty | BR-18, BR-56 | 10 | UBL reader/writer |
 | 12 | Empty `cbc:CompanyID` written in UBL | PEPPOL-EN16931-R008 | 2 | UBL writer |
+| 13 | `InvoiceDescriptor.Save(Stream, ...)` skips `Validate()`; only `Save(string filename, ...)` runs the profile and XRechnung checks | – | – | API behaviour |
 
 Generated invoices (`InvoiceProvider`) additionally show:
 

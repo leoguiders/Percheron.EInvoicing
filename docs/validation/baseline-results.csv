@@ -7,7 +7,6 @@ generate,generated,gen_Version20_Extended_UBL,Version20,Extended,UBL,,library-er
 generate,generated,gen_Version20_Minimum_UBL,Version20,Minimum,UBL,,library-error,LIBRARY
 generate,generated,gen_Version20_XRechnung_CII,Version20,XRechnung,CII,,library-error,LIBRARY
 generate,generated,gen_Version20_XRechnung_UBL,Version20,XRechnung,UBL,,library-error,LIBRARY
-generate,generated,gen_Version23_BasicWL_CII,Version23,BasicWL,CII,,library-error,LIBRARY
 generate,generated,gen_Version23_BasicWL_UBL,Version23,BasicWL,UBL,,library-error,LIBRARY
 generate,generated,gen_Version23_Basic_UBL,Version23,Basic,UBL,,library-error,LIBRARY
 generate,generated,gen_Version23_Comfort_UBL,Version23,Comfort,UBL,,library-error,LIBRARY
@@ -17,12 +16,14 @@ generate,generated,generate/gen_Version20_Basic_CII.xml,Version20,Basic,CII,must
 generate,generated,generate/gen_Version20_Comfort_CII.xml,Version20,Comfort,CII,mustang,invalid,CII-SR-465
 generate,generated,generate/gen_Version20_Extended_CII.xml,Version20,Extended,CII,mustang,invalid,CII-SR-465
 generate,generated,generate/gen_Version20_Minimum_CII.xml,Version20,Minimum,CII,mustang,invalid,XSD
+generate,generated,generate/gen_Version23_BasicWL_CII.xml,Version23,BasicWL,CII,mustang,valid,
 generate,generated,generate/gen_Version23_Basic_CII.xml,Version23,Basic,CII,mustang,valid,
 generate,generated,generate/gen_Version23_Comfort_CII.xml,Version23,Comfort,CII,mustang,invalid,CII-SR-465
 generate,generated,generate/gen_Version23_Extended_CII.xml,Version23,Extended,CII,mustang,invalid,CII-SR-465
 generate,generated,generate/gen_Version23_Minimum_CII.xml,Version23,Minimum,CII,mustang,invalid,XSD
 generate,generated,generate/gen_Version23_XRechnung_CII.xml,Version23,XRechnung,CII,kosit,invalid,
 generate,generated,generate/gen_Version23_XRechnung_UBL.xml,Version23,XRechnung,UBL,kosit,valid,
+generate,generated-pdf,generate/gen_Version23_BasicWL_CII.pdf,Version23,BasicWL,CII,mustang,valid,
 generate,generated-pdf,generate/gen_Version23_Basic_CII.pdf,Version23,Basic,CII,mustang,valid,
 generate,generated-pdf,generate/gen_Version23_Comfort_CII.pdf,Version23,Comfort,CII,mustang,invalid,CII-SR-465
 generate,generated-pdf,generate/gen_Version23_Extended_CII.pdf,Version23,Extended,CII,mustang,invalid,CII-SR-465
@@ -316,7 +317,7 @@ roundtrip,demodata,demodata/zugferd20/zugferd_2p0_BASIC_Einfach.xml,Version20,Ba
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EXTENDED_Warenrechnung.xml,Version20,Extended,CII,mustang,valid,
-roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC-WL_Einfach-factur-x.xml,,,,,library-error,LIBRARY
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC-WL_Einfach-factur-x.xml,Version23,BasicWL,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,Version23,Basic,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EREPORTING-factur-x.xml,Version23,EReporting,CII,mustang,invalid,OTHER
@@ -413,8 +414,8 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_uncefact.xml,,,,,library-error,LIBRARY
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,,,,,library-error,LIBRARY
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,Version23,BasicWL,CII,mustang,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,Version23,BasicWL,CII,mustang,valid,
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,
@@ -452,8 +453,8 @@ roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHN
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,,,,,library-error,LIBRARY
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,Version23,BasicWL,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,Version23,BasicWL,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,
@@ -507,8 +508,8 @@ roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUN
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung_fx.pdf,Version23,Minimum,CII,mustang,valid,
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf,,,,,library-error,LIBRARY
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach_fx.pdf,,,,,library-error,LIBRARY
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf,Version23,BasicWL,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach_fx.pdf,Version23,BasicWL,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach_fx.pdf,Version23,Basic,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur_fx.pdf,Version23,Basic,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt_fx.pdf,Version23,Basic,CII,mustang,valid,
