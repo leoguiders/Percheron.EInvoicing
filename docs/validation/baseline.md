@@ -41,7 +41,7 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1.
+Fixed so far: 1, 2.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -55,6 +55,14 @@ Fixed so far: 1.
 | 8 | XRechnung extension and CVD documents are not recognised (`Unsupported profile for ZUGFeRD version 21`, `No ZUGFeRD invoice reader was able to parse this file`) | – | 2 (+1 demodata) | readers / format detection |
 | 9 | VAT category `O` (not subject to VAT): line VAT rate written, breakdown rate missing | BR-O-05, BR-DE-14 | 2 | UBL writer |
 | 10 | Single cases: tax representative (BR-18/BR-56), amount due (BR-CO-16), allowance percentage (PEPPOL-R042), `cbc:ItemClassificationCode` position (XSD) | various | 4 | UBL writer |
+
+Found after later fixes (previously hidden behind XSD errors, because the KoSIT validator runs the
+schematron rules only on schema-valid documents):
+
+| # | Finding | Rule | Affected | Area |
+|---|---|---|---:|---|
+| 11 | UBL tax representative (BG-11): name and VAT identifier are lost on roundtrip, city and postcode written empty | BR-18, BR-56 | 10 | UBL reader/writer |
+| 12 | Empty `cbc:CompanyID` written in UBL | PEPPOL-EN16931-R008 | 2 | UBL writer |
 
 Generated invoices (`InvoiceProvider`) additionally show:
 
