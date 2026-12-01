@@ -198,7 +198,7 @@ namespace Percheron.EInvoicing
             //Read TransportModeCodes --> BT-X-152
             if (XmlUtils.NodeExists(doc, "//ram:ApplicableHeaderTradeDelivery/ram:RelatedSupplyChainConsignment/ram:SpecifiedLogisticsTransportMovement/ram:ModeCode", nsmgr))
             {
-                retval.TransportMode = EnumExtensions.StringToEnum<TransportModeCodes>(XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:RelatedSupplyChainConsignment/ram:SpecifiedLogisticsTransportMovement/ram:ModeCode", nsmgr));
+                retval.TransportMode = EnumExtensions.StringToNullableEnum<TransportModeCodes>(XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:RelatedSupplyChainConsignment/ram:SpecifiedLogisticsTransportMovement/ram:ModeCode", nsmgr));
             }
 
             retval.ShipTo = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty", nsmgr);
@@ -391,7 +391,7 @@ namespace Percheron.EInvoicing
                                            EnumExtensions.StringToNullableEnum<TaxTypes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:TypeCode", nsmgr)),
                                            EnumExtensions.StringToNullableEnum<TaxCategoryCodes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:CategoryCode", nsmgr)),
                                            XmlUtils.NodeAsDecimal(node, ".//ram:CategoryTradeTax/ram:RateApplicablePercent", nsmgr, 0).Value,
-                                           EnumExtensions.StringToEnum<ChargeReasonCodes>(XmlUtils.NodeAsString(node, "./ram:ReasonCode", nsmgr)));
+                                           EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(XmlUtils.NodeAsString(node, "./ram:ReasonCode", nsmgr)));
                 }
                 else // allowance
                 {
@@ -403,7 +403,7 @@ namespace Percheron.EInvoicing
                                               EnumExtensions.StringToNullableEnum<TaxTypes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:TypeCode", nsmgr)),
                                               EnumExtensions.StringToNullableEnum<TaxCategoryCodes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:CategoryCode", nsmgr)),
                                               XmlUtils.NodeAsDecimal(node, ".//ram:CategoryTradeTax/ram:RateApplicablePercent", nsmgr, 0).Value,
-                                              EnumExtensions.StringToEnum<AllowanceReasonCodes>(XmlUtils.NodeAsString(node, "./ram:ReasonCode", nsmgr)));
+                                              EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(XmlUtils.NodeAsString(node, "./ram:ReasonCode", nsmgr)));
                 }
             }
 
@@ -490,7 +490,7 @@ namespace Percheron.EInvoicing
             {
                 retval.AddReceivableSpecifiedTradeAccountingAccount(
                     AccountID: XmlUtils.NodeAsString(node, ".//ram:ID", nsmgr),
-                    AccountTypeCode: XmlUtils.NodeAsEnum<AccountingAccountTypeCodes>(node, ".//ram:TypeCode", nsmgr)
+                    AccountTypeCode: EnumExtensions.StringToNullableEnum<AccountingAccountTypeCodes>(XmlUtils.NodeAsString(node, ".//ram:TypeCode", nsmgr))
                 );
             }
 
@@ -756,7 +756,7 @@ namespace Percheron.EInvoicing
                                                      actualAmount,
                                                      chargePercentage,
                                                      reason,
-                                                     EnumExtensions.StringToEnum<ChargeReasonCodes>(reasonCode));
+                                                     EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(reasonCode));
                     }
                     else // allowance
                     {
@@ -765,7 +765,7 @@ namespace Percheron.EInvoicing
                                                         actualAmount,
                                                         chargePercentage,
                                                         reason,
-                                                        EnumExtensions.StringToEnum<AllowanceReasonCodes>(reasonCode));
+                                                        EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(reasonCode));
                     }
                 }
 
@@ -985,7 +985,7 @@ namespace Percheron.EInvoicing
             return new AdditionalReferencedDocument
             {
                 ID = XmlUtils.NodeAsString(node, "ram:IssuerAssignedID", nsmgr),
-                TypeCode = EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, "ram:TypeCode", nsmgr)),
+                TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, "ram:TypeCode", nsmgr)),
                 Name = XmlUtils.NodeAsString(node, "ram:Name", nsmgr),
                 IssueDateTime = DataTypeReader.ReadFormattedIssueDateTime(node, "ram:FormattedIssueDateTime", nsmgr),
                 AttachmentBinaryObject = !string.IsNullOrWhiteSpace(strBase64BinaryData) ? Convert.FromBase64String(strBase64BinaryData) : null,

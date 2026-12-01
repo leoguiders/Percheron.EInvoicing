@@ -278,20 +278,6 @@ namespace Percheron.EInvoicing
         } // !NodeAsDateTime()
 
 
-        internal static T NodeAsEnum<T>(XmlNode node, string xpath, XmlNamespaceManager nsmgr = null, T defaultValue = default(T)) where T : Enum
-        {
-            int value = NodeAsInt(node, xpath, nsmgr);
-            if (Enum.IsDefined(typeof(T), value))
-            {
-                return (T)(object)value;
-            }
-            else
-            {
-                return defaultValue;
-            }
-        } // !NodeAsEnum<T>()
-
-
         private static DateTime? _safeParseDateTime(string year, string month, string day, string hour = "0", string minute = "0", string second = "0")
         {
             if (!Int32.TryParse(year, out int yearParsed))
