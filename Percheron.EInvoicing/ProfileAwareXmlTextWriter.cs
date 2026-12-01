@@ -64,7 +64,8 @@ namespace Percheron.EInvoicing
     /// </list>
     /// Wird <see cref="WriteEndElement"/> erreicht, ohne dass Inhalt geschrieben wurde,
     /// werden weder Start- noch End-Tag ausgegeben – das leere Element wird damit
-    /// vollständig aus der Ausgabe entfernt.</para>
+    /// vollständig aus der Ausgabe entfernt. Für Elemente, die das Schema auch ohne
+    /// Inhalt verlangt, gibt es <see cref="WriteMandatoryStartElement"/>.</para>
     ///
     /// <para><strong>Interne Funktionsweise:</strong><br/>
     /// <see cref="StackInfo.IsWritten"/> verfolgt, ob ein Start-Tag bereits geschrieben
@@ -192,6 +193,18 @@ namespace Percheron.EInvoicing
                 this.XmlStack.Push(new StackInfo() { Profile = safeProfile, IsVisible = true, Prefix = prefix, LocalName = localName });
             }
         } // !WriteStartElement()
+
+        /// <summary>
+        /// Starts an element that the schema requires even when it has no content
+        /// (e.g. ram:ApplicableHeaderTradeDelivery). Unlike <see cref="WriteStartElement"/>,
+        /// the start tag is written immediately, so the element is not dropped when it stays empty.
+        /// Profile filtering still applies.
+        /// </summary>
+        public void WriteMandatoryStartElement(string prefix, string localName, Profile profile = Profile.Unknown)
+        {
+            WriteStartElement(prefix, localName, profile);
+            _FlushPendingStartElements();
+        } // !WriteMandatoryStartElement()
 
         public void WriteEndElement()
         {

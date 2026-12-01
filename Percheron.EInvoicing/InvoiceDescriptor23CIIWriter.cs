@@ -771,7 +771,7 @@ namespace Percheron.EInvoicing
 
             #region ApplicableHeaderTradeDelivery
             _WriteComment(_Writer, options, InvoiceCommentConstants.ApplicableHeaderTradeDeliveryComment);
-            _Writer.WriteStartElement("ram", "ApplicableHeaderTradeDelivery");
+            _Writer.WriteMandatoryStartElement("ram", "ApplicableHeaderTradeDelivery"); // BG-13, mandatory in the schema even if empty
 
             //RelatedSupplyChainConsignment --> SpecifiedLogisticsTransportMovement --> ModeCode // Only in extended profile
             if (this._Descriptor.TransportMode != null)
