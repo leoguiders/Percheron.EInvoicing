@@ -792,7 +792,7 @@ namespace Percheron.EInvoicing
             #region ActualDeliverySupplyChainEvent
             if (this._Descriptor.ActualDeliveryDate.HasValue)
             {
-                _Writer.WriteStartElement("ram", "ActualDeliverySupplyChainEvent");
+                _Writer.WriteStartElement("ram", "ActualDeliverySupplyChainEvent", ALL_PROFILES ^ Profile.Minimum); // BT-72, ApplicableHeaderTradeDelivery is empty in MINIMUM
                 _Writer.WriteStartElement("ram", "OccurrenceDateTime");
                 _Writer.WriteStartElement("udt", "DateTimeString");
                 _Writer.WriteAttributeString("format", "102");
@@ -1751,7 +1751,7 @@ namespace Percheron.EInvoicing
             this._Descriptor.GetApplicableTradeTaxes()?.ForEach(tax =>
             {
                 _WriteComment(writer, options, InvoiceCommentConstants.ApplicableTradeTaxComment);
-                writer.WriteStartElement("ram", "ApplicableTradeTax");
+                writer.WriteStartElement("ram", "ApplicableTradeTax", ALL_PROFILES ^ Profile.Minimum); // BG-23, no VAT breakdown in MINIMUM
 
                 writer.WriteStartElement("ram", "CalculatedAmount");
                 writer.WriteValue(_formatDecimal(tax.TaxAmount));
@@ -1948,12 +1948,12 @@ namespace Percheron.EInvoicing
 
             if (!string.IsNullOrWhiteSpace(party.ID?.ID))
             {
-                writer.WriteOptionalElementString("ram", "ID", party.ID.ID);
+                writer.WriteOptionalElementString("ram", "ID", party.ID.ID, ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
             }
 
             if (!String.IsNullOrWhiteSpace(party.GlobalID?.ID) && party.GlobalID.SchemeID.HasValue)
             {
-                writer.WriteStartElement("ram", "GlobalID");
+                writer.WriteStartElement("ram", "GlobalID", ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
                 writer.WriteAttributeString("schemeID", party.GlobalID.SchemeID.Value.EnumToString());
                 writer.WriteValue(party.GlobalID.ID);
                 writer.WriteEndElement();
@@ -1963,32 +1963,33 @@ namespace Percheron.EInvoicing
             writer.WriteOptionalElementString("ram", "Description", party.Description, PROFILE_COMFORT_EXTENDED_XRECHNUNG); // BT-33
 
             _writeOptionalLegalOrganization(writer, "ram", "SpecifiedLegalOrganization", party.SpecifiedLegalOrganization, partyType);
-            _writeOptionalContact(writer, "ram", "DefinedTradeContact", contact, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
+            _writeOptionalContact(writer, "ram", "DefinedTradeContact", contact, PROFILE_COMFORT_EXTENDED_XRECHNUNG, singleContactPoint: partyType == PartyTypes.SellerTradeParty);
 
             // spec 2.3 says: Minimum/BuyerTradeParty does not include PostalTradeAddress
             if ((this._Descriptor.Profile == Profile.Extended) || partyType.In(PartyTypes.BuyerTradeParty, PartyTypes.SellerTradeParty, PartyTypes.SellerTaxRepresentativeTradeParty, PartyTypes.BuyerTaxRepresentativeTradeParty, PartyTypes.ShipToTradeParty, PartyTypes.ShipToTradeParty, PartyTypes.UltimateShipToTradeParty, PartyTypes.SalesAgentTradeParty))
             {
                 writer.WriteStartElement("ram", "PostalTradeAddress");
-                writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode); // buyer: BT-53
+                // MINIMUM only has CountryID in the address
+                writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode, ALL_PROFILES ^ Profile.Minimum); // buyer: BT-53
                 string lineOneValue = !string.IsNullOrWhiteSpace(party.Street2) ? party.Street2 : (!string.IsNullOrWhiteSpace(party.ContactName) ? party.ContactName : party.Street);
                 string lineTwoValue = (!string.IsNullOrWhiteSpace(party.Street2) || !string.IsNullOrWhiteSpace(party.ContactName)) ? party.Street : null;
-                writer.WriteOptionalElementString("ram", "LineOne", lineOneValue); // buyer: BT-50
-                writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue); // buyer: BT-51
-                writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3); // buyer: BT-163
-                writer.WriteOptionalElementString("ram", "CityName", party.City); // buyer: BT-52
+                writer.WriteOptionalElementString("ram", "LineOne", lineOneValue, ALL_PROFILES ^ Profile.Minimum); // buyer: BT-50
+                writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue, ALL_PROFILES ^ Profile.Minimum); // buyer: BT-51
+                writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3, ALL_PROFILES ^ Profile.Minimum); // buyer: BT-163
+                writer.WriteOptionalElementString("ram", "CityName", party.City, ALL_PROFILES ^ Profile.Minimum); // buyer: BT-52
 
                 if (party.Country != null)
                 {
                     writer.WriteElementString("ram", "CountryID", party.Country.Value.EnumToString()); // buyer: BT-55
                 }
 
-                writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName); // BT-79
+                writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName, ALL_PROFILES ^ Profile.Minimum); // BT-79
                 writer.WriteEndElement(); // !PostalTradeAddress
             }
 
             if (!String.IsNullOrWhiteSpace(electronicAddress?.Address))
             {
-                writer.WriteStartElement("ram", "URIUniversalCommunication");
+                writer.WriteStartElement("ram", "URIUniversalCommunication", ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
                 writer.WriteStartElement("ram", "URIID");
                 writer.WriteAttributeString("schemeID", electronicAddress.ElectronicAddressSchemeID.EnumToString());
                 writer.WriteValue(electronicAddress.Address);
@@ -2022,7 +2023,7 @@ namespace Percheron.EInvoicing
         } // !_writeOptionalParty()
 
 
-        private void _writeOptionalContact(ProfileAwareXmlTextWriter writer, string prefix, string contactTag, Contact contact, Profile profile = Profile.Unknown)
+        private void _writeOptionalContact(ProfileAwareXmlTextWriter writer, string prefix, string contactTag, Contact contact, Profile profile = Profile.Unknown, bool singleContactPoint = false)
         {
             if (contact == null)
             {
@@ -2030,9 +2031,12 @@ namespace Percheron.EInvoicing
             }
 
             writer.WriteStartElement(prefix, contactTag, profile);
-
             writer.WriteOptionalElementString("ram", "PersonName", contact.Name);
-            writer.WriteOptionalElementString("ram", "DepartmentName", contact.OrgUnit);
+            // BT-41: for the seller only one of PersonName and DepartmentName is allowed (CII-SR-465), PersonName wins
+            if (!singleContactPoint || String.IsNullOrWhiteSpace(contact.Name))
+            {
+                writer.WriteOptionalElementString("ram", "DepartmentName", contact.OrgUnit);
+            }
 
             if (!String.IsNullOrWhiteSpace(contact.PhoneNo))
             {

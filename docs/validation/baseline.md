@@ -41,7 +41,7 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 14.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 14, 15, 16, 17.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -73,9 +73,13 @@ Generated invoices (`InvoiceProvider`) additionally show:
 
 | # | Finding | Rule | Area |
 |---|---|---|---|
-| 15 | Profile gates for MINIMUM: `ram:GlobalID` (2.3) and `ram:IncludedNote` (2.0) are written although the MINIMUM schema does not allow them | XSD | CII writers |
-| 16 | ZUGFeRD 2.0 BASIC writes `ram:SellerAssignedID` where the schema expects `ram:Name` first; also why BASIC WL stays blocked for 2.0 | XSD | 2.0 writer |
-| 17 | Contact with both `PersonName` and `DepartmentName` (BT-41 twice). Mustang treats it as an error; the KoSIT XRechnung configuration rejects the document. Caused by the test data, but the writer could map it | CII-SR-465 | CII writer |
+| 15 | Profile gates for MINIMUM: `ram:GlobalID` (2.3) and `ram:IncludedNote` (2.0) are written although the MINIMUM schema does not allow them. Fixed: party IDs, address details, contact, delivery date, payment means, VAT breakdown, line items and totals other than the MINIMUM ones are gated in both CII writers | XSD | CII writers |
+| 16 | ZUGFeRD 2.0 BASIC writes `ram:SellerAssignedID` where the schema expects `ram:Name` first; also why BASIC WL stays blocked for 2.0. Fixed: item IDs/description, contact, payment information, account name and BIC are EN16931+ only | XSD | 2.0 writer |
+| 17 | Contact with both `PersonName` and `DepartmentName` (BT-41 twice). Mustang treats it as an error; the KoSIT XRechnung configuration rejects the document. Fixed: for the seller only `PersonName` is written when both are set (`Contact.OrgUnit` is lost in that case) | CII-SR-465 | CII writers |
+
+ZUGFeRD 2.0 MINIMUM follows the current Factur-X MINIMUM rules, which is what Mustang checks. The official ZUGFeRD 2.0
+MINIMUM schema (shared with BASIC WL) contradicts them: it requires the VAT breakdown and line total and only allows
+document type 751.
 
 Notes on open findings: finding 10 (BR-CO-16) turned out to be part of finding 8: the test invoice 05.01a uses the
 XRechnung extension, whose rules relax BR-CO-16, and loses the extension identifier on write.
@@ -88,7 +92,7 @@ the sub-invoice lines (UBL-CR-646).
 Not caused by the library, but relevant for the test corpus:
 
 - The FeRD XRechnung samples in both 2.3.3 and 2.4 (`XRECHNUNG_Einfach`, `_Elektron`, `_Reisekostenabrechnung`) are
-  rejected by the current KoSIT configuration (CII-SR-465, CII-SR-475/476). `XRECHNUNG_Betriebskostenabrechnung` matches no
+  rejected by the current KoSIT configuration (CII-SR-465, CII-SR-475/476). Their roundtrip is valid since finding 17. `XRECHNUNG_Betriebskostenabrechnung` matches no
   scenario.
 - `Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4` (2.4) violates BR-S-05 in the original.
 - 17 of 31 files in `demodata/` are invalid or match no current scenario (outdated XRechnung versions, deliberately broken
