@@ -1,0 +1,93 @@
+/*
+ * Copyright 2026 The Percheron.EInvoicing contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+using System.IO;
+using System.Linq;
+
+namespace Percheron.EInvoicing.Test
+{
+    /// <summary>
+    /// Codes added by the code list generator (tools/codelists) survive a write/read roundtrip.
+    /// </summary>
+    [TestClass]
+    public class GeneratedCodeListTests : TestBase
+    {
+        private static InvoiceDescriptor _roundtrip(InvoiceDescriptor desc, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format = ZUGFeRDFormats.CII)
+        {
+            using MemoryStream stream = new MemoryStream();
+            desc.Save(stream, version, profile, format);
+            stream.Position = 0;
+            return InvoiceDescriptor.Load(stream);
+        } // !_roundtrip()
+
+
+        [TestMethod]
+        [DataRow(ZUGFeRDFormats.CII)]
+        [DataRow(ZUGFeRDFormats.UBL)]
+        public void NewCurrencyAndDocumentTypeSurviveTheRoundtrip(ZUGFeRDFormats format)
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.Currency = CurrencyCodes.CNH; // offshore yuan, new in the EN 16931 code lists v16
+            if (format == ZUGFeRDFormats.CII)
+            {
+                desc.Type = InvoiceType.CustomsInvoice; // 935, not allowed in XRechnung (BR-DE-17)
+            }
+
+            Profile profile = format == ZUGFeRDFormats.UBL ? Profile.XRechnung : Profile.Comfort; // UBL is only written for XRechnung
+            InvoiceDescriptor loaded = _roundtrip(desc, ZUGFeRDVersion.Version23, profile, format);
+            Assert.AreEqual(CurrencyCodes.CNH, loaded.Currency);
+            Assert.AreEqual(format == ZUGFeRDFormats.CII ? InvoiceType.CustomsInvoice : InvoiceType.Invoice, loaded.Type);
+        } // !NewCurrencyAndDocumentTypeSurviveTheRoundtrip()
+
+
+        [TestMethod]
+        public void SubjectCodesFromTheFullListSurviveTheRoundtrip()
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.Notes.Clear();
+            desc.AddNote("Goods item description", SubjectCodes.AAA);
+
+            InvoiceDescriptor loaded = _roundtrip(desc, ZUGFeRDVersion.Version23, Profile.Comfort);
+            Assert.AreEqual(SubjectCodes.AAA, loaded.Notes.Single().SubjectCode);
+        } // !SubjectCodesFromTheFullListSurviveTheRoundtrip()
+
+
+        [TestMethod]
+        public void NewExemptionReasonSurvivesTheRoundtrip()
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            Tax tax = desc.Taxes.First();
+            tax.CategoryCode = TaxCategoryCodes.E;
+            tax.Percent = 0;
+            tax.ExemptionReason = "Exempt";
+            tax.ExemptionReasonCode = TaxExemptionReasonCodes.VATEX_EU_135_1;
+
+            InvoiceDescriptor loaded = _roundtrip(desc, ZUGFeRDVersion.Version23, Profile.Comfort);
+            Assert.AreEqual(TaxExemptionReasonCodes.VATEX_EU_135_1, loaded.Taxes.First().ExemptionReasonCode);
+        } // !NewExemptionReasonSurvivesTheRoundtrip()
+
+
+        [TestMethod]
+        public void ExistingMembersKeepTheirValues()
+        {
+            // values are part of the public API (PublicAPI.Shipped.txt), the generator must never change them
+            Assert.AreEqual(47, (int)CurrencyCodes.EUR);
+            Assert.AreEqual(56, (int)CountryCodes.DE);
+            Assert.AreEqual(86, (int)GlobalIDSchemeIdentifiers.GLN);
+            Assert.AreEqual(22, (int)InvoiceType.Invoice);
+            Assert.AreEqual(58, (int)PaymentMeansTypeCodes.SEPACreditTransfer);
+        } // !ExistingMembersKeepTheirValues()
+    }
+}

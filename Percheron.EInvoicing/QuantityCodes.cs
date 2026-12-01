@@ -2737,7 +2737,7 @@ namespace Percheron.EInvoicing
         D03 = 531,
 
         /// <summary>
-        /// lot  [unit of weight]
+        /// lot [unit of weight]
         /// (rec20)
         /// </summary>
         [EnumStringValue("D04")]
@@ -6790,21 +6790,21 @@ namespace Percheron.EInvoicing
         J39 = 1086,
 
         /// <summary>
-        /// British thermal unit (international table) foot per hour square foot degree Fahrenheit
+        /// British thermal unit (international table) foot per hour square foot degree Fahrenheit
         /// (rec20)
         /// </summary>
         [EnumStringValue("J40")]
         J40 = 1087,
 
         /// <summary>
-        /// British thermal unit (international table) inch per hour square foot degree Fahrenheit
+        /// British thermal unit (international table) inch per hour square foot degree Fahrenheit
         /// (rec20)
         /// </summary>
         [EnumStringValue("J41")]
         J41 = 1088,
 
         /// <summary>
-        /// British thermal unit (international table) inch per second square foot degree Fahrenheit
+        /// British thermal unit (international table) inch per second square foot degree Fahrenheit
         /// (rec20)
         /// </summary>
         [EnumStringValue("J42")]
@@ -6832,7 +6832,7 @@ namespace Percheron.EInvoicing
         J45 = 1092,
 
         /// <summary>
-        /// British thermal unit (thermochemical) foot per hour square foot degree Fahrenheit
+        /// British thermal unit (thermochemical) foot per hour square foot degree Fahrenheit
         /// (rec20)
         /// </summary>
         [EnumStringValue("J46")]
@@ -6846,14 +6846,14 @@ namespace Percheron.EInvoicing
         J47 = 1094,
 
         /// <summary>
-        /// British thermal unit (thermochemical) inch per hour square foot degree Fahrenheit
+        /// British thermal unit (thermochemical) inch per hour square foot degree Fahrenheit
         /// (rec20)
         /// </summary>
         [EnumStringValue("J48")]
         J48 = 1095,
 
         /// <summary>
-        /// British thermal unit (thermochemical) inch per second square foot degree Fahrenheit
+        /// British thermal unit (thermochemical) inch per second square foot degree Fahrenheit
         /// (rec20)
         /// </summary>
         [EnumStringValue("J49")]
@@ -8862,7 +8862,7 @@ namespace Percheron.EInvoicing
         LN = 43,
 
         /// <summary>
-        /// lot  [unit of procurement]
+        /// lot [unit of procurement]
         /// (rec20)
         /// </summary>
         [EnumStringValue("LO")]
@@ -9905,7 +9905,7 @@ namespace Percheron.EInvoicing
         MVA = 1488,
 
         /// <summary>
-        /// megawatt hour (1000 kW.h)
+        /// megawatt hour (1000 kW.h)
         /// (rec20)
         /// </summary>
         [EnumStringValue("MWH")]
@@ -12971,7 +12971,7 @@ namespace Percheron.EInvoicing
         XDC = 146,
 
         /// <summary>
-        /// Cage, Commonwealth Handling Equipment Pool  (CHEP)
+        /// Cage, Commonwealth Handling Equipment Pool (CHEP)
         /// (rec21)
         /// </summary>
         [EnumStringValue("XDG")]
@@ -13664,7 +13664,7 @@ namespace Percheron.EInvoicing
         XO6 = 1972,
 
         /// <summary>
-        /// Wooden pallet  40 cm x 80 cm
+        /// Wooden pallet 40 cm x 80 cm
         /// (Rec21)
         /// </summary>
         [EnumStringValue("XO7")]

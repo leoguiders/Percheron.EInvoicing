@@ -12,6 +12,9 @@ Rules:
   - existing members keep name and value; members whose code is no longer in the source get [Obsolete]
   - new members get the next free values, in code order, and are added to PublicAPI.Unshipped.txt
   - members are written in code order, every member carries [EnumStringValue]
+  - new member names: the code (default) or the PascalCase official name (naming = pascalName),
+    memberNames overrides single codes; a name clash is an error
+  - obsoleteMissing = false for subsets of larger lists: members outside the subset stay without [Obsolete]
   - output is deterministic; --check fails if regenerating would change a file
 
 Only the Python standard library is used (the xlsx is read with zipfile/ElementTree).
@@ -129,6 +132,20 @@ def member_name(code):
     return name if re.match(r"[A-Za-z]", name) else "_" + name
 
 
+def pascal_name(text):
+    """'Bonus for works ahead of schedule' -> 'BonusForWorksAheadOfSchedule' (naming = pascalName)."""
+    text = re.sub(r"[\u2019']", "", text)
+    words = re.findall(r"[A-Za-z0-9]+", text)
+    name = "".join(w[:1].upper() + w[1:].lower() for w in words)
+    return name if re.match(r"[A-Za-z]", name) else "_" + name
+
+
+def sort_key(code, mode):
+    if mode == "numeric" and code.isdigit():
+        return (0, int(code), code)
+    return (1, code.upper(), code)
+
+
 def xml_escape(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -154,9 +171,14 @@ def generate(repo, cfg, spec, check):
             continue
         name = r[col[spec["nameColumn"]]] if col[spec["nameColumn"]] < len(r) else None
         group = r[col[spec["groupColumn"]]] if spec.get("groupColumn") and col[spec["groupColumn"]] < len(r) else None
+        remarks = []
+        for column in spec.get("remarkColumns", []):
+            value = r[col[column]] if col[column] < len(r) else None
+            if value and value.strip():
+                remarks.append("%s: %s" % (column, " ".join(value.split())))
         if code in entries:
             raise SystemExit("%s: duplicate code %s" % (spec["name"], code))
-        entries[code] = {"name": (name or "").strip(), "group": (group or "").strip()}
+        entries[code] = {"name": " ".join((name or "").split()), "group": (group or "").strip(), "remarks": remarks}
 
     target = os.path.join(repo, spec["file"])
     project_dir = os.path.dirname(target)
@@ -174,12 +196,18 @@ def generate(repo, cfg, spec, check):
         code_to_member[code] = member
     next_value = max(values.values(), default=-1) + 1
     added = []
-    for code in sorted(entries):
+    overrides = spec.get("memberNames", {})
+    for code in sorted(entries, key=lambda c: sort_key(c, spec.get("sort"))):
         if code in code_to_member:
             continue
-        member = member_name(code)
+        if code in overrides:
+            member = overrides[code]
+        elif spec.get("naming") == "pascalName":
+            member = pascal_name(entries[code]["name"])
+        else:
+            member = member_name(code)
         if member in members:
-            raise SystemExit("%s: member name %s for code %s already used by code %s" % (spec["name"], member, code, members[member]["code"]))
+            raise SystemExit("%s: member name %s for code %s already used by code %s, add it to memberNames" % (spec["name"], member, code, members[member]["code"]))
         members[member] = {"code": code, "value": next_value}
         code_to_member[code] = member
         added.append(member)
@@ -196,9 +224,12 @@ def generate(repo, cfg, spec, check):
            "// </auto-generated>", "", "using System;", "", "namespace %s" % NAMESPACE, "{", "    /// <summary>"]
     for line in spec["summary"]:
         out.append("    /// " + xml_escape(line))
+    for line in spec.get("summaryXml", []):
+        out.append("    /// " + line)
     out += ["    ///", "    /// Source: " + xml_escape(src["title"]) + ", sheet '" + xml_escape(spec["sheet"]) + "'.", "    /// </summary>",
             "    public enum %s" % spec["name"], "    {"]
-    ordered = sorted(members.items(), key=lambda kv: (kv[1]["code"].upper(), kv[1]["code"]))
+    ordered = sorted(members.items(), key=lambda kv: sort_key(kv[1]["code"], spec.get("sort")))
+    obsolete_missing = spec.get("obsoleteMissing", True)
     for i, (member, m) in enumerate(ordered):
         code = m["code"]
         entry = entries.get(code)
@@ -207,10 +238,14 @@ def generate(repo, cfg, spec, check):
             out.append("        /// " + xml_escape(entry["name"] or code))
             if entry["group"]:
                 out.append("        /// (" + xml_escape(entry["group"]) + ")")
-        else:
+            for remark in entry["remarks"]:
+                out.append("        /// " + xml_escape(remark))
+        elif obsolete_missing:
             out.append("        /// No longer part of the code list.")
+        else:
+            out.append("        /// Not part of the EN 16931 subset of this code list.")
         out.append("        /// </summary>")
-        if entry is None:
+        if entry is None and obsolete_missing:
             out.append('        [Obsolete(%s)]' % cs_string("Code %s is no longer part of %s." % (code, src["title"])))
         args = [cs_string(code)] + [cs_string(v) for v in legacy.get(code, [])]
         out.append("        [EnumStringValue(%s)]" % ", ".join(args))
@@ -238,7 +273,7 @@ def generate(repo, cfg, spec, check):
             with open(unshipped, "w", encoding="utf-8", newline="\n") as f:
                 f.write("\n".join(merged) + "\n")
 
-    obsolete = sum(1 for m in members.values() if m["code"] not in entries)
+    obsolete = sum(1 for m in members.values() if m["code"] not in entries) if spec.get("obsoleteMissing", True) else 0
     print("%s: %d members (%d new, %d obsolete)" % (spec["name"], len(members), len(added), obsolete))
     return changed
 
