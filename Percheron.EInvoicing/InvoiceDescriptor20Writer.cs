@@ -573,7 +573,7 @@ namespace Percheron.EInvoicing
             _Writer.WriteEndElement(); // !ApplicableHeaderTradeAgreement
 
             _WriteComment(_Writer, options, InvoiceCommentConstants.ApplicableHeaderTradeDeliveryComment);
-            _Writer.WriteStartElement("ram", "ApplicableHeaderTradeDelivery"); // Pflichteintrag
+            _Writer.WriteMandatoryStartElement("ram", "ApplicableHeaderTradeDelivery"); // Pflichteintrag (BG-13), auch leer
 
             //RelatedSupplyChainConsignment --> SpecifiedLogisticsTransportMovement --> ModeCode // Only in extended profile
             if (this._Descriptor.TransportMode != null)

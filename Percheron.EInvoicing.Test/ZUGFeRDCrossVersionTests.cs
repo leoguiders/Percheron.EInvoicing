@@ -1291,8 +1291,11 @@ namespace Percheron.EInvoicing.Test
 
             // load dom, find any empty elements (elements without child nodes and without value) and fail if any is found
             var doc = XDocument.Parse(xmlContent, LoadOptions.SetLineInfo);
+            // ram:ApplicableHeaderTradeDelivery is mandatory in CII even without content;
+            // PEPPOL-EN16931-R008 exempts it as well.
             var emptyElements = doc.Descendants()
                 .Where(e => !e.Nodes().Any() && !e.Attributes().Any())
+                .Where(e => e.Name.LocalName != "ApplicableHeaderTradeDelivery")
                 .ToList();
             Assert.IsEmpty(emptyElements, $"Found empty elements in the XML: {string.Join("\r\n* ", emptyElements.Select(e => $"{e.Name.LocalName} (line {((IXmlLineInfo)e).LineNumber})"))}");
         } // !TestAvoidEmptyElementsWithMinimalInvoice()

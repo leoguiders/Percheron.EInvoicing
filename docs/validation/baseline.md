@@ -2,6 +2,7 @@
 
 Starting point for Phase 2: how the library behaves against the official validators before any functional change.
 Base: `main` at `44d70e3`. Raw results per file: [baseline-results.csv](baseline-results.csv).
+The CSV is updated with every fix, so its git history shows what each change improved; the figures below are the original baseline.
 
 ## Setup
 
@@ -39,6 +40,8 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 ## Findings (library)
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
+
+Fixed so far: 1.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
