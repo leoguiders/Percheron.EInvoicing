@@ -35,7 +35,10 @@ The key figure is the roundtrip of samples whose original is valid: every failur
 | `demodata/` (legacy, own test files) | 31 | 14 | 7 / 14 | 1 |
 
 ZUGFeRD/Factur-X CII is mostly fine. XRechnung, especially UBL, is the weak spot: 53 of 86 official test invoices
-no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 wherever the XML is valid.
+no longer validate after a roundtrip.
+
+Current state (after the fixes below, `baseline-results.csv`): ZUGFeRD 2.4 XML 50 / 50, PDF 53 / 54, ZUGFeRD 2.3.3
+35 / 35, KoSIT XRechnung test suite 85 / 86, `demodata/` 9 / 14. The table above is the report at the fork. The generated PDFs are valid PDF/A-3 wherever the XML is valid.
 
 ## Findings (library)
 

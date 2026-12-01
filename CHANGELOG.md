@@ -1,6 +1,7 @@
 # Changelog
 
-Changes compared to ZUGFeRD-csharp 18.0.1, the version Percheron.EInvoicing was forked from.
+Changes compared to ZUGFeRD-csharp, upstream commit `a9975a8` (October 27, 2026, after release 18.0.1), from which
+Percheron.EInvoicing was forked.
 Bug fixes from the validation baseline are listed in `docs/validation/baseline.md`.
 
 ## Unreleased
