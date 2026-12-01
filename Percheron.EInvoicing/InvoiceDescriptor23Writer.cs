@@ -68,12 +68,6 @@ namespace Percheron.EInvoicing
 
         internal override bool Validate(InvoiceDescriptor descriptor, bool throwExceptions = true)
         {
-            if (descriptor.Profile == Profile.BasicWL)
-            {
-                if (throwExceptions) { throw new UnsupportedException("Invalid profile used for ZUGFeRD 2.x invoice."); }
-                return false;
-            }
-
             if (descriptor.Profile != Profile.Extended) // check tax types, only extended profile allows tax types other than vat
             {
                 if (!descriptor.GetTradeLineItems().All(l => !l.TaxType.HasValue || l.TaxType.Equals(TaxTypes.VAT)))

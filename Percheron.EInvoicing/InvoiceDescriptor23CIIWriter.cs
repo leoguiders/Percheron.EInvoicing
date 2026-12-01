@@ -146,7 +146,7 @@ namespace Percheron.EInvoicing
             foreach (TradeLineItem tradeLineItem in this._Descriptor.GetTradeLineItems())
             {
                 _WriteComment(_Writer, options, InvoiceCommentConstants.IncludedSupplyChainTradeLineItemComment);
-                _Writer.WriteStartElement("ram", "IncludedSupplyChainTradeLineItem");
+                _Writer.WriteStartElement("ram", "IncludedSupplyChainTradeLineItem", ALL_PROFILES ^ (Profile.Minimum | Profile.BasicWL)); // BG-25, no invoice lines in MINIMUM and BASIC WL
 
                 #region AssociatedDocumentLineDocument
                 //Gruppierung von allgemeinen Positionsangaben
