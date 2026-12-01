@@ -321,10 +321,16 @@ namespace Percheron.EInvoicing
                     }
                     _Writer.WriteStartElement("cac", "Address");
                     _Writer.WriteOptionalElementString("cbc", "StreetName", this._Descriptor.ShipTo.Street);
-                    _Writer.WriteOptionalElementString("cbc", "AdditionalStreetName", this._Descriptor.ShipTo.AddressLine3);
+                    _Writer.WriteOptionalElementString("cbc", "AdditionalStreetName", this._Descriptor.ShipTo.Street2); // BT-76
                     _Writer.WriteOptionalElementString("cbc", "CityName", this._Descriptor.ShipTo.City);
                     _Writer.WriteOptionalElementString("cbc", "PostalZone", this._Descriptor.ShipTo.Postcode);
                     _Writer.WriteOptionalElementString("cbc", "CountrySubentity", this._Descriptor.ShipTo.CountrySubdivisionName);
+                    if (!string.IsNullOrWhiteSpace(this._Descriptor.ShipTo.AddressLine3)) // BT-165
+                    {
+                        _Writer.WriteStartElement("cac", "AddressLine");
+                        _Writer.WriteOptionalElementString("cbc", "Line", this._Descriptor.ShipTo.AddressLine3);
+                        _Writer.WriteEndElement(); // !AddressLine
+                    }
                     _Writer.WriteStartElement("cac", "Country");
                     if (this._Descriptor.ShipTo.Country.HasValue)
                     {

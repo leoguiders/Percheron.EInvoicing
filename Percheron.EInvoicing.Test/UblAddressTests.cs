@@ -19,7 +19,7 @@ namespace Percheron.EInvoicing.Test
 {
     /// <summary>
     /// UBL addresses: element order of cac:Address/cac:PostalAddress per the UBL 2.1 schema
-    /// (docs/validation/baseline.md, finding 2).
+    /// (docs/validation/baseline.md, finding 2) and mapping of the delivery address lines.
     /// </summary>
     [TestClass]
     public class UblAddressTests : TestBase
@@ -48,6 +48,39 @@ namespace Percheron.EInvoicing.Test
             _AssertSchemaOrder(address);
             Assert.AreEqual("3. Etage", address.Element(Cac + "AddressLine")?.Element(Cbc + "Line")?.Value);
         } // !PartyAddressFollowsSchemaOrder()
+
+
+        [TestMethod]
+        public void DeliveryAddressFollowsSchemaOrderAndKeepsAllLines()
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.ShipTo = new Party
+            {
+                Name = "Lager Süd",
+                Street = "Lagerstraße 1",
+                Street2 = "Tor 3",
+                AddressLine3 = "Rampe 7",
+                City = "Augsburg",
+                Postcode = "86150",
+                CountrySubdivisionName = "Bayern",
+                Country = CountryCodes.DE
+            };
+
+            XDocument doc = _SaveUbl(desc);
+
+            XElement address = doc.Descendants(Cac + "DeliveryLocation").Single().Element(Cac + "Address")!;
+            _AssertSchemaOrder(address);
+            Assert.AreEqual("Tor 3", address.Element(Cbc + "AdditionalStreetName")?.Value);
+            Assert.AreEqual("Rampe 7", address.Element(Cac + "AddressLine")?.Element(Cbc + "Line")?.Value);
+
+            using MemoryStream stream = new MemoryStream();
+            doc.Save(stream);
+            stream.Seek(0, SeekOrigin.Begin);
+            InvoiceDescriptor loaded = InvoiceDescriptor.Load(stream);
+            Assert.AreEqual("Lagerstraße 1", loaded.ShipTo.Street);
+            Assert.AreEqual("Tor 3", loaded.ShipTo.Street2);
+            Assert.AreEqual("Rampe 7", loaded.ShipTo.AddressLine3);
+        } // !DeliveryAddressFollowsSchemaOrderAndKeepsAllLines()
 
 
         private static XDocument _SaveUbl(InvoiceDescriptor desc)
