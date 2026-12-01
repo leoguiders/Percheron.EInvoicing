@@ -749,7 +749,7 @@ namespace Percheron.EInvoicing
                     }
 
                     _Writer.WriteStartElement("ram", "PayeePartyCreditorFinancialAccount");
-                    _Writer.WriteElementString("ram", "IBANID", creditorAccount.IBAN);
+                    _Writer.WriteOptionalElementString("ram", "IBANID", creditorAccount.IBAN); // otherwise ProprietaryID
                     _Writer.WriteOptionalElementString("ram", "AccountName", creditorAccount.Name);
                     _Writer.WriteOptionalElementString("ram", "ProprietaryID", creditorAccount.ID);
                     _Writer.WriteEndElement(); // !PayeePartyCreditorFinancialAccount
@@ -775,7 +775,7 @@ namespace Percheron.EInvoicing
                     }
 
                     _Writer.WriteStartElement("ram", "PayerPartyDebtorFinancialAccount");
-                    _Writer.WriteElementString("ram", "IBANID", debitorAccount.IBAN);
+                    _Writer.WriteOptionalElementString("ram", "IBANID", debitorAccount.IBAN); // otherwise ProprietaryID
                     _Writer.WriteOptionalElementString("ram", "ProprietaryID", debitorAccount.ID);
                     _Writer.WriteEndElement(); // !PayerPartyDebtorFinancialAccount
 

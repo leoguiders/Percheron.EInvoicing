@@ -726,7 +726,8 @@ namespace Percheron.EInvoicing
 
             #region 3. ContractReferencedDocument
             // BT-12
-            if (this._Descriptor.ContractReferencedDocument != null)
+            // IssuerAssignedID is mandatory in the schema; without it the reference is not written at all
+            if (!String.IsNullOrWhiteSpace(this._Descriptor.ContractReferencedDocument?.ID))
             {
                 _Writer.WriteStartElement("ram", "ContractReferencedDocument");
                 _Writer.WriteElementString("ram", "IssuerAssignedID", this._Descriptor.ContractReferencedDocument.ID);
@@ -756,7 +757,8 @@ namespace Percheron.EInvoicing
             #endregion
 
             #region SpecifiedProcuringProject
-            if (_Descriptor.SpecifiedProcuringProject != null)
+            // BT-11; a project without ID and name (an empty element in the source) is not written
+            if (!String.IsNullOrWhiteSpace(_Descriptor.SpecifiedProcuringProject?.ID) || !String.IsNullOrWhiteSpace(_Descriptor.SpecifiedProcuringProject?.Name))
             {
 
                 _Writer.WriteStartElement("ram", "SpecifiedProcuringProject", PROFILE_COMFORT_EXTENDED_XRECHNUNG);
@@ -971,7 +973,7 @@ namespace Percheron.EInvoicing
                     }
 
                     _Writer.WriteStartElement("ram", "PayeePartyCreditorFinancialAccount", ALL_PROFILES ^ Profile.Minimum);
-                    _Writer.WriteElementString("ram", "IBANID", account.IBAN);
+                    _Writer.WriteOptionalElementString("ram", "IBANID", account.IBAN); // BT-84 as IBAN, otherwise ProprietaryID
                     _Writer.WriteOptionalElementString("ram", "AccountName", account.Name, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
                     _Writer.WriteOptionalElementString("ram", "ProprietaryID", account.ID);
                     _Writer.WriteEndElement(); // !PayeePartyCreditorFinancialAccount
@@ -997,7 +999,7 @@ namespace Percheron.EInvoicing
                     }
 
                     _Writer.WriteStartElement("ram", "PayerPartyDebtorFinancialAccount", ALL_PROFILES ^ Profile.Minimum);
-                    _Writer.WriteElementString("ram", "IBANID", account.IBAN);
+                    _Writer.WriteOptionalElementString("ram", "IBANID", account.IBAN); // BT-84 as IBAN, otherwise ProprietaryID
                     _Writer.WriteOptionalElementString("ram", "AccountName", account.Name, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
                     _Writer.WriteOptionalElementString("ram", "ProprietaryID", account.ID);
                     _Writer.WriteEndElement(); // !PayerPartyDebtorFinancialAccount
@@ -1123,10 +1125,15 @@ namespace Percheron.EInvoicing
                             dueDate = dueDate ?? paymentTerms.DueDate;
                         }
 
-                        _Writer.WriteStartElement("ram", "Description");
-                        _Writer.WriteRawString(sbPaymentNotes.ToString().TrimEnd()); // BT-20
-                        _Writer.WriteRawString("\n");
-                        _Writer.WriteEndElement(); // !ram:Description
+                        // BT-20; skip it when there is no text (e.g. only a due date), empty elements violate PEPPOL-EN16931-R008
+                        string paymentNotes = sbPaymentNotes.ToString().TrimEnd();
+                        if (paymentNotes.Length > 0)
+                        {
+                            _Writer.WriteStartElement("ram", "Description");
+                            _Writer.WriteRawString(paymentNotes);
+                            _Writer.WriteRawString("\n");
+                            _Writer.WriteEndElement(); // !ram:Description
+                        }
                         if (dueDate.HasValue)
                         {
                             _Writer.WriteStartElement("ram", "DueDateDateTime");

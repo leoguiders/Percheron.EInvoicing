@@ -1128,7 +1128,7 @@ namespace Percheron.EInvoicing
 
                 if (taxRegistrations != null)
                 {
-                    foreach (var tax in taxRegistrations)
+                    foreach (var tax in taxRegistrations.Where(tr => !String.IsNullOrWhiteSpace(tr.No))) // no empty cbc:CompanyID (PEPPOL-EN16931-R008)
                     {
                         _Writer.WriteStartElement("cac", "PartyTaxScheme");
                         _Writer.WriteElementString("cbc", "CompanyID", tax.No);
