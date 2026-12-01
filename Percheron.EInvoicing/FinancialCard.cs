@@ -33,5 +33,12 @@ namespace Percheron.EInvoicing
         ///     Payment card holder name.
         /// </summary>
         public string CardholderName { get; set; }
+
+        /// <summary>
+        ///     Payment card network (e.g. VISA, MasterCard). UBL only (cac:CardAccount/cbc:NetworkID), there is no
+        ///     EN 16931 business term for it. The UBL schema requires the element; if this is empty, the UBL writer uses
+        ///     the placeholder "mapped-from-cii" like the KoSIT XRechnung test suite.
+        /// </summary>
+        public string NetworkId { get; set; }
     }
 }
