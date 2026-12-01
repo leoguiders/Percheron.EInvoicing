@@ -848,16 +848,19 @@ namespace Percheron.EInvoicing
                         _Writer.WriteElementString("cbc", "ChargeIndicator", "true");
                     }
 
+                    // Price discount (BT-147) and gross price (BT-148) use the same precision as the net price
+                    // (cbc:PriceAmount, BT-146, 4 decimals); rounding them to 2 breaks
+                    // net = gross - discount (PEPPOL-EN16931-R046), e.g. 168.125 - 10 = 158.125.
                     _Writer.WriteStartElement("cbc", "Amount"); // BT-147
                     _Writer.WriteAttributeString("currencyID", this._Descriptor.Currency.EnumToString());
-                    _Writer.WriteValue(_formatDecimal(tradeAllowanceCharge.ActualAmount));
+                    _Writer.WriteValue(_formatDecimal(tradeAllowanceCharge.ActualAmount, 4));
                     _Writer.WriteEndElement();
 
                     if (tradeAllowanceCharge.BasisAmount != null) // BT-148 is optional
                     {
                         _Writer.WriteStartElement("cbc", "BaseAmount"); // BT-148
                         _Writer.WriteAttributeString("currencyID", this._Descriptor.Currency.EnumToString());
-                        _Writer.WriteValue(_formatDecimal(tradeAllowanceCharge.BasisAmount));
+                        _Writer.WriteValue(_formatDecimal(tradeAllowanceCharge.BasisAmount, 4));
                         _Writer.WriteEndElement();
                     }
 
