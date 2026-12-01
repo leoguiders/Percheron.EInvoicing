@@ -1087,15 +1087,16 @@ namespace Percheron.EInvoicing
                 writer.WriteStartElement("cac", "PostalAddress");
                 _Writer.WriteOptionalElementString("cbc", "StreetName", party.Street);
                 _Writer.WriteOptionalElementString("cbc", "AdditionalStreetName", party.Street2);
+                _Writer.WriteElementString("cbc", "CityName", party.City);
+                _Writer.WriteElementString("cbc", "PostalZone", party.Postcode);
+                _Writer.WriteOptionalElementString("cbc", "CountrySubentity", party.CountrySubdivisionName);
+                // cac:AddressLine (address line 3, e.g. BT-162) follows CountrySubentity in the UBL Address sequence
                 if (!string.IsNullOrWhiteSpace(party.AddressLine3))
                 {
                     writer.WriteStartElement("cac", "AddressLine");
                     _Writer.WriteOptionalElementString("cbc", "Line", party.AddressLine3);
                     writer.WriteEndElement(); //!AddressLine
                 }
-                _Writer.WriteElementString("cbc", "CityName", party.City);
-                _Writer.WriteElementString("cbc", "PostalZone", party.Postcode);
-                _Writer.WriteOptionalElementString("cbc", "CountrySubentity", party.CountrySubdivisionName);
 
                 writer.WriteStartElement("cac", "Country");
                 if (party.Country.HasValue)
