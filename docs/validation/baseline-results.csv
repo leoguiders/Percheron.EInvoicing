@@ -370,7 +370,7 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standa
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.19a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R042
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
@@ -398,7 +398,7 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standa
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R046
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R046
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,

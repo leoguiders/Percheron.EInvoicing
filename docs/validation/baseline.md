@@ -41,7 +41,7 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 9, 11, 12.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 9, 10, 11, 12.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -75,7 +75,9 @@ Generated invoices (`InvoiceProvider`) additionally show:
 | 16 | ZUGFeRD 2.0 BASIC writes `ram:SellerAssignedID` where the schema expects `ram:Name` first; also why BASIC WL stays blocked for 2.0 | XSD | 2.0 writer |
 | 17 | Contact with both `PersonName` and `DepartmentName` (BT-41 twice). Mustang treats it as an error; the KoSIT XRechnung configuration rejects the document. Caused by the test data, but the writer could map it | CII-SR-465 | CII writer |
 
-Notes on open findings: finding 8 also covers UBL documents that use the XRechnung extension (`SubInvoiceLine`):
+Notes on open findings: finding 10 (BR-CO-16) turned out to be part of finding 8: the test invoice 05.01a uses the
+XRechnung extension, whose rules relax BR-CO-16, and loses the extension identifier on write.
+Finding 8 also covers UBL documents that use the XRechnung extension (`SubInvoiceLine`):
 the writer replaces the extension specification identifier with the standard one, so the standard scenario rejects
 the sub-invoice lines (UBL-CR-646).
 
