@@ -84,6 +84,15 @@ Not caused by the library, but relevant for the test corpus:
   test files). They are unsuitable as a validation corpus.
 - Caveat: original XRechnung PDFs are checked with Mustang, their roundtrip XML with the stricter KoSIT validator.
 
+## In CI
+
+The workflow `.github/workflows/validation.yml` (job "Validator roundtrip") runs the baseline on every pull
+request and compares it with `baseline-results.csv` (`tools/validation/compare_baseline.py`):
+
+- an entry that is valid in the committed file and is not valid any more fails the job (regression);
+- improvements and changed error IDs are reported as a warning and in the job summary; update
+  `baseline-results.csv` in the same PR (copy `results.csv` from the job artifact or a local run).
+
 ## Reproduce
 
 ```bash
@@ -93,6 +102,11 @@ python3 tools/validation/baseline.py --repo . --tools ../validators \
 ```
 
 Needs .NET SDK 10 and Java 17+. Runtime about 80 seconds. Writes `results.json` (all messages) and `results.csv`.
+Compare with the committed results:
+
+```bash
+python3 tools/validation/compare_baseline.py docs/validation/baseline-results.csv ../baseline-out/results.csv
+```
 
 ## Next steps
 
