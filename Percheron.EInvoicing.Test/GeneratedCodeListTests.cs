@@ -80,6 +80,35 @@ namespace Percheron.EInvoicing.Test
 
 
         [TestMethod]
+        public void TaxTypeSttSurvivesTheRoundtripAndSitIsObsolete()
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.TradeLineItems.ForEach(i => i.TaxType = TaxTypes.STT); // state/provincial sales tax, EXTENDED only
+
+            InvoiceDescriptor loaded = _roundtrip(desc, ZUGFeRDVersion.Version23, Profile.Extended);
+            Assert.AreEqual(TaxTypes.STT, loaded.TradeLineItems[0].TaxType);
+
+            // SIT is not a UNTDID 5153 code (misspelt STT), kept for compatibility
+            Assert.IsNotNull(typeof(TaxTypes).GetField(nameof(TaxTypes.STT)));
+            Assert.IsNotNull(typeof(TaxTypes).GetField("SIT").GetCustomAttributes(typeof(System.ObsoleteAttribute), false).SingleOrDefault());
+        } // !TaxTypeSttSurvivesTheRoundtripAndSitIsObsolete()
+
+
+        [TestMethod]
+        public void LineStatusCodesFromFacturXListSurviveTheRoundtrip()
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.TradeLineItems[0].SetLineStatus(LineStatusCodes.Observe, LineStatusReasonCodes.DETAIL); // new UNTDID 1229 code
+
+            InvoiceDescriptor loaded = _roundtrip(desc, ZUGFeRDVersion.Version23, Profile.Extended);
+            Assert.AreEqual(LineStatusCodes.Observe, loaded.TradeLineItems[0].AssociatedDocument.LineStatusCode);
+
+            // Unknown = 0 is a deliberate extra member, not an obsolete code
+            Assert.IsFalse(typeof(LineStatusCodes).GetField(nameof(LineStatusCodes.Unknown)).GetCustomAttributes(typeof(System.ObsoleteAttribute), false).Any());
+        } // !LineStatusCodesFromFacturXListSurviveTheRoundtrip()
+
+
+        [TestMethod]
         public void ExistingMembersKeepTheirValues()
         {
             // values are part of the public API (PublicAPI.Shipped.txt), the generator must never change them
