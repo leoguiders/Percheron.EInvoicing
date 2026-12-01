@@ -121,6 +121,8 @@ namespace Percheron.EInvoicing
                 { "urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.2", Profile.XRechnung },
                 { "urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.3", Profile.XRechnung },
                 { "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0", Profile.XRechnung },
+                { XRechnungExtensionSpecificationIdentifier, Profile.XRechnung },
+                { XRechnungCvdSpecificationIdentifier, Profile.XRechnung },
                 { "urn.cpro.gouv.fr:1p0:ereporting", Profile.EReporting }
             };
 
@@ -133,6 +135,44 @@ namespace Percheron.EInvoicing
                 return Profile.Unknown;
             }
         } // !FromString()
+
+
+        /// <summary>XRechnung 3.0 extension (BT-24), allows e.g. sub-invoice lines.</summary>
+        internal const string XRechnungExtensionSpecificationIdentifier = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0";
+
+        /// <summary>XRechnung 3.0 for the Clean Vehicles Directive (CVD) (BT-24).</summary>
+        internal const string XRechnungCvdSpecificationIdentifier = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9";
+
+        /// <summary>
+        /// Specification identifiers (BT-24) that a writer keeps from <see cref="InvoiceDescriptor.SpecificationIdentifier"/>
+        /// for <see cref="Profile.XRechnung"/>; all others are replaced by the default identifier of the profile.
+        /// </summary>
+        private static readonly HashSet<string> _XRechnungVariantIdentifiers = new HashSet<string>
+        {
+            "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+            XRechnungExtensionSpecificationIdentifier
+            // XRechnungCvdSpecificationIdentifier is recognised when reading, but not kept: the CVD rules
+            // (BR-DE-CVD-*) need vehicle data that the model does not cover yet, so CVD invoices are written
+            // as standard XRechnung.
+        };
+
+
+        /// <summary>
+        /// Specification identifier (BT-24) to write: the one read into <see cref="InvoiceDescriptor.SpecificationIdentifier"/>
+        /// if it is a known variant of the profile being written (XRechnung 3.0 standard, extension), otherwise the
+        /// default identifier of the profile.
+        /// </summary>
+        internal static string GetSpecificationIdentifier(this InvoiceDescriptor descriptor, ZUGFeRDVersion version)
+        {
+            if (descriptor.Profile == Profile.XRechnung &&
+                descriptor.SpecificationIdentifier != null &&
+                _XRechnungVariantIdentifiers.Contains(descriptor.SpecificationIdentifier.Trim()))
+            {
+                return descriptor.SpecificationIdentifier.Trim();
+            }
+
+            return descriptor.Profile.EnumToString(version);
+        } // !GetSpecificationIdentifier()
 
 
         internal static string EnumToString(this Profile profile, ZUGFeRDVersion version)

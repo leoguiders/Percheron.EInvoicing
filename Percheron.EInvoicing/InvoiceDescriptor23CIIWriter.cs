@@ -106,7 +106,7 @@ namespace Percheron.EInvoicing
 
             _Writer.WriteStartElement("ram", "GuidelineSpecifiedDocumentContextParameter");
             //Gruppierung der Anwendungsempfehlungsinformationen
-            _Writer.WriteElementString("ram", "ID", this._Descriptor.Profile.EnumToString(ZUGFeRDVersion.Version23));
+            _Writer.WriteElementString("ram", "ID", this._Descriptor.GetSpecificationIdentifier(ZUGFeRDVersion.Version23)); // BT-24
             _Writer.WriteEndElement(); // !ram:GuidelineSpecifiedDocumentContextParameter
             _Writer.WriteEndElement(); // !rsm:ExchangedDocumentContext
             #endregion

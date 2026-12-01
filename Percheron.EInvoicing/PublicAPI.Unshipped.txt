@@ -1,2 +1,4 @@
 Percheron.EInvoicing.FinancialCard.NetworkId.get -> string
 Percheron.EInvoicing.FinancialCard.NetworkId.set -> void
+Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.get -> string
+Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.set -> void

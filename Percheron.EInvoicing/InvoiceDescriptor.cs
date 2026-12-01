@@ -306,6 +306,16 @@ namespace Percheron.EInvoicing
         public Profile Profile { get; internal set; } = Profile.Basic;
 
         /// <summary>
+        /// Specification identifier (BT-24) as read from the document (CII GuidelineSpecifiedDocumentContextParameter/ID,
+        /// UBL CustomizationID). It distinguishes variants of a profile, e.g. XRechnung 3.0 standard, extension and CVD.
+        ///
+        /// When saving with <see cref="Profile.XRechnung"/>, the XRechnung 3.0 extension identifier set here is written
+        /// instead of the default; any other value is ignored and the default identifier of the profile is written.
+        /// XRechnung CVD is recognised when reading but written as standard XRechnung (CVD data is not modelled yet).
+        /// </summary>
+        public string SpecificationIdentifier { get; set; }
+
+        /// <summary>
         /// Document name (free text)
         /// </summary>
         public string Name { get; set; }
