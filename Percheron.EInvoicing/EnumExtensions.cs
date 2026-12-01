@@ -34,16 +34,10 @@ namespace Percheron.EInvoicing
                 throw new InvalidOperationException("This method is not allowed for Profile enum. Please use Profile extension functions instead.");
             }
 
-            // eventually use attribute value
-            FieldInfo field = value.GetType().GetField(value.ToString());
-            if (field != null)
+            // EnumStringValue if set, member name otherwise; undefined values fall back to the number
+            if (EnumCodeCache<T>.ToCode.TryGetValue(value, out string code))
             {
-                // Prüft, ob das EnumStringValueAttribute gesetzt ist
-                var attribute = field.GetCustomAttribute<EnumStringValueAttribute>();
-                if (attribute != null)
-                {
-                    return attribute.Value;
-                }
+                return code;
             }
 
             return value.ToString("g");
@@ -99,29 +93,15 @@ namespace Percheron.EInvoicing
                 return null;
             }
 
-            // find out if we have custom mapping
-            foreach (var field in typeof(T).GetFields())
-            {
-                var attribute = field.GetCustomAttribute<EnumStringValueAttribute>();
-                if (attribute != null)
-                {
-                    if (attribute.Value.Equals(value, StringComparison.OrdinalIgnoreCase) ||
-                        attribute.LegacyValues.Any(v => v.Equals(value, StringComparison.OrdinalIgnoreCase)))
-                    {
-                        return (T)field.GetValue(null);
-                    }
-                }
-            }
-
-            // use default behavior if we have no custom mapping
-            if (Enum.TryParse(value, true, out T result))
+            // EnumStringValue, its legacy values, or the member name (case-insensitive).
+            // Numeric strings are deliberately not parsed as enum values: an unknown code such as "999"
+            // must not turn into whatever member happens to have that number.
+            if (EnumCodeCache<T>.FromCode.TryGetValue(value, out T result))
             {
                 return result;
             }
-            else
-            {
-                return null;
-            }
+
+            return null;
         } // !StringToNullableEnum()
 
 
@@ -172,5 +152,54 @@ namespace Percheron.EInvoicing
 
             return allowedValues.Contains(input.Value);
         } // !In()
+    }
+
+
+    /// <summary>
+    /// Per enum type: member -> code and code -> member, built once via reflection.
+    /// The code list enums have thousands of members, scanning the attributes on every call is too slow.
+    /// </summary>
+    internal static class EnumCodeCache<T> where T : Enum
+    {
+        internal static readonly Dictionary<T, string> ToCode;
+        internal static readonly Dictionary<string, T> FromCode;
+
+        static EnumCodeCache()
+        {
+            ToCode = new Dictionary<T, string>();
+            FromCode = new Dictionary<string, T>(StringComparer.OrdinalIgnoreCase);
+            List<KeyValuePair<string, T>> legacy = new List<KeyValuePair<string, T>>();
+            List<KeyValuePair<string, T>> names = new List<KeyValuePair<string, T>>();
+
+            foreach (FieldInfo field in typeof(T).GetFields(BindingFlags.Public | BindingFlags.Static))
+            {
+                T member = (T)field.GetValue(null);
+                EnumStringValueAttribute attribute = field.GetCustomAttribute<EnumStringValueAttribute>();
+                string code = attribute?.Value ?? field.Name;
+
+                if (!ToCode.ContainsKey(member)) // first member wins for duplicate values
+                {
+                    ToCode[member] = code;
+                }
+                if (!FromCode.ContainsKey(code))
+                {
+                    FromCode[code] = member;
+                }
+                if (attribute != null)
+                {
+                    legacy.AddRange(attribute.LegacyValues.Select(v => new KeyValuePair<string, T>(v, member)));
+                }
+                names.Add(new KeyValuePair<string, T>(field.Name, member));
+            }
+
+            // official codes win over legacy values, legacy values over member names
+            foreach (KeyValuePair<string, T> pair in legacy.Concat(names))
+            {
+                if (!FromCode.ContainsKey(pair.Key))
+                {
+                    FromCode[pair.Key] = pair.Value;
+                }
+            }
+        } // !EnumCodeCache()
     }
 }

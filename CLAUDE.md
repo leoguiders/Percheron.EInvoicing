@@ -19,6 +19,7 @@ Main consumers run on .NET Framework 4.8, so Framework compatibility is a hard r
 - `documentation/`, `demodata/` – vendored specifications and sample files (third-party terms, see NOTICE.txt).
 - `docs/` – user documentation; `docs/validation/` holds the validation baseline.
 - `tools/validation/` – validation baseline: pinned validators (`validators.json`), `fetch_validators.py`, `baseline.py`.
+- `tools/codelists/` – code list generator: `codelists.json` (pinned sources, enum mapping), `generate.py`.
 - `tools/Percheron.EInvoicing.Baseline/` – console helper that writes library output for the baseline (not in the solution).
 
 ## Build and test
@@ -45,7 +46,10 @@ The net48 test targets build everywhere but run only on Windows (CI matrix).
   validator run must be green.
 - The CI job "Validator roundtrip" must not report regressions. When a change improves results, update
   `docs/validation/baseline-results.csv` in the same PR (run `tools/validation/baseline.py`, copy `results.csv`).
-- Never handwrite code lists (use the generator); never edit vendored spec files in `documentation/` or `demodata/`.
+- Never handwrite code lists: enums listed in `tools/codelists/codelists.json` are generated
+  (`python3 tools/codelists/generate.py`, CI runs it with `--check`). Existing members keep their value,
+  codes dropped from the official list become `[Obsolete]`, never removed. Never edit vendored spec files in
+  `documentation/` or `demodata/`.
 - Existing upstream license headers stay untouched. New `.cs` files use the standard Apache header
   (`Licensed under the Apache License, Version 2.0 ...`), not the ASF header.
 - Mechanical changes (renames, formatting) go in separate commits from functional changes.

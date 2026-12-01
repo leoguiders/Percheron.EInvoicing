@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "en16931": {
+      "path": "documentation/zugferd240en/Documentation/2_EN16931 code lists values v16 - used from 2025-11-15.xlsx",
+      "sha256": "727bf8607044f4cedeed774b7d653ff49bca3469bd29b981b1f5acfe8876252e",
+      "title": "EN16931 code lists values v16 (used from 2025-11-15)",
+      "url": "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931"
+    }
+  },
+  "enums": [
+    {
+      "name": "QuantityCodes",
+      "file": "Percheron.EInvoicing/QuantityCodes.cs",
+      "source": "en16931",
+      "sheet": "Unit",
+      "codeColumn": "Code",
+      "nameColumn": "Name",
+      "groupColumn": "Source",
+      "summary": [
+        "Unit of measure codes (BT-130, BT-150): UN/ECE Recommendation 20 and Recommendation 21.",
+        "Rec 21 codes (packaging) start with X and have three characters."
+      ],
+      "legacyValues": {
+        "C62": ["PCE"],
+        "H18": ["HAR"],
+        "KMT": ["KTM"],
+        "XBC": ["BC"],
+        "XBO": ["BO"],
+        "XCT": ["CT"],
+        "XOK": ["D64"],
+        "XPX": ["PX"]
+      }
+    }
+  ]
+}
