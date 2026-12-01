@@ -695,7 +695,10 @@ namespace Percheron.EInvoicing
             {
                 _Writer.WriteStartElement("cbc", "CreditedQuantity");
             }
-            _Writer.WriteAttributeString("unitCode", tradeLineItem.UnitCode.EnumToString());
+            if (tradeLineItem.UnitCode.HasValue) // BT-130; no unitCode="" when the unit is unknown (e.g. sub-invoice lines)
+            {
+                _Writer.WriteAttributeString("unitCode", tradeLineItem.UnitCode.EnumToString());
+            }
             _Writer.WriteValue(_formatDecimal(tradeLineItem.BilledQuantity, 4));
             _Writer.WriteEndElement(); // !InvoicedQuantity || CreditedQuantity
 
@@ -819,7 +822,10 @@ namespace Percheron.EInvoicing
             if (tradeLineItem.NetQuantity.HasValue)
             {
                 _Writer.WriteStartElement("cbc", "BaseQuantity"); // BT-149
-                _Writer.WriteAttributeString("unitCode", tradeLineItem.UnitCode.EnumToString()); // BT-150
+                if (tradeLineItem.UnitCode.HasValue) // BT-150
+                {
+                    _Writer.WriteAttributeString("unitCode", tradeLineItem.UnitCode.EnumToString());
+                }
                 _Writer.WriteValue(_formatDecimal(tradeLineItem.NetQuantity));
                 _Writer.WriteEndElement();
             }

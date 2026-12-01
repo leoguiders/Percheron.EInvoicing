@@ -307,7 +307,7 @@ namespace Percheron.EInvoicing
                     _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.GrossUnitPrice, 2, 4); // BT-148
                     if (tradeLineItem.GrossQuantity.HasValue)
                     {
-                        _writeElementWithAttribute(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.GrossQuantity.Value, 4));
+                        _writeElementWithAttribute(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.GrossQuantity.Value, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                     }
 
                     foreach (AbstractTradeAllowanceCharge tradeAllowanceCharge in tradeLineItem.GetTradeAllowanceCharges())
@@ -336,7 +336,7 @@ namespace Percheron.EInvoicing
 
                 if (tradeLineItem.NetQuantity.HasValue)
                 {
-                    _writeElementWithAttribute(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4));
+                    _writeElementWithAttribute(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                 }
                 _Writer.WriteEndElement(); // ram:NetPriceProductTradePrice
 
@@ -345,7 +345,7 @@ namespace Percheron.EInvoicing
                 if (_Descriptor.Profile != Profile.Basic)
                 {
                     _Writer.WriteStartElement("ram", "SpecifiedLineTradeDelivery");
-                    _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                    _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                     if ((tradeLineItem.ChargeFreeQuantity.HasValue) && (descriptor.Profile == Profile.Extended))
                     {
                         _writeElementWithAttribute(_Writer, "ram", "ChargeFreeQuantity", "unitCode", tradeLineItem.ChargeFreeUnitCode.EnumToString(), _formatDecimal(tradeLineItem.ChargeFreeQuantity, 4));
@@ -400,7 +400,7 @@ namespace Percheron.EInvoicing
                 else
                 {
                     _Writer.WriteStartElement("ram", "SpecifiedLineTradeDelivery");
-                    _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                    _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                     _Writer.WriteEndElement(); // !ram:SpecifiedLineTradeDelivery
                 }
 
@@ -1156,10 +1156,13 @@ namespace Percheron.EInvoicing
         } // !_writeOptionalAdaptiveAmount()
 
 
-        private void _writeElementWithAttribute(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue)
+        private void _writeElementWithAttribute(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, bool omitEmptyAttribute = false)
         {
             writer.WriteStartElement(prefix, tagName);
-            writer.WriteAttributeString(attributeName, attributeValue);
+            if (!omitEmptyAttribute || !String.IsNullOrWhiteSpace(attributeValue))
+            {
+                writer.WriteAttributeString(attributeName, attributeValue);
+            }
             writer.WriteValue(nodeValue);
             writer.WriteEndElement(); // !tagName
         } // !_writeElementWithAttribute()
