@@ -1,0 +1,67 @@
+name: Validation
+
+# Roundtrip of the official samples through the library, checked with the official validators
+# (KoSIT validator + XRechnung configuration, Mustang). Fails on any regression against
+# docs/validation/baseline-results.csv. See docs/validation/baseline.md.
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  roundtrip:
+    name: Validator roundtrip
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Setup Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: '21'
+
+    - name: Cache validators
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/validators
+        key: validators-${{ hashFiles('tools/validation/validators.json') }}
+
+    - name: Fetch validators (pinned, checksum-verified)
+      run: python3 tools/validation/fetch_validators.py "$RUNNER_TEMP/validators"
+
+    - name: Run baseline
+      run: >-
+        python3 tools/validation/baseline.py --repo . --tools "$RUNNER_TEMP/validators"
+        --testsuite "$RUNNER_TEMP/validators/testsuite" --out "$RUNNER_TEMP/baseline"
+
+    - name: Compare with committed baseline
+      run: >-
+        python3 tools/validation/compare_baseline.py docs/validation/baseline-results.csv
+        "$RUNNER_TEMP/baseline/results.csv" --summary "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: validation-results
+        path: |
+          ${{ runner.temp }}/baseline/results.csv
+          ${{ runner.temp }}/baseline/results.json
+        if-no-files-found: ignore
