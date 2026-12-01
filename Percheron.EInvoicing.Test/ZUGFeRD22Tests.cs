@@ -2367,7 +2367,7 @@ namespace Percheron.EInvoicing.Test
             Assert.AreEqual(GlobalIDSchemeIdentifiers.GLN, loadedInvoice.Seller.GlobalID.SchemeID);
             Assert.AreEqual("4000001123452", loadedInvoice.Seller.GlobalID.ID);
             Assert.AreEqual("Max Mustermann", loadedInvoice.SellerContact.Name);
-            Assert.AreEqual("Muster-Einkauf", loadedInvoice.SellerContact.OrgUnit);
+            Assert.IsTrue(String.IsNullOrEmpty(loadedInvoice.SellerContact.OrgUnit)); // CII-SR-465: PersonName wins over DepartmentName for the seller
             Assert.AreEqual("Max@Mustermann.de", loadedInvoice.SellerContact.EmailAddress);
             Assert.AreEqual("+49891234567", loadedInvoice.SellerContact.PhoneNo);
 
@@ -3007,7 +3007,7 @@ namespace Percheron.EInvoicing.Test
             InvoiceDescriptor loadedInvoice = InvoiceDescriptor.Load(ms);
 
             Assert.AreEqual(sellerContact, loadedInvoice.SellerContact.Name);
-            Assert.AreEqual(orgUnit, loadedInvoice.SellerContact.OrgUnit);
+            Assert.IsTrue(String.IsNullOrEmpty(loadedInvoice.SellerContact.OrgUnit)); // CII-SR-465: PersonName wins over DepartmentName for the seller
             Assert.AreEqual(emailAddress, loadedInvoice.SellerContact.EmailAddress);
             Assert.AreEqual(phoneNo, loadedInvoice.SellerContact.PhoneNo);
             Assert.AreEqual(faxNo, loadedInvoice.SellerContact.FaxNo);

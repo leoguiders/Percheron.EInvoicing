@@ -12,22 +12,22 @@ generate,generated,gen_Version23_Basic_UBL,Version23,Basic,UBL,,library-error,LI
 generate,generated,gen_Version23_Comfort_UBL,Version23,Comfort,UBL,,library-error,LIBRARY
 generate,generated,gen_Version23_Extended_UBL,Version23,Extended,UBL,,library-error,LIBRARY
 generate,generated,gen_Version23_Minimum_UBL,Version23,Minimum,UBL,,library-error,LIBRARY
-generate,generated,generate/gen_Version20_Basic_CII.xml,Version20,Basic,CII,mustang,invalid,CII-SR-465 XSD
-generate,generated,generate/gen_Version20_Comfort_CII.xml,Version20,Comfort,CII,mustang,invalid,CII-SR-465
-generate,generated,generate/gen_Version20_Extended_CII.xml,Version20,Extended,CII,mustang,invalid,CII-SR-465
-generate,generated,generate/gen_Version20_Minimum_CII.xml,Version20,Minimum,CII,mustang,invalid,XSD
+generate,generated,generate/gen_Version20_Basic_CII.xml,Version20,Basic,CII,mustang,valid,
+generate,generated,generate/gen_Version20_Comfort_CII.xml,Version20,Comfort,CII,mustang,valid,
+generate,generated,generate/gen_Version20_Extended_CII.xml,Version20,Extended,CII,mustang,valid,
+generate,generated,generate/gen_Version20_Minimum_CII.xml,Version20,Minimum,CII,mustang,valid,
 generate,generated,generate/gen_Version23_BasicWL_CII.xml,Version23,BasicWL,CII,mustang,valid,
 generate,generated,generate/gen_Version23_Basic_CII.xml,Version23,Basic,CII,mustang,valid,
-generate,generated,generate/gen_Version23_Comfort_CII.xml,Version23,Comfort,CII,mustang,invalid,CII-SR-465
-generate,generated,generate/gen_Version23_Extended_CII.xml,Version23,Extended,CII,mustang,invalid,CII-SR-465
-generate,generated,generate/gen_Version23_Minimum_CII.xml,Version23,Minimum,CII,mustang,invalid,XSD
-generate,generated,generate/gen_Version23_XRechnung_CII.xml,Version23,XRechnung,CII,kosit,invalid,
+generate,generated,generate/gen_Version23_Comfort_CII.xml,Version23,Comfort,CII,mustang,valid,
+generate,generated,generate/gen_Version23_Extended_CII.xml,Version23,Extended,CII,mustang,valid,
+generate,generated,generate/gen_Version23_Minimum_CII.xml,Version23,Minimum,CII,mustang,valid,
+generate,generated,generate/gen_Version23_XRechnung_CII.xml,Version23,XRechnung,CII,kosit,valid,
 generate,generated,generate/gen_Version23_XRechnung_UBL.xml,Version23,XRechnung,UBL,kosit,valid,
 generate,generated-pdf,generate/gen_Version23_BasicWL_CII.pdf,Version23,BasicWL,CII,mustang,valid,
 generate,generated-pdf,generate/gen_Version23_Basic_CII.pdf,Version23,Basic,CII,mustang,valid,
-generate,generated-pdf,generate/gen_Version23_Comfort_CII.pdf,Version23,Comfort,CII,mustang,invalid,CII-SR-465
-generate,generated-pdf,generate/gen_Version23_Extended_CII.pdf,Version23,Extended,CII,mustang,invalid,CII-SR-465
-generate,generated-pdf,generate/gen_Version23_Minimum_CII.pdf,Version23,Minimum,CII,mustang,invalid,XSD
+generate,generated-pdf,generate/gen_Version23_Comfort_CII.pdf,Version23,Comfort,CII,mustang,valid,
+generate,generated-pdf,generate/gen_Version23_Extended_CII.pdf,Version23,Extended,CII,mustang,valid,
+generate,generated-pdf,generate/gen_Version23_Minimum_CII.pdf,Version23,Minimum,CII,mustang,valid,
 generate,generated-pdf,generate/gen_Version23_XRechnung_CII.pdf,Version23,XRechnung,CII,mustang,valid,
 original,demodata,demodata/ZUGFeRD-invoice-1.0.xml,,,,mustang,valid,
 original,demodata,demodata/ZUGFeRD-invoice-pdflib.xml,,,,mustang,invalid,XSD
@@ -322,7 +322,7 @@ roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,Ver
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EREPORTING-factur-x.xml,Version23,EReporting,CII,mustang,invalid,OTHER
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml,Version23,Extended,CII,mustang,valid,
-roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,invalid,XSD
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,valid,
 roundtrip,demodata,demodata/zugferd22/zugferd_23_local_namespaces.xml,Version23,Extended,CII,mustang,invalid,BR-02 BR-03 BR-06 BR-07 BR-08 BR-09 BR-10 BR-11 BR-13 BR-14 BR-15 BR-16 BR-CO-18 BR-FXEXT-CO-13 BR-FXEXT-CO-15 BR-FXEXT-CO-16 FX-SCH-A-000041 FX-SCH-A-000043 FX-SCH-A-000044 FX-SCH-A-000173 FX-SCH-A-000265 XSD
 roundtrip,demodata,demodata/zugferd22/zugferd_23_namespace.xml,Version23,XRechnung,CII,kosit,invalid,BR-DE-30 BR-DE-31 PEPPOL-EN16931-R001 PEPPOL-EN16931-R110
 roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000704
@@ -448,9 +448,9 @@ roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDE
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,invalid,
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,invalid,
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,Version23,BasicWL,CII,mustang,valid,
@@ -503,9 +503,9 @@ roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoic
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4__.xml,Version23,Extended,CII,mustang,invalid,BR-S-05
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,invalid,
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,invalid,
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung_fx.pdf,Version23,Minimum,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf,Version23,BasicWL,CII,mustang,valid,
@@ -558,6 +558,6 @@ roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubIn
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4___fx.pdf,Version23,Extended,CII,mustang,invalid,BR-S-05
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung_fx.pdf,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf,Version23,XRechnung,CII,kosit,invalid,
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf,Version23,XRechnung,CII,kosit,invalid,
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung_fx.pdf,Version23,XRechnung,CII,kosit,invalid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf,Version23,XRechnung,CII,kosit,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf,Version23,XRechnung,CII,kosit,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung_fx.pdf,Version23,XRechnung,CII,kosit,valid,

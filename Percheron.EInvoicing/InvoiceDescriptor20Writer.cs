@@ -126,7 +126,7 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); // !udt:DateTimeString
                 _Writer.WriteEndElement(); // !IssueDateTime
             }
-            _writeNotes(_Writer, this._Descriptor.Notes);
+            _writeNotes(_Writer, this._Descriptor.Notes, ALL_PROFILES ^ Profile.Minimum); // BT-22, not in MINIMUM
             _Writer.WriteEndElement(); // !rsm:ExchangedDocument
             #endregion
 
@@ -140,7 +140,7 @@ namespace Percheron.EInvoicing
             foreach (TradeLineItem tradeLineItem in this._Descriptor.GetTradeLineItems())
             {
                 _WriteComment(_Writer, options, InvoiceCommentConstants.IncludedSupplyChainTradeLineItemComment);
-                _Writer.WriteStartElement("ram", "IncludedSupplyChainTradeLineItem");
+                _Writer.WriteStartElement("ram", "IncludedSupplyChainTradeLineItem", ALL_PROFILES ^ (Profile.Minimum | Profile.BasicWL)); // BG-25, no invoice lines in MINIMUM and BASIC WL
 
                 if (tradeLineItem.AssociatedDocument != null)
                 {
@@ -171,10 +171,10 @@ namespace Percheron.EInvoicing
                     _writeElementWithAttribute(_Writer, "ram", "GlobalID", "schemeID", tradeLineItem.GlobalID.SchemeID.Value.EnumToString(), tradeLineItem.GlobalID.ID);
                 }
 
-                _Writer.WriteOptionalElementString("ram", "SellerAssignedID", tradeLineItem.SellerAssignedID);
-                _Writer.WriteOptionalElementString("ram", "BuyerAssignedID", tradeLineItem.BuyerAssignedID);
+                _Writer.WriteOptionalElementString("ram", "SellerAssignedID", tradeLineItem.SellerAssignedID, Profile.Comfort | Profile.Extended); // BT-155, not in BASIC
+                _Writer.WriteOptionalElementString("ram", "BuyerAssignedID", tradeLineItem.BuyerAssignedID, Profile.Comfort | Profile.Extended); // BT-156, not in BASIC
                 _Writer.WriteOptionalElementString("ram", "Name", tradeLineItem.Name);
-                _Writer.WriteOptionalElementString("ram", "Description", tradeLineItem.Description);
+                _Writer.WriteOptionalElementString("ram", "Description", tradeLineItem.Description, Profile.Comfort | Profile.Extended); // BT-154, not in BASIC
 
                 if (tradeLineItem.ApplicableProductCharacteristics != null && tradeLineItem.ApplicableProductCharacteristics.Any())
                 {
@@ -593,7 +593,7 @@ namespace Percheron.EInvoicing
 
             if (this._Descriptor.ActualDeliveryDate.HasValue)
             {
-                _Writer.WriteStartElement("ram", "ActualDeliverySupplyChainEvent");
+                _Writer.WriteStartElement("ram", "ActualDeliverySupplyChainEvent", ALL_PROFILES ^ Profile.Minimum); // BT-72, ApplicableHeaderTradeDelivery is empty in MINIMUM
                 _Writer.WriteStartElement("ram", "OccurrenceDateTime");
                 _Writer.WriteStartElement("udt", "DateTimeString");
                 _Writer.WriteAttributeString("format", "102");
@@ -709,12 +709,12 @@ namespace Percheron.EInvoicing
                 if ((this._Descriptor.PaymentMeans != null) && this._Descriptor.PaymentMeans.TypeCode.HasValue)
                 {
                     _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementPaymentMeansComment);
-                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementPaymentMeans");
+                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementPaymentMeans", ALL_PROFILES ^ Profile.Minimum); // BG-16, not in MINIMUM
 
                     if ((this._Descriptor.PaymentMeans != null) && this._Descriptor.PaymentMeans.TypeCode.HasValue)
                     {
                         _Writer.WriteElementString("ram", "TypeCode", this._Descriptor.PaymentMeans.TypeCode.EnumToString());
-                        _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information);
+                        _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information, Profile.Comfort | Profile.Extended); // BT-82, not in BASIC
 
                         if (this._Descriptor.PaymentMeans.FinancialCard != null)
                         {
@@ -732,12 +732,12 @@ namespace Percheron.EInvoicing
                 foreach (BankAccount creditorAccount in this._Descriptor.GetCreditorFinancialAccounts())
                 {
                     _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementPaymentMeansComment);
-                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementPaymentMeans");
+                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementPaymentMeans", ALL_PROFILES ^ Profile.Minimum); // BG-16, not in MINIMUM
 
                     if ((this._Descriptor.PaymentMeans != null) && this._Descriptor.PaymentMeans.TypeCode.HasValue)
                     {
                         _Writer.WriteElementString("ram", "TypeCode", this._Descriptor.PaymentMeans.TypeCode.EnumToString());
-                        _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information);
+                        _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information, Profile.Comfort | Profile.Extended); // BT-82, not in BASIC
 
                         if (this._Descriptor.PaymentMeans.FinancialCard != null)
                         {
@@ -750,13 +750,13 @@ namespace Percheron.EInvoicing
 
                     _Writer.WriteStartElement("ram", "PayeePartyCreditorFinancialAccount");
                     _Writer.WriteOptionalElementString("ram", "IBANID", creditorAccount.IBAN); // otherwise ProprietaryID
-                    _Writer.WriteOptionalElementString("ram", "AccountName", creditorAccount.Name);
+                    _Writer.WriteOptionalElementString("ram", "AccountName", creditorAccount.Name, Profile.Comfort | Profile.Extended); // BT-85, not in BASIC
                     _Writer.WriteOptionalElementString("ram", "ProprietaryID", creditorAccount.ID);
                     _Writer.WriteEndElement(); // !PayeePartyCreditorFinancialAccount
 
                     if (!String.IsNullOrWhiteSpace(creditorAccount.BIC))
                     {
-                        _Writer.WriteStartElement("ram", "PayeeSpecifiedCreditorFinancialInstitution");
+                        _Writer.WriteStartElement("ram", "PayeeSpecifiedCreditorFinancialInstitution", Profile.Comfort | Profile.Extended); // BT-86, not in BASIC
                         _Writer.WriteElementString("ram", "BICID", creditorAccount.BIC);
                         _Writer.WriteOptionalElementString("ram", "GermanBankleitzahlID", creditorAccount.Bankleitzahl);
                         _Writer.WriteEndElement(); // !PayeeSpecifiedCreditorFinancialInstitution
@@ -766,12 +766,12 @@ namespace Percheron.EInvoicing
 
                 foreach (BankAccount debitorAccount in this._Descriptor.GetDebitorFinancialAccounts())
                 {
-                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementPaymentMeans");
+                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementPaymentMeans", ALL_PROFILES ^ Profile.Minimum); // BG-16, not in MINIMUM
 
                     if ((this._Descriptor.PaymentMeans != null) && this._Descriptor.PaymentMeans.TypeCode.HasValue)
                     {
                         _Writer.WriteElementString("ram", "TypeCode", this._Descriptor.PaymentMeans.TypeCode.EnumToString());
-                        _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information);
+                        _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information, Profile.Comfort | Profile.Extended); // BT-82, not in BASIC
                     }
 
                     _Writer.WriteStartElement("ram", "PayerPartyDebtorFinancialAccount");
@@ -993,9 +993,9 @@ namespace Percheron.EInvoicing
             //  16. SpecifiedTradeSettlementHeaderMonetarySummation
             _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementHeaderMonetarySummationComment);
             _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementHeaderMonetarySummation");
-            _writeOptionalAmount(_Writer, "ram", "LineTotalAmount", this._Descriptor.LineTotalAmount);
-            _writeOptionalAmount(_Writer, "ram", "ChargeTotalAmount", this._Descriptor.ChargeTotalAmount);
-            _writeOptionalAmount(_Writer, "ram", "AllowanceTotalAmount", this._Descriptor.AllowanceTotalAmount);
+            _writeOptionalAmount(_Writer, "ram", "LineTotalAmount", this._Descriptor.LineTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
+            _writeOptionalAmount(_Writer, "ram", "ChargeTotalAmount", this._Descriptor.ChargeTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
+            _writeOptionalAmount(_Writer, "ram", "AllowanceTotalAmount", this._Descriptor.AllowanceTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
             _writeOptionalAmount(_Writer, "ram", "TaxBasisTotalAmount", this._Descriptor.TaxBasisAmount);
             _writeOptionalAmount(_Writer, "ram", "TaxTotalAmount", this._Descriptor.TaxTotalAmount, forceCurrency: true);
 
@@ -1013,7 +1013,7 @@ namespace Percheron.EInvoicing
 
             if (this._Descriptor.TotalPrepaidAmount.HasValue)
             {
-                _writeOptionalAmount(_Writer, "ram", "TotalPrepaidAmount", this._Descriptor.TotalPrepaidAmount.Value);
+                _writeOptionalAmount(_Writer, "ram", "TotalPrepaidAmount", this._Descriptor.TotalPrepaidAmount.Value, profile: ALL_PROFILES ^ Profile.Minimum); // BT-113, not in MINIMUM
             }
 
             _writeOptionalAmount(_Writer, "ram", "DuePayableAmount", this._Descriptor.DuePayableAmount);
@@ -1173,7 +1173,7 @@ namespace Percheron.EInvoicing
             foreach (Tax tax in this._Descriptor.GetApplicableTradeTaxes())
             {
                 _WriteComment(writer, options, InvoiceCommentConstants.ApplicableTradeTaxComment);
-                writer.WriteStartElement("ram", "ApplicableTradeTax");
+                writer.WriteStartElement("ram", "ApplicableTradeTax", ALL_PROFILES ^ Profile.Minimum); // BG-23, no VAT breakdown in MINIMUM
 
                 writer.WriteStartElement("ram", "CalculatedAmount");
                 writer.WriteValue(_formatDecimal(tax.TaxAmount));
@@ -1233,13 +1233,13 @@ namespace Percheron.EInvoicing
         } // !_writeOptionalTaxes()
 
 
-        private void _writeNotes(ProfileAwareXmlTextWriter writer, List<Note> notes)
+        private void _writeNotes(ProfileAwareXmlTextWriter writer, List<Note> notes, Profile profile = Profile.Unknown)
         {
             if (notes.Count > 0)
             {
                 foreach (Note note in notes)
                 {
-                    writer.WriteStartElement("ram", "IncludedNote");
+                    writer.WriteStartElement("ram", "IncludedNote", profile);
                     if (note.ContentCode.HasValue)
                     {
                         writer.WriteElementString("ram", "ContentCode", note.ContentCode.EnumToString());
@@ -1265,45 +1265,46 @@ namespace Percheron.EInvoicing
                 {
                     if (party.ID.SchemeID.HasValue && party.ID.SchemeID.HasValue)
                     {
-                        writer.WriteStartElement("ram", "ID");
+                        writer.WriteStartElement("ram", "ID", ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
                         writer.WriteAttributeString("schemeID", party.ID.SchemeID.Value.EnumToString());
                         writer.WriteValue(party.ID.ID);
                         writer.WriteEndElement();
                     }
                     else
                     {
-                        writer.WriteElementString("ram", "ID", party.ID.ID);
+                        writer.WriteElementString("ram", "ID", party.ID.ID, ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
                     }
                 }
 
                 if ((party.GlobalID != null) && !String.IsNullOrWhiteSpace(party.GlobalID.ID) && party.GlobalID.SchemeID.HasValue)
                 {
-                    writer.WriteStartElement("ram", "GlobalID");
+                    writer.WriteStartElement("ram", "GlobalID", ALL_PROFILES ^ Profile.Minimum); // not in MINIMUM
                     writer.WriteAttributeString("schemeID", party.GlobalID.SchemeID.Value.EnumToString());
                     writer.WriteValue(party.GlobalID.ID);
                     writer.WriteEndElement();
                 }
                 writer.WriteOptionalElementString("ram", "Name", party.Name);
                 writer.WriteOptionalElementString("ram", "Description", party.Description, PROFILE_COMFORT_EXTENDED_XRECHNUNG); // BT-33
-                _writeOptionalContact(writer, "ram", "DefinedTradeContact", contact);
+                _writeOptionalContact(writer, "ram", "DefinedTradeContact", contact, Profile.Comfort | Profile.Extended, singleContactPoint: partyTag == "SellerTradeParty"); // BG-6, not in MINIMUM and BASIC
 
                 writer.WriteStartElement("ram", "PostalTradeAddress");
-                writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode);
+                // MINIMUM only has CountryID in the address
+                writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode, ALL_PROFILES ^ Profile.Minimum);
                 string lineOneValue = !string.IsNullOrWhiteSpace(party.Street2) ? party.Street2 : (!string.IsNullOrWhiteSpace(party.ContactName) ? party.ContactName : party.Street);
                 string lineTwoValue = (!string.IsNullOrWhiteSpace(party.Street2) || !string.IsNullOrWhiteSpace(party.ContactName)) ? party.Street : null;
-                writer.WriteOptionalElementString("ram", "LineOne", lineOneValue);
-                writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue);
+                writer.WriteOptionalElementString("ram", "LineOne", lineOneValue, ALL_PROFILES ^ Profile.Minimum);
+                writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue, ALL_PROFILES ^ Profile.Minimum);
 
-                writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3); // BT-163
+                writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3, ALL_PROFILES ^ Profile.Minimum); // BT-163
 
-                writer.WriteOptionalElementString("ram", "CityName", party.City);
+                writer.WriteOptionalElementString("ram", "CityName", party.City, ALL_PROFILES ^ Profile.Minimum);
 
                 if (party.Country.HasValue)
                 {
                     writer.WriteElementString("ram", "CountryID", party.Country.Value.EnumToString());
                 }
 
-                writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName); // BT-79
+                writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName, ALL_PROFILES ^ Profile.Minimum); // BT-79
                 writer.WriteEndElement(); // !PostalTradeAddress
 
                 if (taxRegistrations != null)
@@ -1326,14 +1327,17 @@ namespace Percheron.EInvoicing
         } // !_writeOptionalParty()
 
 
-        private void _writeOptionalContact(ProfileAwareXmlTextWriter writer, string prefix, string contactTag, Contact contact)
+        private void _writeOptionalContact(ProfileAwareXmlTextWriter writer, string prefix, string contactTag, Contact contact, Profile profile = Profile.Unknown, bool singleContactPoint = false)
         {
             if (contact != null)
             {
-                writer.WriteStartElement(prefix, contactTag);
-
+                writer.WriteStartElement(prefix, contactTag, profile);
                 writer.WriteOptionalElementString("ram", "PersonName", contact.Name);
-                writer.WriteOptionalElementString("ram", "DepartmentName", contact.OrgUnit);
+                // BT-41: for the seller only one of PersonName and DepartmentName is allowed (CII-SR-465), PersonName wins
+                if (!singleContactPoint || String.IsNullOrWhiteSpace(contact.Name))
+                {
+                    writer.WriteOptionalElementString("ram", "DepartmentName", contact.OrgUnit);
+                }
 
                 if (!String.IsNullOrWhiteSpace(contact.PhoneNo))
                 {
