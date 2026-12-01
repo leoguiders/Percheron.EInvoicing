@@ -21,6 +21,11 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
 - Code list enums are generated from the official lists (`tools/codelists`). Existing members keep name and
   numeric value; codes dropped from a list are marked `[Obsolete]`.
 - `QuantityCodes`: complete UN/ECE Rec 20 and Rec 21 (2162 codes instead of 169), from the EN16931 code lists v16.
+- Also generated from the EN16931 code lists v16: `CountryCodes`, `CurrencyCodes` (+`CNH`), `TaxExemptionReasonCodes`
+  (+`VATEX_EU_135_1`), `ElectronicAddressSchemeIdentifiers` (+1), `GlobalIDSchemeIdentifiers` (+4),
+  `PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes` (full UNTDID 4451, +374),
+  `ReferenceTypeCodes` (full UNTDID 1153, +780), `InvoiceType` (+`CustomsInvoice`). The XML documentation of these
+  enums now carries the official code names instead of the former hand-written texts.
 
 ### New API
 

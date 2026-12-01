@@ -15,9 +15,20 @@ Compatibility rules:
   `PublicAPI.Shipped.txt`/`PublicAPI.Unshipped.txt`; new members get the next free values.
 - A code that disappears from the official list stays in the enum and is marked `[Obsolete]`.
 - Every member carries `[EnumStringValue]` with the official code, so members like `_10` write `10`.
+- New member names: the code itself (default, e.g. `CNH`, `VATEX_EU_135_1`) or, for enums with descriptive
+  names, the PascalCase official name (`"naming": "pascalName"`, e.g. `CustomsInvoice`). `memberNames` sets a
+  name for single codes; a clash with an existing name stops the generator.
+- Subsets of larger lists (`"obsoleteMissing": false`, e.g. `InvoiceType`, `AllowanceReasonCodes`): members
+  outside the EN 16931 subset are kept without `[Obsolete]`, they may be valid in EXTENDED.
 
 To update a list: put the new official file into `documentation/`, change `path` and `sha256` in
 `codelists.json`, run the generator, build (the PublicAPI analyzers check the new members), run the tests and
 the validation baseline.
 
-Generated so far: `QuantityCodes` (UN/ECE Rec 20/21). Further enums follow.
+Generated from the EN 16931 code lists workbook: `QuantityCodes`, `CountryCodes`, `CurrencyCodes`,
+`TaxExemptionReasonCodes`, `ElectronicAddressSchemeIdentifiers`, `GlobalIDSchemeIdentifiers`,
+`PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes`, `ReferenceTypeCodes`,
+`InvoiceType`.
+
+Not generated (yet): `TaxCategoryCodes` (the workbook only has the EN 16931 subset, the enum carries more
+UNTDID 5305 codes) and enums whose lists are not in the workbook (e.g. `ContentCodes`, `LineStatusCodes`).
