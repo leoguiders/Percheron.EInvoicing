@@ -98,5 +98,15 @@ namespace Percheron.EInvoicing
             _options.AutomaticallyCleanInvalidCharacters = true;
             return this;
         } // !AutomaticallyCleanInvalidCharacters()
+
+
+        /// <summary>
+        /// Skips the built-in plausibility checks before saving, see <see cref="InvoiceFormatOptions.SkipValidation"/>.
+        /// </summary>
+        public InvoiceOptionsBuilder SkipValidation()
+        {
+            _options.SkipValidation = true;
+            return this;
+        } // !SkipValidation()
     }
 }

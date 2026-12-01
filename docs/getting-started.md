@@ -223,6 +223,16 @@ stream.Flush();
 stream.Close();    
 ```
 
+Every save (`Save(stream)`, `Save(filename)` and the PDF methods) first runs the built-in plausibility checks,
+e.g. allowed tax types per profile and the XRechnung rules BR-DE-2/5/6/7/17, and throws a `MissingDataException` or
+`UnsupportedException` before anything is written. These checks are a small subset of the official rules; they do not
+replace a validator run. If a check is wrong for your case, you can skip them explicitly:
+
+```csharp
+InvoiceFormatOptions options = InvoiceOptionsBuilder.Create().SkipValidation().Build();
+desc.Save(stream, ZUGFeRDVersion.Version23, Profile.XRechnung, ZUGFeRDFormats.CII, options);
+```
+
 
 
 # Working with ZUGFeRD PDF files

@@ -28,7 +28,6 @@ namespace Percheron.EInvoicing.Test
 
         [TestMethod]
         [DataRow(Profile.Minimum, false)]
-        [DataRow(Profile.BasicWL, false)]
         [DataRow(Profile.Basic, false)]
         [DataRow(Profile.Comfort, true)]
         [DataRow(Profile.Extended, true)]

@@ -47,6 +47,39 @@ namespace Percheron.EInvoicing.Pdf.Test
 
 
         [TestMethod]
+        public async Task SaveToPdfValidatesUnlessSkipped()
+        {
+            string sourcePath = _makeSurePathIsCrossPlatformCompatible(@"..\..\..\dummy.pdf");
+            InvoiceDescriptor descriptor = new InvoiceProvider().CreateInvoice();
+            descriptor.SellerContact = null; // violates BR-DE-2
+
+            using (FileStream source = File.OpenRead(sourcePath))
+            using (MemoryStream target = new MemoryStream())
+            {
+                bool thrown = false;
+                try
+                {
+                    await InvoicePdfProcessor.SaveToPdfAsync(target, ZUGFeRDVersion.Version23, Profile.XRechnung, ZUGFeRDFormats.CII, source, descriptor);
+                }
+                catch (MissingDataException)
+                {
+                    thrown = true;
+                }
+                Assert.IsTrue(thrown, "MissingDataException expected (BR-DE-2)");
+                Assert.AreEqual(0, target.Length);
+            }
+
+            InvoiceFormatOptions options = InvoiceOptionsBuilder.Create().SkipValidation().Build();
+            using (FileStream source = File.OpenRead(sourcePath))
+            using (MemoryStream target = new MemoryStream())
+            {
+                await InvoicePdfProcessor.SaveToPdfAsync(target, ZUGFeRDVersion.Version23, Profile.XRechnung, ZUGFeRDFormats.CII, source, descriptor, options);
+                Assert.IsTrue(target.Length > 0);
+            }
+        } // !SaveToPdfValidatesUnlessSkipped()
+
+
+        [TestMethod]
         public async Task BasicSaveFileAndEmbedFonts()
         {
             string sourcePath = @"..\..\..\not-embedded.pdf";

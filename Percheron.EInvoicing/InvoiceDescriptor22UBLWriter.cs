@@ -1262,8 +1262,8 @@ namespace Percheron.EInvoicing
 
         internal override bool Validate(InvoiceDescriptor descriptor, bool throwExceptions = true)
         {
-            throw new NotImplementedException();
-        }
+            return true; // validated by InvoiceDescriptor23Writer, which selects this writer
+        } // !Validate()
 
 
         private bool _IsInvoiceAccordingToUBLSpecification(InvoiceType type)

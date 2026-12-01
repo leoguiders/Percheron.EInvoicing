@@ -2,3 +2,5 @@ Percheron.EInvoicing.FinancialCard.NetworkId.get -> string
 Percheron.EInvoicing.FinancialCard.NetworkId.set -> void
 Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.get -> string
 Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.set -> void
+Percheron.EInvoicing.InvoiceFormatOptions.SkipValidation.get -> bool
+Percheron.EInvoicing.InvoiceOptionsBuilder.SkipValidation() -> Percheron.EInvoicing.InvoiceOptionsBuilder

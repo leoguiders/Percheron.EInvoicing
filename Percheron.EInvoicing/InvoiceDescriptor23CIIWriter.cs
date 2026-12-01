@@ -2155,7 +2155,7 @@ namespace Percheron.EInvoicing
         /// </summary>
         internal override bool Validate(InvoiceDescriptor descriptor, bool throwExceptions = true)
         {
-            return false;
+            return true; // validated by InvoiceDescriptor23Writer, which selects this writer
         } // !Validate()
     }
 }

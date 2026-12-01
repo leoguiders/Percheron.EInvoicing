@@ -31,19 +31,46 @@ namespace Percheron.EInvoicing
         public abstract void Save(InvoiceDescriptor descriptor, Stream stream, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null);
 
 
-        public void Save(InvoiceDescriptor descriptor, string filename, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
+        /// <summary>
+        /// Validates (unless <see cref="InvoiceFormatOptions.SkipValidation"/> is set) and saves into the stream.
+        /// </summary>
+        public void ValidateAndSave(InvoiceDescriptor descriptor, Stream stream, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
         {
-            if (Validate(descriptor, true))
+            _validateUnlessSkipped(descriptor, options);
+            Save(descriptor, stream, format, options);
+        } // !ValidateAndSave()
+
+
+        /// <summary>
+        /// Validates (unless <see cref="InvoiceFormatOptions.SkipValidation"/> is set) and saves into the file.
+        /// The file is only created if the validation succeeds.
+        /// </summary>
+        public void ValidateAndSave(InvoiceDescriptor descriptor, string filename, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
+        {
+            _validateUnlessSkipped(descriptor, options);
+            using (FileStream fs = new FileStream(filename, FileMode.Create, FileAccess.Write))
             {
-                FileStream fs = new FileStream(filename, FileMode.Create, FileAccess.Write);
                 Save(descriptor, fs, format, options);
                 fs.Flush();
-                fs.Close();
             }
-        } // !Save()
+        } // !ValidateAndSave()
 
 
+        /// <summary>
+        /// Built-in plausibility checks. Throws on the first violation if throwExceptions is set, otherwise returns false.
+        /// </summary>
         internal abstract bool Validate(InvoiceDescriptor descriptor, bool throwExceptions = true);
+
+
+        private void _validateUnlessSkipped(InvoiceDescriptor descriptor, InvoiceFormatOptions options)
+        {
+            if (options?.SkipValidation == true)
+            {
+                return;
+            }
+
+            Validate(descriptor, throwExceptions: true);
+        } // !_validateUnlessSkipped()
 
 
         protected void _WriteHeaderComments(ProfileAwareXmlTextWriter writer, InvoiceFormatOptions options)

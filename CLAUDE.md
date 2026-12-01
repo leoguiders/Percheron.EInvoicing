@@ -34,7 +34,7 @@ The net48 test targets build everywhere but run only on Windows (CI matrix).
 
 - Targets: libraries `netstandard2.0;net462;net48;net8.0`, tests `net8.0;net48`.
   No APIs beyond netstandard2.0 in library code; modern C# syntax is fine (LangVersion latest + PolySharp).
-- Public API changes only via `PublicAPI.Unshipped.txt`; no breaking changes. Undeclared changes fail the
+- Public API changes only via `PublicAPI.Unshipped.txt`; no breaking changes (behaviour changes only after agreement, listed in `CHANGELOG.md`). Undeclared changes fail the
   build (RS0016/RS0017). To declare new members:
   `dotnet format analyzers <project>.csproj --diagnostics RS0016 --severity info`; if it formats nothing,
   add the lines by hand in the same format (e.g. `Namespace.Type.Property.get -> string`), the build checks them.
