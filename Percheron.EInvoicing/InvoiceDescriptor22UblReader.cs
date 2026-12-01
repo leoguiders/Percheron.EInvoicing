@@ -321,7 +321,8 @@ namespace Percheron.EInvoicing
                 tempPaymentMeans.FinancialCard = new FinancialCard()
                 {
                     Id = financialCardId,
-                    CardholderName = financialCardCardholderName
+                    CardholderName = financialCardCardholderName,
+                    NetworkId = XmlUtils.NodeAsString(doc.DocumentElement, "//cac:PaymentMeans/cac:CardAccount/cbc:NetworkID", nsmgr)
                 };
             }
 

@@ -372,8 +372,9 @@ namespace Percheron.EInvoicing
                         if (this._Descriptor.PaymentMeans.FinancialCard != null)
                         {
                             _Writer.WriteStartElement("cac", "CardAccount", Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                            _Writer.WriteElementString("cbc", "PrimaryAccountNumberID", this._Descriptor.PaymentMeans.FinancialCard.Id);
-                            _Writer.WriteOptionalElementString("cbc", "HolderName", this._Descriptor.PaymentMeans.FinancialCard.CardholderName);
+                            _Writer.WriteElementString("cbc", "PrimaryAccountNumberID", this._Descriptor.PaymentMeans.FinancialCard.Id); // BT-87
+                            _Writer.WriteElementString("cbc", "NetworkID", _CardNetworkId(this._Descriptor.PaymentMeans.FinancialCard)); // mandatory in UBL
+                            _Writer.WriteOptionalElementString("cbc", "HolderName", this._Descriptor.PaymentMeans.FinancialCard.CardholderName); // BT-88
                             _Writer.WriteEndElement(); //!CardAccount
                         }
                         _Writer.WriteEndElement(); // !PaymentMeans
@@ -395,8 +396,9 @@ namespace Percheron.EInvoicing
                         if (this._Descriptor.PaymentMeans.FinancialCard != null)
                         {
                             _Writer.WriteStartElement("cac", "CardAccount", Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                            _Writer.WriteElementString("cbc", "PrimaryAccountNumberID", this._Descriptor.PaymentMeans.FinancialCard.Id);
-                            _Writer.WriteOptionalElementString("cbc", "HolderName", this._Descriptor.PaymentMeans.FinancialCard.CardholderName);
+                            _Writer.WriteElementString("cbc", "PrimaryAccountNumberID", this._Descriptor.PaymentMeans.FinancialCard.Id); // BT-87
+                            _Writer.WriteElementString("cbc", "NetworkID", _CardNetworkId(this._Descriptor.PaymentMeans.FinancialCard)); // mandatory in UBL
+                            _Writer.WriteOptionalElementString("cbc", "HolderName", this._Descriptor.PaymentMeans.FinancialCard.CardholderName); // BT-88
                             _Writer.WriteEndElement(); //!CardAccount
                         }
                     }
@@ -940,6 +942,16 @@ namespace Percheron.EInvoicing
 
             writer.WriteEndElement();
         } // !_WriteCommodityClassification()
+
+
+        /// <summary>
+        /// cbc:NetworkID is mandatory in the UBL schema but has no EN 16931 business term. Without a value the
+        /// placeholder of the KoSIT XRechnung test suite is used.
+        /// </summary>
+        private static string _CardNetworkId(FinancialCard card)
+        {
+            return String.IsNullOrWhiteSpace(card.NetworkId) ? "mapped-from-cii" : card.NetworkId;
+        } // !_CardNetworkId()
 
 
         private void _writeOptionalParty(ProfileAwareXmlTextWriter writer, PartyTypes partyType, Party party, Contact contact = null, ElectronicAddress ElectronicAddress = null, List<TaxRegistration> taxRegistrations = null)
