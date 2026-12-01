@@ -232,7 +232,7 @@ def main():
         return path
 
     with open(os.path.join(out, "results.csv"), "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["set", "group", "input", "version", "profile", "format", "validator", "status", "errors"])
         for e in sorted(entries, key=lambda e: (e["set"], e["group"], rel(e.get("input") or e.get("file") or e.get("name")))):
             errors = sorted({m["id"] for m in e.get("messages", []) if m["severity"] == "error"})
