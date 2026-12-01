@@ -64,13 +64,19 @@ schematron rules only on schema-valid documents):
 | 11 | UBL tax representative (BG-11): name and VAT identifier are lost on roundtrip, city and postcode written empty | BR-18, BR-56 | 10 | UBL reader/writer |
 | 12 | Empty `cbc:CompanyID` written in UBL | PEPPOL-EN16931-R008 | 2 | UBL writer |
 | 13 | `InvoiceDescriptor.Save(Stream, ...)` skips `Validate()`; only `Save(string filename, ...)` runs the profile and XRechnung checks | – | – | API behaviour |
+| 14 | UBL item net price does not equal gross price minus price discount | PEPPOL-EN16931-R046 | 2 | UBL writer |
 
 Generated invoices (`InvoiceProvider`) additionally show:
 
-- **Profile gates for MINIMUM:** `ram:GlobalID` (2.3) and `ram:IncludedNote` (2.0) are written although the MINIMUM schema does not allow them.
-- **2.0 BASIC:** `ram:SellerAssignedID` written where the schema expects `ram:Name` first.
-- **CII-SR-465:** contact with both `PersonName` and `DepartmentName` (BT-41). Mustang treats it as an error; the KoSIT
-  XRechnung configuration rejects the document. Caused by the test data, but the writer could map it.
+| # | Finding | Rule | Area |
+|---|---|---|---|
+| 15 | Profile gates for MINIMUM: `ram:GlobalID` (2.3) and `ram:IncludedNote` (2.0) are written although the MINIMUM schema does not allow them | XSD | CII writers |
+| 16 | ZUGFeRD 2.0 BASIC writes `ram:SellerAssignedID` where the schema expects `ram:Name` first; also why BASIC WL stays blocked for 2.0 | XSD | 2.0 writer |
+| 17 | Contact with both `PersonName` and `DepartmentName` (BT-41 twice). Mustang treats it as an error; the KoSIT XRechnung configuration rejects the document. Caused by the test data, but the writer could map it | CII-SR-465 | CII writer |
+
+Notes on open findings: finding 8 also covers UBL documents that use the XRechnung extension (`SubInvoiceLine`):
+the writer replaces the extension specification identifier with the standard one, so the standard scenario rejects
+the sub-invoice lines (UBL-CR-646).
 
 ## Findings (corpus)
 
