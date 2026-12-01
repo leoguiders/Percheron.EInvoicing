@@ -19,6 +19,7 @@ Main consumers run on .NET Framework 4.8, so Framework compatibility is a hard r
 - `documentation/`, `demodata/` – vendored specifications and sample files (third-party terms, see NOTICE.txt).
 - `docs/` – user documentation; `docs/validation/` holds the validation baseline.
 - `tools/validation/` – validation baseline: pinned validators (`validators.json`), `fetch_validators.py`, `baseline.py`.
+- `tools/check_license_headers.py` – license header check (rules in `.licenserc.json`), runs in CI.
 - `tools/codelists/` – code list generator: `codelists.json` (pinned sources, enum mapping), `generate.py`.
 - `tools/Percheron.EInvoicing.Baseline/` – console helper that writes library output for the baseline (not in the solution).
 
