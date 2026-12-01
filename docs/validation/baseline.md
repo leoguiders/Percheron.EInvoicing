@@ -41,7 +41,7 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3.
+Fixed so far: 1, 2, 3, 11.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|

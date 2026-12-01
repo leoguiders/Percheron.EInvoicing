@@ -296,7 +296,7 @@ namespace Percheron.EInvoicing
 
             if (this._Descriptor.SellerTaxRepresentative != null)
             {
-                _writeOptionalParty(_Writer, PartyTypes.SellerTaxRepresentativeTradeParty, this._Descriptor.SellerTaxRepresentative);
+                _writeOptionalParty(_Writer, PartyTypes.SellerTaxRepresentativeTradeParty, this._Descriptor.SellerTaxRepresentative, taxRegistrations: this._Descriptor.SellerTaxRepresentativeTaxRegistration);
             }
 
             // Delivery = ShipToTradeParty
@@ -1081,7 +1081,18 @@ namespace Percheron.EInvoicing
                     }
                 }
 
-                if (!string.IsNullOrWhiteSpace(party.SpecifiedLegalOrganization?.TradingBusinessName))
+                if (partyType == PartyTypes.SellerTaxRepresentativeTradeParty)
+                {
+                    // BT-62: the seller tax representative name is cac:PartyName/cbc:Name in UBL
+                    // (PartyLegalEntity and Contact are not allowed here, UBL-CR-335/336)
+                    if (!string.IsNullOrWhiteSpace(party.Name))
+                    {
+                        writer.WriteStartElement("cac", "PartyName");
+                        writer.WriteElementString("cbc", "Name", party.Name);
+                        writer.WriteEndElement();//!PartyName
+                    }
+                }
+                else if (!string.IsNullOrWhiteSpace(party.SpecifiedLegalOrganization?.TradingBusinessName))
                 {
                     writer.WriteStartElement("cac", "PartyName");
                     writer.WriteStartElement("cbc", "Name");
@@ -1128,7 +1139,8 @@ namespace Percheron.EInvoicing
                     }
                 }
                 
-                if ((party.SpecifiedLegalOrganization != null) || !String.IsNullOrWhiteSpace(party.Description) || !String.IsNullOrWhiteSpace(party.Name))
+                bool isTaxRepresentative = partyType == PartyTypes.SellerTaxRepresentativeTradeParty;
+                if (!isTaxRepresentative && ((party.SpecifiedLegalOrganization != null) || !String.IsNullOrWhiteSpace(party.Description) || !String.IsNullOrWhiteSpace(party.Name)))
                 {
                     writer.WriteStartElement("cac", "PartyLegalEntity");
 
@@ -1156,7 +1168,7 @@ namespace Percheron.EInvoicing
                     writer.WriteEndElement(); //!PartyLegalEntity
                 }
 
-                if (contact != null)
+                if (contact != null && !isTaxRepresentative)
                 {
                     writer.WriteStartElement("cac", "Contact");
                     writer.WriteOptionalElementString("cbc", "Name", contact.Name);
