@@ -38,7 +38,7 @@ namespace Percheron.EInvoicing.Pdf
 {
     internal class InvoiceDescriptorPdfSaver
     {
-        internal static async Task SaveAsync(Stream targetStream, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, Stream pdfSourceStream, InvoiceDescriptor descriptor, string password = null)
+        internal static async Task SaveAsync(Stream targetStream, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, Stream pdfSourceStream, InvoiceDescriptor descriptor, string password = null, InvoiceFormatOptions options = null)
         {
             if (pdfSourceStream == null)
             {
@@ -53,7 +53,7 @@ namespace Percheron.EInvoicing.Pdf
             string invoiceFilename = _DetermineFilenameBasedOnVersionAndProfile(version, profile);
 
             MemoryStream xmlSourceStream = new MemoryStream();
-            descriptor.Save(xmlSourceStream, version, profile, format);
+            descriptor.Save(xmlSourceStream, version, profile, format, options); // validates unless options.SkipValidation is set
             xmlSourceStream.Seek(0, SeekOrigin.Begin);
 
             byte[] outputDocumentBytes;
@@ -80,7 +80,7 @@ namespace Percheron.EInvoicing.Pdf
         } // !SaveAsync()
 
 
-        internal static async Task SaveAsync(string targetPath, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, string pdfSourcePath, InvoiceDescriptor descriptor, string password = null)
+        internal static async Task SaveAsync(string targetPath, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, string pdfSourcePath, InvoiceDescriptor descriptor, string password = null, InvoiceFormatOptions options = null)
         {
             if (!File.Exists(pdfSourcePath))
             {
@@ -95,7 +95,7 @@ namespace Percheron.EInvoicing.Pdf
             using (FileStream pdfSourceStream = File.OpenRead(pdfSourcePath))
             using (MemoryStream targetStream = new MemoryStream())
             {
-                await SaveAsync(targetStream, version, profile, format, pdfSourceStream, descriptor, password);
+                await SaveAsync(targetStream, version, profile, format, pdfSourceStream, descriptor, password, options);
                 targetStream.Seek(0, SeekOrigin.Begin);
                 System.IO.File.WriteAllBytes(targetPath, targetStream.ToArray());
             }            

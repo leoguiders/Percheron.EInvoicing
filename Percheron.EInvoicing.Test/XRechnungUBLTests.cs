@@ -937,6 +937,7 @@ namespace Percheron.EInvoicing.Test
                 street: "Lieferantenstraße 20",
                 country: CountryCodes.DE,
                 legalOrganization: new LegalOrganization(GlobalIDSchemeIdentifiers.GLN, "4000001123452", "Lieferant GmbH"));
+            d.SetSellerContact(name: "Max Mustermann", emailAddress: "max@lieferant.de", phoneno: "+49 89 12345"); // BR-DE-2, BR-DE-5/6/7
             d.SetBuyer(
                 id: "GE2020211",
                 globalID: new GlobalID(GlobalIDSchemeIdentifiers.GLN, "4000001987658"),
@@ -1023,6 +1024,7 @@ namespace Percheron.EInvoicing.Test
                 street: "Lieferantenstraße 20",
                 country: CountryCodes.DE,
                 legalOrganization: new LegalOrganization(GlobalIDSchemeIdentifiers.GLN, "4000001123452", "Lieferant GmbH"));
+            d.SetSellerContact(name: "Max Mustermann", emailAddress: "max@lieferant.de", phoneno: "+49 89 12345"); // BR-DE-2, BR-DE-5/6/7
             d.SetBuyer(
                 id: "GE2020211",
                 globalID: new GlobalID(GlobalIDSchemeIdentifiers.GLN, "4000001987658"),
@@ -1108,6 +1110,7 @@ namespace Percheron.EInvoicing.Test
                 street: "Lieferantenstraße 20",
                 country: CountryCodes.DE,
                 legalOrganization: new LegalOrganization(GlobalIDSchemeIdentifiers.GLN, "4000001123452", "Lieferant GmbH"));
+            d.SetSellerContact(name: "Max Mustermann", emailAddress: "max@lieferant.de", phoneno: "+49 89 12345"); // BR-DE-2, BR-DE-5/6/7
             d.SetBuyer(
                 id: "GE2020211",
                 globalID: new GlobalID(GlobalIDSchemeIdentifiers.GLN, "4000001987658"),

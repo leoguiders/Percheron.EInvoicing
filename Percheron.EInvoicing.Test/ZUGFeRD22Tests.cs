@@ -1550,143 +1550,47 @@ namespace Percheron.EInvoicing.Test
 
 
         [TestMethod]
-        public void TestValidTaxTypes()
+        [DataRow(Profile.BasicWL)]
+        [DataRow(Profile.Basic)]
+        [DataRow(Profile.Comfort)]
+        [DataRow(Profile.Extended)]
+        [DataRow(Profile.XRechnung1)]
+        [DataRow(Profile.XRechnung)]
+        public void TestValidTaxTypes(Profile profile)
         {
             InvoiceDescriptor invoice = _InvoiceProvider.CreateInvoice();
             invoice.TradeLineItems.ForEach(i => i.TaxType = TaxTypes.VAT);
 
-            MemoryStream ms = new MemoryStream();
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Basic);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.BasicWL);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Comfort);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Extended);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.XRechnung1);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            invoice.TradeLineItems.ForEach(i => i.TaxType = TaxTypes.AAA);
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.XRechnung);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            // extended profile supports other tax types as well:
-            invoice.TradeLineItems.ForEach(i => i.TaxType = TaxTypes.AAA);
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Extended);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
+            using MemoryStream ms = new MemoryStream();
+            invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: profile); // VAT is allowed in every profile
         } // !TestValidTaxTypes()
 
 
         [TestMethod]
-        public void TestInvalidTaxTypes()
+        [DataRow(Profile.BasicWL)]
+        [DataRow(Profile.Basic)]
+        [DataRow(Profile.Comfort)]
+        [DataRow(Profile.XRechnung1)]
+        [DataRow(Profile.XRechnung)]
+        public void TestInvalidTaxTypes(Profile profile)
         {
             InvoiceDescriptor invoice = _InvoiceProvider.CreateInvoice();
             invoice.TradeLineItems.ForEach(i => i.TaxType = TaxTypes.AAA);
 
-            MemoryStream ms = new MemoryStream();
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Basic);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.BasicWL);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Comfort);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Comfort);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            // allowed in extended profile
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.XRechnung1);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
-
-            try
-            {
-                invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.XRechnung);
-            }
-            catch (UnsupportedException)
-            {
-                Assert.Fail();
-            }
+            using MemoryStream ms = new MemoryStream();
+            Assert.ThrowsExactly<UnsupportedException>(() => invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: profile));
         } // !TestInvalidTaxTypes()
+
+
+        [TestMethod]
+        public void TestOtherTaxTypesAllowedInExtended()
+        {
+            InvoiceDescriptor invoice = _InvoiceProvider.CreateInvoice();
+            invoice.TradeLineItems.ForEach(i => i.TaxType = TaxTypes.AAA);
+
+            using MemoryStream ms = new MemoryStream();
+            invoice.Save(ms, version: ZUGFeRDVersion.Version23, profile: Profile.Extended);
+        } // !TestOtherTaxTypesAllowedInExtended()
 
 
         [TestMethod]
@@ -3659,6 +3563,7 @@ namespace Percheron.EInvoicing.Test
                 street: "Lieferantenstraße 20",
                 country: CountryCodes.DE,
                 legalOrganization: new LegalOrganization(GlobalIDSchemeIdentifiers.GLN, "4000001123452", "Lieferant GmbH"));
+            d.SetSellerContact(name: "Max Mustermann", emailAddress: "max@lieferant.de", phoneno: "+49 89 12345"); // BR-DE-2, BR-DE-5/6/7
             d.SetBuyer(
                 id: "GE2020211",
                 globalID: new GlobalID(GlobalIDSchemeIdentifiers.GLN, "4000001987658"),
@@ -3745,6 +3650,7 @@ namespace Percheron.EInvoicing.Test
                 street: "Lieferantenstraße 20",
                 country: CountryCodes.DE,
                 legalOrganization: new LegalOrganization(GlobalIDSchemeIdentifiers.GLN, "4000001123452", "Lieferant GmbH"));
+            d.SetSellerContact(name: "Max Mustermann", emailAddress: "max@lieferant.de", phoneno: "+49 89 12345"); // BR-DE-2, BR-DE-5/6/7
             d.SetBuyer(
                 id: "GE2020211",
                 globalID: new GlobalID(GlobalIDSchemeIdentifiers.GLN, "4000001987658"),

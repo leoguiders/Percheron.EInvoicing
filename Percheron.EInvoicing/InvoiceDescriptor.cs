@@ -1602,11 +1602,13 @@ namespace Percheron.EInvoicing
         /// <param name="profile">ZUGFeRD profile to use</param>
         /// <param name="format">Output format (CII or UBL)</param>
         /// <param name="options">Optional `InvoiceFormatOptions`</param>
+        /// <exception cref="MissingDataException">A built-in check failed, see <see cref="InvoiceFormatOptions.SkipValidation"/></exception>
+        /// <exception cref="UnsupportedException">A built-in check failed, see <see cref="InvoiceFormatOptions.SkipValidation"/></exception>
         public void Save(Stream stream, ZUGFeRDVersion version = ZUGFeRDVersion.Version23, Profile profile = Profile.Basic, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
         {
             this.Profile = profile;
             IInvoiceDescriptorWriter writer = _SelectInvoiceDescriptorWriter(version);
-            writer.Save(this, stream, format, options);
+            writer.ValidateAndSave(this, stream, format, options);
         } // !Save()
 
 
@@ -1618,11 +1620,13 @@ namespace Percheron.EInvoicing
         /// <param name="profile">ZUGFeRD profile to use</param>
         /// <param name="format">Output format (CII or UBL)</param>
         /// <param name="options">Optional `InvoiceFormatOptions`</param>
+        /// <exception cref="MissingDataException">A built-in check failed, see <see cref="InvoiceFormatOptions.SkipValidation"/></exception>
+        /// <exception cref="UnsupportedException">A built-in check failed, see <see cref="InvoiceFormatOptions.SkipValidation"/></exception>
         public void Save(string filename, ZUGFeRDVersion version = ZUGFeRDVersion.Version23, Profile profile = Profile.Basic, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
         {
             this.Profile = profile;
             IInvoiceDescriptorWriter writer = _SelectInvoiceDescriptorWriter(version);
-            writer.Save(this, filename, format, options);
+            writer.ValidateAndSave(this, filename, format, options);
         } // !Save()
 
 

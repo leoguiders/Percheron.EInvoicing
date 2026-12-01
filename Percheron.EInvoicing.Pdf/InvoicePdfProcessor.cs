@@ -121,5 +121,47 @@ namespace Percheron.EInvoicing.Pdf
                 .GetAwaiter()
                 .GetResult();
         } // !SaveToPdf()
+
+        /// <summary>
+        /// Saves the invoice into a PDF stream, like <see cref="SaveToPdfAsync(Stream, ZUGFeRDVersion, Profile, ZUGFeRDFormats, Stream, InvoiceDescriptor, string)"/>,
+        /// with format options, e.g. to skip the built-in validation (<see cref="InvoiceFormatOptions.SkipValidation"/>).
+        /// </summary>
+        public static async Task SaveToPdfAsync(Stream targetPdfStream, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, Stream pdfSourceStream, InvoiceDescriptor descriptor, InvoiceFormatOptions options, string password = null)
+        {
+            await InvoiceDescriptorPdfSaver.SaveAsync(targetPdfStream, version, profile, format, pdfSourceStream, descriptor, password, options);
+        } // !SaveToPdfAsync()
+
+
+        /// <summary>
+        /// Saves the invoice into a PDF stream with format options, see <see cref="InvoiceFormatOptions"/>.
+        /// </summary>
+        public static void SaveToPdf(Stream targetPdfStream, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, Stream pdfSourceStream, InvoiceDescriptor descriptor, InvoiceFormatOptions options, string password = null)
+        {
+            InvoiceDescriptorPdfSaver.SaveAsync(targetPdfStream, version, profile, format, pdfSourceStream, descriptor, password, options)
+                .GetAwaiter()
+                .GetResult();
+        } // !SaveToPdf()
+
+
+        /// <summary>
+        /// Saves the invoice into a PDF file with format options, see <see cref="InvoiceFormatOptions"/>.
+        /// The target file is only written if the validation succeeds.
+        /// </summary>
+        public static async Task SaveToPdfAsync(string targetPdfPath, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, string pdfSourcePath, InvoiceDescriptor descriptor, InvoiceFormatOptions options, string password = null)
+        {
+            await InvoiceDescriptorPdfSaver.SaveAsync(targetPdfPath, version, profile, format, pdfSourcePath, descriptor, password, options);
+        } // !SaveToPdfAsync()
+
+
+        /// <summary>
+        /// Saves the invoice into a PDF file with format options, see <see cref="InvoiceFormatOptions"/>.
+        /// The target file is only written if the validation succeeds.
+        /// </summary>
+        public static void SaveToPdf(string targetPdfPath, ZUGFeRDVersion version, Profile profile, ZUGFeRDFormats format, string pdfSourcePath, InvoiceDescriptor descriptor, InvoiceFormatOptions options, string password = null)
+        {
+            InvoiceDescriptorPdfSaver.SaveAsync(targetPdfPath, version, profile, format, pdfSourcePath, descriptor, password, options)
+                .GetAwaiter()
+                .GetResult();
+        } // !SaveToPdf()
     }
 }

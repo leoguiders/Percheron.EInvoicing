@@ -28,6 +28,13 @@ namespace Percheron.EInvoicing
         public bool IncludeXmlComments { get; internal set; } = false;
         public bool AutomaticallyCleanInvalidCharacters { get; internal set; } = false;
 
+        /// <summary>
+        /// Skips the built-in plausibility checks (profile restrictions, XRechnung BR-DE rules) before saving.
+        /// Only meant as an escape hatch, e.g. if a check is stricter than the current official rules
+        /// or for deliberately invalid test documents. Default: false, every save is validated.
+        /// </summary>
+        public bool SkipValidation { get; internal set; } = false;
+
 
         internal InvoiceFormatOptions Clone()
         {
@@ -35,7 +42,8 @@ namespace Percheron.EInvoicing
             {
                 XmlHeaderComments = new List<string>(this.XmlHeaderComments),
                 IncludeXmlComments = this.IncludeXmlComments,
-                AutomaticallyCleanInvalidCharacters = this.AutomaticallyCleanInvalidCharacters
+                AutomaticallyCleanInvalidCharacters = this.AutomaticallyCleanInvalidCharacters,
+                SkipValidation = this.SkipValidation
             };
         } // !Clone()
     }
