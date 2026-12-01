@@ -41,7 +41,7 @@ no longer validate after a roundtrip. The generated PDFs are valid PDF/A-3 where
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 11, 12.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 11, 12.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -65,6 +65,7 @@ schematron rules only on schema-valid documents):
 | 12 | Empty `cbc:CompanyID` written in UBL | PEPPOL-EN16931-R008 | 2 | UBL writer |
 | 13 | `InvoiceDescriptor.Save(Stream, ...)` skips `Validate()`; only `Save(string filename, ...)` runs the profile and XRechnung checks | – | – | API behaviour |
 | 14 | UBL item net price does not equal gross price minus price discount | PEPPOL-EN16931-R046 | 2 | UBL writer |
+| 7a | Unit codes missing from `QuantityCodes` are lost on read, e.g. `MTS` or the Rec 21 codes without `X` prefix in ZUGFeRD 2.0 (`CT`, `BO`, `BC`); the 2.0 reader does not read `PackageQuantity/@unitCode` at all. Until finding 7 these were hidden behind `unitCode=""`. Needs the code list generator | – | 3 | code lists, 2.0 reader |
 
 Generated invoices (`InvoiceProvider`) additionally show:
 

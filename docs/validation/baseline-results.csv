@@ -328,8 +328,8 @@ roundtrip,demodata,demodata/zugferd22/zugferd_23_namespace.xml,Version23,XRechnu
 roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000704
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CL-23
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CL-23
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.05a-INVOICE_uncefact.xml,,,,,library-error,LIBRARY
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/05.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CO-16
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,

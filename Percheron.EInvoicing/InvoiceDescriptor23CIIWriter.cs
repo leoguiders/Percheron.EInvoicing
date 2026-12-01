@@ -400,7 +400,7 @@ namespace Percheron.EInvoicing
                         _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.GrossUnitPrice, 2, 4);   // BT-148
                         if (tradeLineItem.GrossQuantity.HasValue)
                         {
-                            _writeElementWithAttributeWithPrefix(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.GrossQuantity.Value, 4));
+                            _writeElementWithAttributeWithPrefix(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.GrossQuantity.Value, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                         }
 
                         foreach (AbstractTradeAllowanceCharge tradeAllowanceCharge in tradeLineItem.GetTradeAllowanceCharges()) // BT-147
@@ -420,7 +420,7 @@ namespace Percheron.EInvoicing
 
                     if (tradeLineItem.NetQuantity.HasValue)
                     {
-                        _writeElementWithAttributeWithPrefix(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4));
+                        _writeElementWithAttributeWithPrefix(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                     }
                     _Writer.WriteEndElement(); // ram:NetPriceProductTradePrice(Basic|Comfort|Extended|XRechnung)
                     #endregion // !NetPriceProductTradePrice(Basic|Comfort|Extended|XRechnung)
@@ -434,7 +434,7 @@ namespace Percheron.EInvoicing
 
                 #region SpecifiedLineTradeDelivery (Basic, Comfort, Extended)
                 _Writer.WriteStartElement("ram", "SpecifiedLineTradeDelivery", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                _writeElementWithAttributeWithPrefix(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                _writeElementWithAttributeWithPrefix(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4), omitEmptyAttribute: true); // BT-129/BT-149: no unitCode="" without a unit
                 if (tradeLineItem.ChargeFreeQuantity.HasValue)
                 {
                     _writeElementWithAttributeWithPrefix(_Writer, "ram", "ChargeFreeQuantity", "unitCode", tradeLineItem.ChargeFreeUnitCode.EnumToString(), _formatDecimal(tradeLineItem.ChargeFreeQuantity, 4), Profile.Extended);
@@ -1722,19 +1722,25 @@ namespace Percheron.EInvoicing
         } // !_writeAmount()
 
 
-        private void _writeElementWithAttribute(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, Profile profile = Profile.Unknown)
+        private void _writeElementWithAttribute(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, Profile profile = Profile.Unknown, bool omitEmptyAttribute = false)
         {
             writer.WriteStartElement(prefix, tagName, profile);
-            writer.WriteAttributeString(attributeName, attributeValue);
+            if (!omitEmptyAttribute || !String.IsNullOrWhiteSpace(attributeValue))
+            {
+                writer.WriteAttributeString(attributeName, attributeValue);
+            }
             writer.WriteValue(nodeValue);
             writer.WriteEndElement(); // !tagName
         } // !_writeElementWithAttribute()
 
 
-        private void _writeElementWithAttributeWithPrefix(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, Profile profile = Profile.Unknown)
+        private void _writeElementWithAttributeWithPrefix(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, Profile profile = Profile.Unknown, bool omitEmptyAttribute = false)
         {
             writer.WriteStartElement(prefix, tagName, profile);
-            writer.WriteAttributeString(attributeName, attributeValue);
+            if (!omitEmptyAttribute || !String.IsNullOrWhiteSpace(attributeValue))
+            {
+                writer.WriteAttributeString(attributeName, attributeValue);
+            }
             writer.WriteValue(nodeValue);
             writer.WriteEndElement(); // !tagName
         } // !_writeElementWithAttribute()
