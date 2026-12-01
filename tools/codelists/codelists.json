@@ -5,6 +5,32 @@
       "sha256": "727bf8607044f4cedeed774b7d653ff49bca3469bd29b981b1f5acfe8876252e",
       "title": "EN16931 code lists values v16 (used from 2025-11-15)",
       "url": "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931"
+    },
+    "facturx": {
+      "path": "documentation/zugferd240en/Documentation/1_FACTUR-X 1.08 - 2025 12 04 - EN FR - VF.xlsx",
+      "sha256": "43ab5b67186811eadb2f26c2cee9e7febf7771d9636d8c6e9825c282e7fa052f",
+      "title": "Factur-X 1.08 (2025-12-04)",
+      "url": "https://fnfe-mpe.org/factur-x/"
+    },
+    "untdid5305": {
+      "kind": "xsd",
+      "path": "documentation/Order-x_100_EN/04-XSD-UML-SCHEMATRON/Extended/XSD/SCRDMCCBDACIOMessageStructure_100pD20B_urn_un_unece_uncefact_codelist_standard_UNECE_DutyorTaxorFeeCategoryCode_D20A.xsd",
+      "sha256": "adff14e53bec88c4e20283187455d4c4e4eb699377fe348bce8f8e579fa03a7b",
+      "title": "UN/CEFACT code list UNTDID 5305 D20A (Order-X 1.0 schema)",
+      "url": "https://service.unece.org/trade/untdid/d20a/tred/tred5305.htm"
+    },
+    "untdid5153": {
+      "kind": "xsd",
+      "path": "documentation/Order-x_100_EN/04-XSD-UML-SCHEMATRON/Extended/XSD/SCRDMCCBDACIOMessageStructure_100pD20B_urn_un_unece_uncefact_codelist_standard_UNECE_DutyTaxFeeTypeCode_D20A.xsd",
+      "sha256": "df9fc8941f4354566d469cd52e943988dd186a64b1a22001621881b4f8553e8a",
+      "title": "UN/CEFACT code list UNTDID 5153 D20A (Order-X 1.0 schema)",
+      "url": "https://service.unece.org/trade/untdid/d20a/tred/tred5153.htm"
+    },
+    "edificas": {
+      "kind": "xsd",
+      "path": "documentation/Order-x_100_EN/04-XSD-UML-SCHEMATRON/Extended/XSD/SCRDMCCBDACIOMessageStructure_100pD20B_urn_un_unece_uncefact_codelist_standard_EDIFICAS-EU_AccountingAccountType_D11A.xsd",
+      "sha256": "b6fa84b9729f7f24a64fb369b94d1870cf712d70da35c8684c3ea9ff8fd74910",
+      "title": "UN/CEFACT code list EDIFICAS-EU AccountingAccountType D11A (Order-X 1.0 schema)"
     }
   },
   "enums": [
@@ -195,6 +221,89 @@
       "obsoleteMissing": false,
       "summary": [
         "Document type codes (BT-3): the EN 16931 subset of UNTDID 1001."
+      ]
+    },
+    {
+      "name": "DesignatedProductClassificationClassCodes",
+      "file": "Percheron.EInvoicing/DesignatedProductClassificationClassCodes.cs",
+      "source": "en16931",
+      "sheet": "Item",
+      "codeColumn": "Code",
+      "nameColumn": "Code name",
+      "summary": [
+        "Item classification identifier scheme (BT-158-1): UNTDID 7143."
+      ]
+    },
+    {
+      "name": "LineStatusCodes",
+      "file": "Percheron.EInvoicing/LineStatusCodes.cs",
+      "source": "facturx",
+      "sheet": "Codelists for XML",
+      "block": "UNTDID 1229, Line Status code",
+      "codeColumn": "Code",
+      "nameColumn": "Code name",
+      "naming": "pascalName",
+      "sort": "numeric",
+      "extraMembers": [
+        "Unknown"
+      ],
+      "summary": [
+        "Line status codes (BT-X-7, EXTENDED): UNTDID 1229."
+      ]
+    },
+    {
+      "name": "TransportModeCodes",
+      "file": "Percheron.EInvoicing/TransportModeCodes.cs",
+      "source": "facturx",
+      "sheet": "Codelists for XML",
+      "block": "UN/ECE Recommendation N°19 Transport mode codes",
+      "codeColumn": "Code",
+      "nameColumn": "Code name",
+      "naming": "pascalName",
+      "sort": "numeric",
+      "summary": [
+        "Transport mode codes (BT-X-152, EXTENDED): UN/ECE Recommendation 19."
+      ]
+    },
+    {
+      "name": "TradeDeliveryTermCodes",
+      "file": "Percheron.EInvoicing/TradeDeliveryTermCodes.cs",
+      "source": "facturx",
+      "sheet": "Codelists for XML",
+      "block": "INCOTERMS",
+      "codeColumn": "Code",
+      "nameColumn": "Code name",
+      "summary": [
+        "Delivery terms (BT-X-145, EXTENDED): UNTDID 4053 and INCOTERMS 2020."
+      ]
+    },
+    {
+      "name": "TaxCategoryCodes",
+      "file": "Percheron.EInvoicing/TaxCategoryCodes.cs",
+      "source": "untdid5305",
+      "summary": [
+        "Duty or tax or fee category codes (BT-95, BT-102, BT-118, BT-151): UNTDID 5305.",
+        "EN 16931 only allows S, Z, E, AE, K, G, O, L, M; the other codes are for EXTENDED."
+      ]
+    },
+    {
+      "name": "TaxTypes",
+      "file": "Percheron.EInvoicing/TaxTypes.cs",
+      "source": "untdid5153",
+      "summary": [
+        "Duty or tax or fee type codes (BT-95-0, BT-102-0, BT-118-0, BT-151-0): UNTDID 5153.",
+        "All profiles support VAT, only EXTENDED supports other tax types."
+      ],
+      "names": {
+        "STT": "State/provincial sales tax (all applicable sale taxes by authorities at the state or provincial level, below national level). Replaces the former, misspelt SIT."
+      }
+    },
+    {
+      "name": "AccountingAccountTypeCodes",
+      "file": "Percheron.EInvoicing/AccountingAccountTypeCodes.cs",
+      "source": "edificas",
+      "summary": [
+        "Accounting account type codes (BT-X-99, EXTENDED): EDIFICAS-EU code list."
       ]
     }
   ]

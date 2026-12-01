@@ -25,10 +25,18 @@ To update a list: put the new official file into `documentation/`, change `path`
 `codelists.json`, run the generator, build (the PublicAPI analyzers check the new members), run the tests and
 the validation baseline.
 
-Generated from the EN 16931 code lists workbook: `QuantityCodes`, `CountryCodes`, `CurrencyCodes`,
-`TaxExemptionReasonCodes`, `ElectronicAddressSchemeIdentifiers`, `GlobalIDSchemeIdentifiers`,
-`PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes`, `ReferenceTypeCodes`,
-`InvoiceType`.
+Sources (all already in `documentation/`):
 
-Not generated (yet): `TaxCategoryCodes` (the workbook only has the EN 16931 subset, the enum carries more
-UNTDID 5305 codes) and enums whose lists are not in the workbook (e.g. `ContentCodes`, `LineStatusCodes`).
+| Source | Enums |
+|---|---|
+| EN 16931 code lists v16 (xlsx) | `QuantityCodes`, `CountryCodes`, `CurrencyCodes`, `TaxExemptionReasonCodes`, `ElectronicAddressSchemeIdentifiers`, `GlobalIDSchemeIdentifiers`, `PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes`, `ReferenceTypeCodes`, `InvoiceType`, `DesignatedProductClassificationClassCodes` |
+| Factur-X 1.08 workbook, sheet "Codelists for XML" (EXTENDED lists) | `LineStatusCodes`, `TransportModeCodes`, `TradeDeliveryTermCodes` |
+| UN/CEFACT code list schemas (Order-X 1.0, xsd) | `TaxCategoryCodes` (UNTDID 5305), `TaxTypes` (UNTDID 5153), `AccountingAccountTypeCodes` (EDIFICAS-EU) |
+
+The xsd sources only contain codes. Existing members keep their documentation; a new code needs a name in
+`names` in `codelists.json`.
+
+Deliberately hand-written, because they are not an official code list or only a fixed subset with its own
+meaning: `ContentCodes` (ZUGFeRD text codes), `LineStatusReasonCodes`, `AdditionalReferencedDocumentTypeCode`,
+`DateTypeCodes`, `TaxRegistrationSchemeID`, and the library enums `Profile`, `ZUGFeRDVersion`, `ZUGFeRDFormats`,
+`PaymentTermsType`.

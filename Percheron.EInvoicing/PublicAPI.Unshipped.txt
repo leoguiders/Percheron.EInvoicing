@@ -11,6 +11,14 @@ Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.set -> void
 Percheron.EInvoicing.InvoiceFormatOptions.SkipValidation.get -> bool
 Percheron.EInvoicing.InvoiceOptionsBuilder.SkipValidation() -> Percheron.EInvoicing.InvoiceOptionsBuilder
 Percheron.EInvoicing.InvoiceType.CustomsInvoice = 61 -> Percheron.EInvoicing.InvoiceType
+Percheron.EInvoicing.LineStatusCodes.CreditAdviceAndAcknowledgementForDirectDebit = 125 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.CreditAdviceRequestedForDirectDebit = 124 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.Observe = 126 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.OnReceiptOfYourAuthenticatedAdviceWeShallAuthorizeYouToDebitOurAccountWithYouWhenDue = 122 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.OnReceiptOfYourAuthenticatedAdviceWeShallCoverYouWhenDueAsPerYourInstructions = 121 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.OnReceiptOfYourAuthenticatedAdviceWeShallCreditYourAccountWithUsWhenDue = 123 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.UponReceiptAndVerificationOfDocumentsWeShallAuthorizeYouToDebitOurAccountWithYouWhenDue = 120 -> Percheron.EInvoicing.LineStatusCodes
+Percheron.EInvoicing.LineStatusCodes.UponReceiptAndVerificationOfDocumentsWeShallCoverYouWhenDueAsPerYourInstructions = 119 -> Percheron.EInvoicing.LineStatusCodes
 Percheron.EInvoicing.QuantityCodes._10 = 169 -> Percheron.EInvoicing.QuantityCodes
 Percheron.EInvoicing.QuantityCodes._11 = 170 -> Percheron.EInvoicing.QuantityCodes
 Percheron.EInvoicing.QuantityCodes._13 = 171 -> Percheron.EInvoicing.QuantityCodes
@@ -3159,3 +3167,4 @@ Percheron.EInvoicing.SubjectCodes.TDT = 398 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.SubjectCodes.TRA = 399 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.SubjectCodes.TRR = 400 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.TaxExemptionReasonCodes.VATEX_EU_135_1 = 87 -> Percheron.EInvoicing.TaxExemptionReasonCodes
+Percheron.EInvoicing.TaxTypes.STT = 54 -> Percheron.EInvoicing.TaxTypes

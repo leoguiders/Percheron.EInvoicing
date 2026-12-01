@@ -26,6 +26,10 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   `PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes` (full UNTDID 4451, +374),
   `ReferenceTypeCodes` (full UNTDID 1153, +780), `InvoiceType` (+`CustomsInvoice`). The XML documentation of these
   enums now carries the official code names instead of the former hand-written texts.
+- Further generated: `DesignatedProductClassificationClassCodes`, `LineStatusCodes` (+8), `TransportModeCodes`,
+  `TradeDeliveryTermCodes`, `TaxCategoryCodes`, `TaxTypes`, `AccountingAccountTypeCodes`.
+- `TaxTypes.SIT` is not a UNTDID 5153 code (misspelling of `STT`, state/provincial sales tax). `TaxTypes.STT` was
+  added, `SIT` is marked `[Obsolete]`.
 
 ### New API
 

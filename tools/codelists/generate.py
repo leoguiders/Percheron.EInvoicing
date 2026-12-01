@@ -15,6 +15,9 @@ Rules:
   - new member names: the code (default) or the PascalCase official name (naming = pascalName),
     memberNames overrides single codes; a name clash is an error
   - obsoleteMissing = false for subsets of larger lists: members outside the subset stay without [Obsolete]
+  - extraMembers: members that are deliberately not part of the list (e.g. Unknown = 0)
+  - sources of kind xsd (UN/CEFACT code list schemas) only carry codes; names come from the existing docs
+    or, for new codes, from names in codelists.json
   - output is deterministic; --check fails if regenerating would change a file
 
 Only the Python standard library is used (the xlsx is read with zipfile/ElementTree).
@@ -101,19 +104,37 @@ def read_public_api(project_dir, enum):
 
 
 def read_existing_enum(path):
-    """header comment, and member -> code (EnumStringValue or member name)."""
+    """header comment, member -> code (EnumStringValue or member name), member -> summary lines (raw XML)."""
     if not os.path.exists(path):
-        return None, {}
+        return None, {}, {}
     text = open(path, encoding="utf-8-sig").read()
     header = None
     m = re.match(r"\s*(/\*.*?\*/)", text, re.S)
     if m:
         header = m.group(1)
-    body = text[text.index("{", text.index("enum ")) + 1:]
+    start = re.search(r"\benum\s+\w+", text)
+    body = text[text.index("{", start.end()) + 1:]
     codes = {}
+    docs = {}
     pending = None
+    doc = []
+    in_summary = False
     for line in body.splitlines():
         s = line.strip()
+        if s.startswith("///"):
+            content = s[3:].strip()
+            if content.startswith("<summary>"):
+                in_summary = True
+                content = content[len("<summary>"):].strip()
+            if "</summary>" in content:
+                content = content[:content.index("</summary>")].strip()
+                if content:
+                    doc.append(content)
+                in_summary = False
+                continue
+            if in_summary and content:
+                doc.append(content)
+            continue
         a = re.match(r'\[EnumStringValue\("([^"]+)"', s)
         if a:
             pending = a.group(1)
@@ -121,8 +142,10 @@ def read_existing_enum(path):
         mm = re.match(r"(\w+)\s*(=\s*-?\d+)?\s*,?\s*$", s)
         if mm and not s.startswith("//"):
             codes[mm.group(1)] = pending if pending is not None else mm.group(1)
+            docs[mm.group(1)] = doc
             pending = None
-    return header, codes
+            doc = []
+    return header, codes, docs
 
 
 # ---------------------------------------------------------------- generation
@@ -154,6 +177,29 @@ def cs_string(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def extract_block(rows, title, sheet):
+    """Sheets with several lists side by side: the block whose title cell contains `title`.
+    Returns the block's rows starting with its 'Code' header row, columns relative to the block."""
+    for i, row in enumerate(rows):
+        for j, cell in enumerate(row):
+            if cell and cell.strip() == title:
+                for k in range(i + 1, min(i + 6, len(rows))):
+                    if j < len(rows[k]) and (rows[k][j] or "").strip() == "Code":
+                        block = []
+                        empty = 0
+                        for row2 in rows[k:]:
+                            cells = [(row2[x] if x < len(row2) else None) for x in range(j, j + 3)]
+                            if not cells[0]:
+                                empty += 1
+                                if empty >= 5:
+                                    break
+                                continue
+                            empty = 0
+                            block.append(cells)
+                        return block
+    raise SystemExit("block '%s' not found in sheet '%s'" % (title, sheet))
+
+
 def generate(repo, cfg, spec, check):
     src = cfg["sources"][spec["source"]]
     src_path = os.path.join(repo, src["path"])
@@ -161,10 +207,18 @@ def generate(repo, cfg, spec, check):
     if digest != src["sha256"]:
         raise SystemExit("%s: sha256 %s does not match the pinned %s" % (src["path"], digest, src["sha256"]))
 
-    rows = read_sheet(src_path, spec["sheet"])
-    header_row = rows[0]
-    col = {name: header_row.index(name) for name in header_row if name}
     entries = {}
+    if src.get("kind") == "xsd":
+        # UN/CEFACT code list schema: codes only, the names come from the existing enum documentation
+        for code in re.findall(r'<xsd:enumeration value="([^"]+)"', open(src_path, encoding="utf-8").read()):
+            entries[code] = {"name": spec.get("names", {}).get(code, ""), "group": "", "remarks": []}
+        rows = []
+    else:
+        rows = read_sheet(src_path, spec["sheet"])
+        if spec.get("block"):
+            rows = extract_block(rows, spec["block"], spec["sheet"])
+    header_row = rows[0] if rows else []
+    col = {name: header_row.index(name) for name in header_row if name}
     for r in rows[1:]:
         code = (r[col[spec["codeColumn"]]] or "").strip() if col[spec["codeColumn"]] < len(r) else ""
         if not code:
@@ -183,7 +237,7 @@ def generate(repo, cfg, spec, check):
     target = os.path.join(repo, spec["file"])
     project_dir = os.path.dirname(target)
     values = read_public_api(project_dir, spec["name"])
-    header, existing_codes = read_existing_enum(target)
+    header, existing_codes, existing_docs = read_existing_enum(target)
     if header is None:
         header = open(os.path.join(repo, "tools", "codelists", "header.txt"), encoding="utf-8").read().strip()
 
@@ -226,26 +280,38 @@ def generate(repo, cfg, spec, check):
         out.append("    /// " + xml_escape(line))
     for line in spec.get("summaryXml", []):
         out.append("    /// " + line)
-    out += ["    ///", "    /// Source: " + xml_escape(src["title"]) + ", sheet '" + xml_escape(spec["sheet"]) + "'.", "    /// </summary>",
+    where = ""
+    if spec.get("sheet"):
+        where += ", sheet '" + xml_escape(spec["sheet"]) + "'"
+    if spec.get("block"):
+        where += ", list '" + xml_escape(spec["block"]) + "'"
+    out += ["    ///", "    /// Source: " + xml_escape(src["title"]) + where + ".", "    /// </summary>",
             "    public enum %s" % spec["name"], "    {"]
     ordered = sorted(members.items(), key=lambda kv: sort_key(kv[1]["code"], spec.get("sort")))
     obsolete_missing = spec.get("obsoleteMissing", True)
+    extra_members = set(spec.get("extraMembers", []))
     for i, (member, m) in enumerate(ordered):
         code = m["code"]
         entry = entries.get(code)
         out.append("        /// <summary>")
-        if entry is not None:
+        if entry is not None and not entry["name"] and existing_docs.get(member):
+            for line in existing_docs[member]:  # source without names (xsd): keep the existing documentation
+                out.append("        /// " + line)
+        elif entry is not None:
             out.append("        /// " + xml_escape(entry["name"] or code))
             if entry["group"]:
                 out.append("        /// (" + xml_escape(entry["group"]) + ")")
             for remark in entry["remarks"]:
                 out.append("        /// " + xml_escape(remark))
+        elif member in extra_members:
+            for line in existing_docs.get(member) or ["Not part of the code list."]:
+                out.append("        /// " + line)
         elif obsolete_missing:
             out.append("        /// No longer part of the code list.")
         else:
             out.append("        /// Not part of the EN 16931 subset of this code list.")
         out.append("        /// </summary>")
-        if entry is None and obsolete_missing:
+        if entry is None and obsolete_missing and member not in extra_members:
             out.append('        [Obsolete(%s)]' % cs_string("Code %s is no longer part of %s." % (code, src["title"])))
         args = [cs_string(code)] + [cs_string(v) for v in legacy.get(code, [])]
         out.append("        [EnumStringValue(%s)]" % ", ".join(args))
@@ -273,7 +339,7 @@ def generate(repo, cfg, spec, check):
             with open(unshipped, "w", encoding="utf-8", newline="\n") as f:
                 f.write("\n".join(merged) + "\n")
 
-    obsolete = sum(1 for m in members.values() if m["code"] not in entries) if spec.get("obsoleteMissing", True) else 0
+    obsolete = sum(1 for name, m in members.items() if m["code"] not in entries and name not in spec.get("extraMembers", [])) if spec.get("obsoleteMissing", True) else 0
     print("%s: %d members (%d new, %d obsolete)" % (spec["name"], len(members), len(added), obsolete))
     return changed
 
