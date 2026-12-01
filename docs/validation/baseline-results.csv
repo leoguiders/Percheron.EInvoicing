@@ -298,7 +298,7 @@ roundtrip,demodata,demodata/ZUGFeRD-invoice-1.0.xml,Version1,Extended,CII,mustan
 roundtrip,demodata,demodata/ZUGFeRD-invoice-pdflib.xml,,,,,library-error,LIBRARY
 roundtrip,demodata,demodata/pha2ma5v.vpc.xml,,,,,library-error,LIBRARY
 roundtrip,demodata,demodata/xRechnung/01.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
-roundtrip,demodata,demodata/xRechnung/maxRechnung_creditnote.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,demodata,demodata/xRechnung/maxRechnung_creditnote.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,demodata,demodata/xRechnung/non_rsm_zugferd-invoice.xml,Version20,Extended,CII,mustang,valid,
 roundtrip,demodata,demodata/xRechnung/ubl-cn-br-de-17-test-557-code-326.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R008
 roundtrip,demodata,demodata/xRechnung/ubl-cn-br-de-17-test-559-code-384.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R008
@@ -359,7 +359,7 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standa
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.13a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.14a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.14a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.15a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.17a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.17a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
@@ -371,39 +371,39 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standa
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.20a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R042
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.21a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.02a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.03a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.04a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/02.06a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.02a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.03a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.04a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.06a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/03.07a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.01_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R046 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R046
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.02_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,XSD
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.03_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R046 UBL-SR-43
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-18 BR-56 PEPPOL-EN16931-R046
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.04_comprehensive_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-DE-14 BR-O-05
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R008
@@ -482,10 +482,10 @@ roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Re
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung.xml,Version23,Comfort,CII,mustang,valid,
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,Version23,Extended,CII,mustang,valid,
@@ -496,10 +496,10 @@ roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Herkunfts
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen.xml,Version23,Extended,CII,mustang,valid,
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3__.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3__.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5.xml,Version23,Extended,CII,mustang,valid,
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2.xml,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4__.xml,Version23,Extended,CII,mustang,invalid,BR-S-05 FX-SCH-A-000949
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2.xml,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4__.xml,Version23,Extended,CII,mustang,invalid,BR-S-05
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R008 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,invalid,
@@ -537,10 +537,10 @@ roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN1693
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification_fx.pdf,Version23,Comfort,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz_fx.pdf,Version23,Comfort,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung_fx.pdf,Version23,Comfort,CII,mustang,valid,
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr__fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr__fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung_fx.pdf,Version23,Extended,CII,mustang,valid,
@@ -551,10 +551,10 @@ roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Herku
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen_fx.pdf,Version23,Extended,CII,mustang,valid,
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3___fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3___fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5_fx.pdf,Version23,Extended,CII,mustang,valid,
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2_fx.pdf,Version23,Extended,CII,mustang,invalid,FX-SCH-A-000949
-roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4___fx.pdf,Version23,Extended,CII,mustang,invalid,BR-S-05 FX-SCH-A-000949
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2_fx.pdf,Version23,Extended,CII,mustang,valid,
+roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4___fx.pdf,Version23,Extended,CII,mustang,invalid,BR-S-05
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf,Version23,Extended,CII,mustang,valid,
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung_fx.pdf,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R008 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020
 roundtrip,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf,Version23,XRechnung,CII,kosit,invalid,

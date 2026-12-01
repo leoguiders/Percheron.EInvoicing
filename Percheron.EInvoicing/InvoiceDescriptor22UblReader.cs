@@ -356,7 +356,7 @@ namespace Percheron.EInvoicing
                                            EnumExtensions.StringToNullableEnum<TaxTypes>(XmlUtils.NodeAsString(node, ".//cac:TaxCategory/cac:TaxScheme/cbc:ID", nsmgr)),
                                            EnumExtensions.StringToNullableEnum<TaxCategoryCodes>(XmlUtils.NodeAsString(node, ".//cac:TaxCategory/cbc:ID", nsmgr)),
                                            XmlUtils.NodeAsDecimal(node, ".//cac:TaxCategory/cbc:Percent", nsmgr, 0).Value,
-                                           EnumExtensions.StringToEnum<ChargeReasonCodes>(XmlUtils.NodeAsString(node, "./cbc:AllowanceChargeReasonCode", nsmgr)));
+                                           EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(XmlUtils.NodeAsString(node, "./cbc:AllowanceChargeReasonCode", nsmgr)));
                 }
                 else // allowance
                 {
@@ -368,7 +368,7 @@ namespace Percheron.EInvoicing
                                               EnumExtensions.StringToNullableEnum<TaxTypes>(XmlUtils.NodeAsString(node, ".//cac:TaxCategory/cac:TaxScheme/cbc:ID", nsmgr)),
                                               EnumExtensions.StringToNullableEnum<TaxCategoryCodes>(XmlUtils.NodeAsString(node, ".//cac:TaxCategory/cbc:ID", nsmgr)),
                                               XmlUtils.NodeAsDecimal(node, ".//cac:TaxCategory/cbc:Percent", nsmgr, 0).Value,
-                                              EnumExtensions.StringToEnum<AllowanceReasonCodes>(XmlUtils.NodeAsString(node, "./cbc:AllowanceChargeReasonCode", nsmgr)));
+                                              EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(XmlUtils.NodeAsString(node, "./cbc:AllowanceChargeReasonCode", nsmgr)));
                 }
             }
 
@@ -475,7 +475,7 @@ namespace Percheron.EInvoicing
                 {
                     ID = XmlUtils.NodeAsString(node, ".//cbc:ID", nsmgr),
                     ReferenceTypeCode = EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(XmlUtils.NodeAsString(node, ".//cbc:ID/@schemeID", nsmgr)),
-                    TypeCode = EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)),
+                    TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)),
                     Name = XmlUtils.NodeAsString(node, ".//cbc:DocumentDescription", nsmgr)
                 };
 
@@ -637,7 +637,7 @@ namespace Percheron.EInvoicing
                 {
                     ID = XmlUtils.NodeAsString(node, ".//cbc:ID", nsmgr),
                     ReferenceTypeCode = EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(XmlUtils.NodeAsString(node, ".//cbc:ID/@schemeID", nsmgr)),
-                    TypeCode = EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)),
+                    TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)),
                     Name = XmlUtils.NodeAsString(node, ".//cbc:DocumentDescription", nsmgr)
                 };
 
@@ -724,7 +724,7 @@ namespace Percheron.EInvoicing
                                                  actualAmount,
                                                  chargePercentage,
                                                  reason,
-                                                 EnumExtensions.StringToEnum<ChargeReasonCodes>(reasonCode));
+                                                 EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(reasonCode));
                 }
                 else // allowance
                 {
@@ -733,7 +733,7 @@ namespace Percheron.EInvoicing
                                                     actualAmount,
                                                     chargePercentage,
                                                     reason,
-                                                    EnumExtensions.StringToEnum<AllowanceReasonCodes>(reasonCode));
+                                                    EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(reasonCode));
                 }
             }
 
@@ -752,7 +752,7 @@ namespace Percheron.EInvoicing
                                         priceBasisAmount,
                                         actualAmount,
                                         reason,
-                                        EnumExtensions.StringToEnum<ChargeReasonCodes>(reasonCode));
+                                        EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(reasonCode));
                 }
                 else // allowance
                 {
@@ -760,7 +760,7 @@ namespace Percheron.EInvoicing
                                            priceBasisAmount,
                                            actualAmount,
                                            reason,
-                                           EnumExtensions.StringToEnum<AllowanceReasonCodes>(reasonCode));
+                                           EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(reasonCode));
                 }
             }
 
@@ -974,7 +974,7 @@ namespace Percheron.EInvoicing
             return new AdditionalReferencedDocument
             {
                 ID = XmlUtils.NodeAsString(node, "ram:IssuerAssignedID", nsmgr),
-                TypeCode = EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, "ram:TypeCode", nsmgr)),
+                TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, "ram:TypeCode", nsmgr)),
                 Name = XmlUtils.NodeAsString(node, "ram:Name", nsmgr),
                 IssueDateTime = XmlUtils.NodeAsDateTime(node, "ram:FormattedIssueDateTime/qdt:DateTimeString", nsmgr),
                 AttachmentBinaryObject = !string.IsNullOrWhiteSpace(strBase64BinaryData) ? Convert.FromBase64String(strBase64BinaryData) : null,
