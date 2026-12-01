@@ -518,10 +518,8 @@ namespace Percheron.EInvoicing
                     _Writer.WriteStartElement("cac", "TaxCategory");
                     _Writer.WriteElementString("cbc", "ID", tax.CategoryCode.ToString());
 
-                    if (tax.CategoryCode != TaxCategoryCodes.O) // BR-O-05
-                    {
-                        _Writer.WriteElementString("cbc", "Percent", _formatDecimal(tax.Percent));
-                    }
+                    // BT-119 is written for every category, also "O" (0): XRechnung requires it (BR-DE-14)
+                    _Writer.WriteElementString("cbc", "Percent", _formatDecimal(tax.Percent));
 
                     if (_AllowsTaxExemptionReason(tax.CategoryCode))
                     {
@@ -640,7 +638,8 @@ namespace Percheron.EInvoicing
 
             _Writer.WriteStartElement("cac", "TaxCategory");
             _Writer.WriteElementString("cbc", "ID", tradeAllowanceCharge.Tax.CategoryCode.ToString());
-            if (tradeAllowanceCharge.Tax?.Percent != null)
+            // BT-96/BT-103: no rate for category "O" (BR-O-06, BR-O-07)
+            if (tradeAllowanceCharge.Tax?.Percent != null && tradeAllowanceCharge.Tax.CategoryCode != TaxCategoryCodes.O)
             {
                 _Writer.WriteElementString("cbc", "Percent", _formatDecimal(tradeAllowanceCharge.Tax.Percent));
             }
@@ -797,7 +796,10 @@ namespace Percheron.EInvoicing
             //[UBL-SR-48] - Invoice lines shall have one and only one classified tax category.
             _Writer.WriteStartElement("cac", "ClassifiedTaxCategory");
             _Writer.WriteElementString("cbc", "ID", tradeLineItem.TaxCategoryCode.EnumToString());
-            _Writer.WriteElementString("cbc", "Percent", _formatDecimal(tradeLineItem.TaxPercent));
+            if (tradeLineItem.TaxCategoryCode != TaxCategoryCodes.O) // BT-152: no rate for category "O" (BR-O-05)
+            {
+                _Writer.WriteElementString("cbc", "Percent", _formatDecimal(tradeLineItem.TaxPercent));
+            }
 
             _Writer.WriteStartElement("cac", "TaxScheme");
             _Writer.WriteElementString("cbc", "ID", tradeLineItem.TaxType.EnumToString());
