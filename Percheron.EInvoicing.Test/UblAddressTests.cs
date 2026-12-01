@@ -19,7 +19,7 @@ namespace Percheron.EInvoicing.Test
 {
     /// <summary>
     /// UBL addresses: element order of cac:Address/cac:PostalAddress per the UBL 2.1 schema
-    /// (docs/validation/baseline.md, finding 2) and mapping of the delivery address lines.
+    /// (docs/validation/baseline.md, finding 2) mapping of the delivery address lines and no empty address elements.
     /// </summary>
     [TestClass]
     public class UblAddressTests : TestBase
@@ -81,6 +81,21 @@ namespace Percheron.EInvoicing.Test
             Assert.AreEqual("Tor 3", loaded.ShipTo.Street2);
             Assert.AreEqual("Rampe 7", loaded.ShipTo.AddressLine3);
         } // !DeliveryAddressFollowsSchemaOrderAndKeepsAllLines()
+
+
+        [TestMethod]
+        public void MissingCityAndPostcodeAreNotWrittenAsEmptyElements()
+        {
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.Buyer.City = null;
+            desc.Buyer.Postcode = "";
+
+            XDocument doc = _SaveUbl(desc);
+
+            XElement address = doc.Descendants(Cac + "AccountingCustomerParty").Single().Descendants(Cac + "PostalAddress").Single();
+            Assert.IsNull(address.Element(Cbc + "CityName"));
+            Assert.IsNull(address.Element(Cbc + "PostalZone"));
+        } // !MissingCityAndPostcodeAreNotWrittenAsEmptyElements()
 
 
         private static XDocument _SaveUbl(InvoiceDescriptor desc)
