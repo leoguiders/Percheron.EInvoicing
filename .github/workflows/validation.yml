@@ -2,7 +2,7 @@ name: Validation
 
 # Roundtrip of the official samples through the library, checked with the official validators
 # (KoSIT validator + XRechnung configuration, Mustang). Fails on any regression against
-# docs/validation/baseline-results.csv. See docs/validation/baseline.md.
+# docs/validation/baseline-results.csv (validity, or more data lost on roundtrip). See docs/validation/baseline.md.
 
 on:
   push:
@@ -64,4 +64,5 @@ jobs:
         path: |
           ${{ runner.temp }}/baseline/results.csv
           ${{ runner.temp }}/baseline/results.json
+          ${{ runner.temp }}/baseline/losses.md
         if-no-files-found: ignore
