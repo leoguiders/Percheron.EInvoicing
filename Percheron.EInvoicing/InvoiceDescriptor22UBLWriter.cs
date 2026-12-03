@@ -294,6 +294,9 @@ namespace Percheron.EInvoicing
             _writeOptionalParty(_Writer, PartyTypes.BuyerTradeParty, this._Descriptor.Buyer, this._Descriptor.BuyerContact, this._Descriptor.BuyerElectronicAddress, this._Descriptor.BuyerTaxRegistration);
             #endregion
 
+            // PayeeParty = BG-10, between AccountingCustomerParty and TaxRepresentativeParty
+            _writeOptionalPayeeParty(_Writer, this._Descriptor.Payee);
+
             if (this._Descriptor.SellerTaxRepresentative != null)
             {
                 _writeOptionalParty(_Writer, PartyTypes.SellerTaxRepresentativeTradeParty, this._Descriptor.SellerTaxRepresentative, taxRegistrations: this._Descriptor.SellerTaxRepresentativeTaxRegistration);
@@ -965,6 +968,58 @@ namespace Percheron.EInvoicing
         } // !_CardNetworkId()
 
 
+        private static void _writeOptionalPartyIdentification(ProfileAwareXmlTextWriter writer, GlobalID id)
+        {
+            if (String.IsNullOrWhiteSpace(id?.ID))
+            {
+                return;
+            }
+
+            writer.WriteStartElement("cac", "PartyIdentification");
+            writer.WriteStartElement("cbc", "ID");
+            if (id.SchemeID.HasValue) // schemeID is optional
+            {
+                writer.WriteAttributeString("schemeID", id.SchemeID.Value.EnumToString());
+            }
+            writer.WriteValue(id.ID);
+            writer.WriteEndElement(); // !ID
+            writer.WriteEndElement(); // !PartyIdentification
+        } // !_writeOptionalPartyIdentification()
+
+
+        /// <summary>
+        /// BG-10 payee: identifier (BT-60), name (BT-59), legal registration identifier (BT-61).
+        /// </summary>
+        private void _writeOptionalPayeeParty(ProfileAwareXmlTextWriter writer, Party payee)
+        {
+            if (payee == null || String.IsNullOrWhiteSpace(payee.Name))
+            {
+                return; // BT-59 is mandatory in BG-10
+            }
+
+            writer.WriteStartElement("cac", "PayeeParty");
+            _writeOptionalPartyIdentification(writer, String.IsNullOrWhiteSpace(payee.ID?.ID) ? payee.GlobalID : payee.ID); // BT-60, 0..1
+            writer.WriteStartElement("cac", "PartyName");
+            writer.WriteElementString("cbc", "Name", payee.Name); // BT-59
+            writer.WriteEndElement(); // !PartyName
+
+            GlobalID legalId = payee.SpecifiedLegalOrganization?.ID;
+            if (!String.IsNullOrWhiteSpace(legalId?.ID))
+            {
+                writer.WriteStartElement("cac", "PartyLegalEntity");
+                writer.WriteStartElement("cbc", "CompanyID"); // BT-61
+                if (legalId.SchemeID.HasValue)
+                {
+                    writer.WriteAttributeString("schemeID", legalId.SchemeID.Value.EnumToString());
+                }
+                writer.WriteValue(legalId.ID);
+                writer.WriteEndElement(); // !CompanyID
+                writer.WriteEndElement(); // !PartyLegalEntity
+            }
+            writer.WriteEndElement(); // !PayeeParty
+        } // !_writeOptionalPayeeParty()
+
+
         private void _writeOptionalParty(ProfileAwareXmlTextWriter writer, PartyTypes partyType, Party party, Contact contact = null, ElectronicAddress ElectronicAddress = null, List<TaxRegistration> taxRegistrations = null)
         {
             // filter according to https://github.com/stephanstapel/ZUGFeRD-csharp/pull/221
@@ -1058,20 +1113,9 @@ namespace Percheron.EInvoicing
                         writer.WriteEndElement();//!ID
                         writer.WriteEndElement();//!PartyIdentification
                     }
-                    // no 'else' because the cardinality is 0..n
-                    if ((party.ID != null) && (!String.IsNullOrWhiteSpace(party.ID.ID)))
-                    {
-                        writer.WriteStartElement("cac", "PartyIdentification");
-                        writer.WriteStartElement("cbc", "ID"); // BT-29
-                        // 'SchemeID' is optional
-                        if (party.ID.SchemeID.HasValue)
-                        {
-                            writer.WriteAttributeString("schemeID", party.ID.SchemeID.Value.EnumToString());
-                        }
-                        writer.WriteValue(party.ID.ID);
-                        writer.WriteEndElement();//!ID
-                        writer.WriteEndElement();//!PartyIdentification
-                    }
+                    // no 'else' because the cardinality is 0..n: seller identifier (BT-29) and GLN
+                    _writeOptionalPartyIdentification(writer, party.ID);
+                    _writeOptionalPartyIdentification(writer, party.GlobalID);
                 }
                 else if (partyType == PartyTypes.BuyerTradeParty)
                 {

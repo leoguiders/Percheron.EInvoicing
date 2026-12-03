@@ -880,18 +880,37 @@ namespace Percheron.EInvoicing
             }
 
             Party retval = _nodeAsAddressParty(node, $"{xpath}/cac:PostalAddress", nsmgr) ?? new Party();
-            var id = new GlobalID(EnumExtensions.StringToNullableEnum<GlobalIDSchemeIdentifiers>(XmlUtils.NodeAsString(node, "cac:PartyIdentification/cbc:ID/@schemeID", nsmgr)), XmlUtils.NodeAsString(node, "cac:PartyIdentification/cbc:ID", nsmgr));
-            if (id.SchemeID == GlobalIDSchemeIdentifiers.GLN)
+            // BT-29/BT-46/BT-60 party identifiers: the first GLN goes to GlobalID, the first other one to ID.
+            // The SEPA creditor identifier (BT-90) is read separately and is not a party identifier.
+            retval.ID = new GlobalID();
+            retval.GlobalID = new GlobalID();
+            foreach (XmlNode idNode in node.SelectNodes("cac:PartyIdentification/cbc:ID", nsmgr))
             {
-                retval.ID = new GlobalID();
-                retval.GlobalID = id;
+                string schemeId = idNode.Attributes?["schemeID"]?.Value;
+                if (String.Equals(schemeId, "SEPA", StringComparison.OrdinalIgnoreCase) || String.IsNullOrWhiteSpace(idNode.InnerText))
+                {
+                    continue;
+                }
+
+                GlobalID id = new GlobalID(EnumExtensions.StringToNullableEnum<GlobalIDSchemeIdentifiers>(schemeId), idNode.InnerText.Trim());
+                if (id.SchemeID == GlobalIDSchemeIdentifiers.GLN)
+                {
+                    if (String.IsNullOrWhiteSpace(retval.GlobalID.ID))
+                    {
+                        retval.GlobalID = id;
+                    }
+                }
+                else if (String.IsNullOrWhiteSpace(retval.ID.ID))
+                {
+                    retval.ID = id;
+                }
             }
-            else
-            {
-                retval.ID = id;
-                retval.GlobalID = new GlobalID();
-            }
+
             retval.Name = XmlUtils.NodeAsString(node, "cac:PartyLegalEntity/cbc:RegistrationName", nsmgr);
+            if (String.IsNullOrWhiteSpace(retval.Name))
+            {
+                retval.Name = XmlUtils.NodeAsString(node, "cac:PartyName/cbc:Name", nsmgr); // BT-59 payee name
+            }
             retval.SpecifiedLegalOrganization = _nodeAsLegalOrganization(node, "cac:PartyLegalEntity", nsmgr);
 
             if (string.IsNullOrWhiteSpace(retval.Description))

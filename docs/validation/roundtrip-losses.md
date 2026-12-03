@@ -6,13 +6,9 @@ are missing after load + save, although the written document may still be valid.
 | Lost | Files | Path | Example |
 |---:|---:|---|---|
 | 15 | 15 | `UBL:/InvoiceLine/OrderLineReference/LineID` | `01.01a-INVOICE_ubl.xml` |
-| 12 | 12 | `UBL:/PayeeParty/PartyName/Name` | `01.02a-INVOICE_ubl.xml` |
-| 12 | 12 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID` | `02.01a-INVOICE_ubl.xml` |
 | 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 11 | 11 | `UBL:/OriginatorDocumentReference/ID` | `01.09a-INVOICE_ubl.xml` |
-| 11 | 11 | `UBL:/PayeeParty/PartyIdentification/ID` | `01.14a-INVOICE_ubl.xml` |
-| 11 | 11 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID/@schemeID` | `02.01a-INVOICE_ubl.xml` |
 | 10 | 10 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact/DepartmentName` | `xrechnung with trade line settlement data.xml` |
 | 9 | 9 | `UBL:/PaymentMeans/PaymentMeansCode/@name` | `01.20a-INVOICE_ubl.xml` |
 | 9 | 9 | `UBL:/TaxPointDate` | `02.01a-INVOICE_ubl.xml` |
@@ -62,8 +58,6 @@ are missing after load + save, although the written document may still be valid.
 | 3 | 2 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeSettlement/ApplicableTradeTax/ExemptionReason` | `non_rsm_zugferd-invoice.xml` |
 | 3 | 3 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedLogisticsServiceCharge/AppliedAmount/@currencyID` | `ZUGFeRD-invoice-1.0.xml` |
 | 3 | 3 | `/CreditNote/OriginatorDocumentReference/ID` | `maxRechnung_creditnote.xml` |
-| 3 | 3 | `/CreditNote/PayeeParty/PartyIdentification/ID` | `maxRechnung_creditnote.xml` |
-| 3 | 3 | `/CreditNote/PayeeParty/PartyName/Name` | `maxRechnung_creditnote.xml` |
 | 3 | 3 | `/CreditNote/CreditNoteLine/OrderLineReference/LineID` | `maxRechnung_creditnote.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/GlobalID` | `xRechnung CII.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/ID` | `05.01a-INVOICE_ubl.xml` |
@@ -130,6 +124,8 @@ are missing after load + save, although the written document may still be valid.
 | 2 | 2 | `/CreditNote/AccountingCustomerParty/Party/Contact/Name` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/AccountingCustomerParty/Party/Contact/Telephone` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/AccountingCustomerParty/Party/Contact/ElectronicMail` | `ubl-cn-br-de-17-test-557-code-326.xml` |
+| 2 | 2 | `/CreditNote/PayeeParty/PartyIdentification/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
+| 2 | 2 | `/CreditNote/PayeeParty/PartyName/Name` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/TaxRepresentativeParty/PartyName/Name` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/TaxRepresentativeParty/PostalAddress/Country/IdentificationCode` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/TaxRepresentativeParty/PartyTaxScheme/CompanyID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
@@ -227,17 +223,14 @@ are missing after load + save, although the written document may still be valid.
 | 1 | 1 | `CII:/ApplicableHeaderTradeAgreement/BuyerTradeParty/GlobalID/@schemeID` | `04.05a-INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/PayeeTradeParty/GlobalID` | `04.05a-INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/PayeeTradeParty/GlobalID/@schemeID` | `04.05a-INVOICE_uncefact.xml` |
+| 1 | 1 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID` | `03.01a-INVOICE_ubl.xml` |
 | 1 | 1 | `UBL:/BillingReference/InvoiceDocumentReference/IssueDate` | `01.01_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/InvoicePeriod/DescriptionCode` | `01.02_comprehensive_test_ubl.xml` |
-| 1 | 1 | `UBL:/PayeeParty/PartyIdentification/ID/@schemeID` | `01.02_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/Delivery/DeliveryLocation/ID/@schemeID` | `01.02_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/Item/CommodityClassification/ItemClassificationCode` | `02.01a-cvd_INVOICE_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/Item/CommodityClassification/ItemClassificationCode/@listID` | `02.01a-cvd_INVOICE_ubl.xml` |
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode` | `02.01a-cvd_INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode/@listID` | `02.01a-cvd_INVOICE_uncefact.xml` |
-| 1 | 1 | `/CreditNote/PayeeParty/PartyIdentification/ID/@schemeID` | `maxRechnung_creditnote.xml` |
-| 1 | 1 | `/CreditNote/PayeeParty/PartyLegalEntity/CompanyID` | `maxRechnung_creditnote.xml` |
-| 1 | 1 | `/CreditNote/PayeeParty/PartyLegalEntity/CompanyID/@schemeID` | `maxRechnung_creditnote.xml` |
 | 1 | 1 | `/CreditNote/Delivery/DeliveryLocation/ID/@schemeID` | `maxRechnung_creditnote.xml` |
 | 1 | 1 | `/CreditNote/PaymentMeans/PaymentMeansCode/@name` | `maxRechnung_creditnote.xml` |
 | 1 | 1 | `/CreditNote/CreditNoteLine/AccountingCost` | `maxRechnung_creditnote.xml` |
