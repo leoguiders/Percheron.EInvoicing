@@ -13,8 +13,6 @@ are missing after load + save, although the written document may still be valid.
 | 11 | 11 | `UBL:/OriginatorDocumentReference/ID` | `01.09a-INVOICE_ubl.xml` |
 | 11 | 11 | `UBL:/PayeeParty/PartyIdentification/ID` | `01.14a-INVOICE_ubl.xml` |
 | 11 | 11 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID/@schemeID` | `02.01a-INVOICE_ubl.xml` |
-| 10 | 9 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/SpecifiedTaxRegistration/ID` | `zugferd_2p1_BASIC_Einfach-factur-x.xml` |
-| 10 | 9 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/SpecifiedTaxRegistration/ID/@schemeID` | `zugferd_2p1_BASIC_Einfach-factur-x.xml` |
 | 10 | 10 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact/DepartmentName` | `xrechnung with trade line settlement data.xml` |
 | 9 | 9 | `UBL:/PaymentMeans/PaymentMeansCode/@name` | `01.20a-INVOICE_ubl.xml` |
 | 9 | 9 | `UBL:/TaxPointDate` | `02.01a-INVOICE_ubl.xml` |
@@ -201,6 +199,8 @@ are missing after load + save, although the written document may still be valid.
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/PostalTradeAddress/PostcodeCode` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/PostalTradeAddress/LineOne` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/PostalTradeAddress/CityName` | `zugferd_2p1_EREPORTING-factur-x.xml` |
+| 2 | 1 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/SpecifiedTaxRegistration/ID` | `zugferd_2p1_EREPORTING-factur-x.xml` |
+| 2 | 1 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/SpecifiedTaxRegistration/ID/@schemeID` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/BuyerTradeParty/PostalTradeAddress/PostcodeCode` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/BuyerTradeParty/PostalTradeAddress/LineOne` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/BuyerTradeParty/PostalTradeAddress/LineTwo` | `zugferd_2p1_EREPORTING-factur-x.xml` |
