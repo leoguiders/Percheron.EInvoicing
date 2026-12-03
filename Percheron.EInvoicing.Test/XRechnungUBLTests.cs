@@ -874,11 +874,12 @@ namespace Percheron.EInvoicing.Test
             nsmgr.AddNamespace("cac", "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2");
             nsmgr.AddNamespace("cbc", "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2");
 
-            // PartyIdentification may only exist once
-            Assert.AreEqual(doc.SelectNodes("//cac:AccountingSupplierParty//cac:PartyIdentification", nsmgr).Count, 1);
+            // seller: SEPA creditor identifier (BT-90) and the seller GLN (BT-29, 0..n); each only once
+            Assert.AreEqual(2, doc.SelectNodes("//cac:AccountingSupplierParty//cac:PartyIdentification", nsmgr).Count);
+            Assert.AreEqual(1, doc.SelectNodes("//cac:AccountingSupplierParty//cac:PartyIdentification/cbc:ID[@schemeID='SEPA']", nsmgr).Count);
 
-            // PartyIdentification may only exist once
-            Assert.AreEqual(doc.SelectNodes("//cac:AccountingCustomerParty//cac:PartyIdentification", nsmgr).Count, 1);
+            // buyer identifier (BT-46) is 0..1
+            Assert.AreEqual(1, doc.SelectNodes("//cac:AccountingCustomerParty//cac:PartyIdentification", nsmgr).Count);
         } // !TestPartyIdentificationForSeller()
 
 
@@ -904,7 +905,9 @@ namespace Percheron.EInvoicing.Test
             nsmgr.AddNamespace("cac", "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2");
             nsmgr.AddNamespace("cbc", "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2");
 
-            Assert.AreEqual(doc.SelectNodes("//cac:PartyIdentification", nsmgr).Count, 1);
+            // no SEPA creditor identifier: only the seller GLN (BT-29) and the buyer identifier (BT-46), each once
+            Assert.AreEqual(1, doc.SelectNodes("//cac:AccountingSupplierParty//cac:PartyIdentification", nsmgr).Count);
+            Assert.AreEqual(1, doc.SelectNodes("//cac:AccountingCustomerParty//cac:PartyIdentification", nsmgr).Count);
         } // !TestPartyIdentificationShouldNotExist()
 
 
