@@ -46,7 +46,8 @@ The net48 test targets build everywhere but run only on Windows (CI matrix).
 - Every element: BT/BG reference in a comment, profile gate, element order per XSD.
 - Every change: reader + writer for each affected version, test with an official sample file,
   validator run must be green.
-- The CI job "Validator roundtrip" must not report regressions. When a change improves results, update
+- The CI job "Validator roundtrip" must not report regressions (validity, and the column `lost`: data dropped
+  on roundtrip). When a change improves results, update
   `docs/validation/baseline-results.csv` in the same PR (run `tools/validation/baseline.py`, copy `results.csv`; never with `--include-local`, the local
   ZUGFeRD 2.5.2 samples are not in the repository).
 - Never handwrite code lists: enums listed in `tools/codelists/codelists.json` are generated

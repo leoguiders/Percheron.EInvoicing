@@ -90,6 +90,33 @@ Finding 8 also covers UBL documents that use the XRechnung extension (`SubInvoic
 the writer replaces the extension specification identifier with the standard one, so the standard scenario rejects
 the sub-invoice lines (UBL-CR-646).
 
+## Data lost on roundtrip
+
+A valid roundtrip is not necessarily lossless. For every XML roundtrip `baseline.py` compares the leaf elements and
+attributes of the original with the written document; the column `lost` in `baseline-results.csv` counts the leaf
+paths that occur less often afterwards. The CI job fails if an entry loses more than in the committed file.
+All lost paths: [roundtrip-losses.md](roundtrip-losses.md). A path can also be reported because an element moved;
+each case needs a look.
+
+| Corpus | XML roundtrips | with losses | lost leaf paths |
+|---|---:|---:|---:|
+| ZUGFeRD 2.4 | 55 | 30 | 79 |
+| ZUGFeRD 2.3.3 | 39 | 26 | 58 |
+| KoSIT XRechnung test suite | 86 | 30 | 162 |
+| `demodata/` | 29 | 21 | 474 |
+
+Findings (open):
+
+| # | Lost data | Files | Area |
+|---|---|---:|---|
+| 20 | Gross price (`GrossPriceProductTradePrice/ChargeAmount`, `BasisQuantity`) | 36 | CII writer |
+| 21 | Seller tax registration (`SellerTradeParty/SpecifiedTaxRegistration`) in BASIC samples | 9 | CII reader/writer |
+| 22 | UBL: order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), project/originator reference (BT-17), VAT point date (BT-7), payment means text (BT-82), external attachment URI (BT-124), line accounting cost (BT-133), item standard identifier (BT-157), country of origin (BT-159), preceding invoice reference (BG-3) | 2–15 each | UBL reader/writer |
+| 23 | CII EXTENDED: ship-to URI, tax currency exchange, line-level referenced documents (additional, quotation), serial number (BT-X-307) | 1–6 each | CII reader/writer |
+| 24 | ZUGFeRD 1.0: package quantity, product characteristics | 2 | 1.0 reader/writer |
+
+`SellerTradeParty/DefinedTradeContact/DepartmentName` is dropped on purpose when `PersonName` is present (finding 17).
+
 ## Findings (corpus)
 
 Not caused by the library, but relevant for the test corpus:
