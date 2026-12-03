@@ -318,11 +318,11 @@ roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_OEPNV.xml,Version23,Co
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EXTENDED_Warenrechnung.xml,Version20,Extended,CII,mustang,valid,,4
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC-WL_Einfach-factur-x.xml,Version23,BasicWL,CII,mustang,valid,,0
-roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,Version23,Basic,CII,mustang,valid,,2
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EREPORTING-factur-x.xml,Version23,EReporting,CII,mustang,invalid,OTHER,15
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml,Version23,Extended,CII,mustang,valid,,0
-roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,valid,,9
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,valid,,7
 roundtrip,demodata,demodata/zugferd22/zugferd_23_local_namespaces.xml,Version23,Extended,CII,mustang,invalid,BR-02 BR-03 BR-06 BR-07 BR-08 BR-09 BR-10 BR-11 BR-13 BR-14 BR-15 BR-16 BR-CO-18 BR-FXEXT-CO-13 BR-FXEXT-CO-15 BR-FXEXT-CO-16 FX-SCH-A-000041 FX-SCH-A-000043 FX-SCH-A-000044 FX-SCH-A-000173 FX-SCH-A-000265 XSD,0
 roundtrip,demodata,demodata/zugferd22/zugferd_23_namespace.xml,Version23,XRechnung,CII,kosit,invalid,BR-DE-30 BR-DE-31 PEPPOL-EN16931-R001 PEPPOL-EN16931-R110,2
 roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,valid,,12
@@ -412,11 +412,11 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,13
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,3
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,,2
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,Version23,BasicWL,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,Version23,BasicWL,CII,mustang,valid,,0
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,,2
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
@@ -451,11 +451,11 @@ roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHN
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,valid,,1
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,valid,,1
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml,Version23,XRechnung,CII,kosit,valid,,1
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,Version23,BasicWL,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml,Version23,BasicWL,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,0

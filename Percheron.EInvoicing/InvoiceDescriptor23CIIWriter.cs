@@ -2020,9 +2020,9 @@ namespace Percheron.EInvoicing
                 // for buyer : BT-48
                 foreach (TaxRegistration taxRegistration in taxRegistrations.Where(tr => !String.IsNullOrWhiteSpace(tr.No)))
                 {
-                    // FC allowed only in Comfort, Extended and XRechnung profile for SellerTradeParty (and TODO: ItemSellerTradeParty)
-                    if (taxRegistration.SchemeID == TaxRegistrationSchemeID.FC
-                        && !(partyType == PartyTypes.SellerTradeParty && this._Descriptor.Profile.In(Profile.Extended, Profile.Comfort, Profile.XRechnung1, Profile.XRechnung)))
+                    // FC (BT-32, seller tax registration identifier) is allowed for the seller in all profiles,
+                    // MINIMUM included (Factur-X 1.08/1.09 Schematron), not for the other parties (TODO: ItemSellerTradeParty)
+                    if (taxRegistration.SchemeID == TaxRegistrationSchemeID.FC && partyType != PartyTypes.SellerTradeParty)
                     {
                         continue;
                     }

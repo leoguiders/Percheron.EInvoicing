@@ -44,7 +44,7 @@ Current state (after the fixes below, `baseline-results.csv`): ZUGFeRD 2.4 XML 5
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 20.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -100,17 +100,17 @@ each case needs a look.
 
 | Corpus | XML roundtrips | with losses | lost leaf paths |
 |---|---:|---:|---:|
-| ZUGFeRD 2.4 | 55 | 12 | 37 |
-| ZUGFeRD 2.3.3 | 39 | 10 | 21 |
+| ZUGFeRD 2.4 | 55 | 9 | 31 |
+| ZUGFeRD 2.3.3 | 39 | 7 | 15 |
 | KoSIT XRechnung test suite | 86 | 30 | 162 |
-| `demodata/` | 29 | 19 | 470 |
+| `demodata/` | 29 | 18 | 466 |
 
-Findings (20 fixed, others open):
+Findings (20 and 21 fixed, others open):
 
 | # | Lost data | Files | Area |
 |---|---|---:|---|
 | 20 | Gross price (`GrossPriceProductTradePrice/ChargeAmount`, `BasisQuantity`). Fixed: EN16931 writes BT-148 whenever it is set, XRechnung when it is consistent with the net price (PEPPOL-EN16931-R046) | 36 | CII writer |
-| 21 | Seller tax registration (`SellerTradeParty/SpecifiedTaxRegistration`) in BASIC samples | 9 | CII reader/writer |
+| 21 | Seller tax registration (`SellerTradeParty/SpecifiedTaxRegistration`) in MINIMUM/BASIC samples. Fixed: the seller's fiscal number (BT-32, `FC`) is written in all profiles, as Factur-X allows | 9 | CII writer |
 | 22 | UBL: order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), project/originator reference (BT-17), VAT point date (BT-7), payment means text (BT-82), external attachment URI (BT-124), line accounting cost (BT-133), item standard identifier (BT-157), country of origin (BT-159), preceding invoice reference (BG-3) | 2–15 each | UBL reader/writer |
 | 23 | CII EXTENDED: ship-to URI, tax currency exchange, line-level referenced documents (additional, quotation), serial number (BT-X-307) | 1–6 each | CII reader/writer |
 | 24 | ZUGFeRD 1.0: package quantity, product characteristics | 2 | 1.0 reader/writer |
