@@ -315,11 +315,11 @@ roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Rabatte.xml,Version1,C
 roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_EXTENDED_Warenrechnung.xml,Version1,Extended,CII,mustang,invalid,OTHER XSD,53
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_BASIC_Einfach.xml,Version20,Basic,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EXTENDED_Warenrechnung.xml,Version20,Extended,CII,mustang,valid,,4
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC-WL_Einfach-factur-x.xml,Version23,BasicWL,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_BASIC_Einfach-factur-x.xml,Version23,Basic,CII,mustang,valid,,2
-roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EREPORTING-factur-x.xml,Version23,EReporting,CII,mustang,invalid,OTHER,15
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-x.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,valid,,9
@@ -419,28 +419,28 @@ roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-W
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,,2
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,,0
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,3
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,1
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,Version23,Comfort,CII,mustang,valid,,6
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,Version23,Comfort,CII,mustang,valid,,3
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,Version23,Comfort,CII,mustang,valid,,1
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,4
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,,1
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,,7
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,,2
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,Version23,Extended,CII,mustang,valid,,0
@@ -458,31 +458,31 @@ roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/1. BASIC WL/BASIC-WL_
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Einfach/BASIC_Einfach.xml,Version23,Basic,CII,mustang,valid,,2
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Rechnungskorrektur/BASIC_Rechnungskorrektur.xml,Version23,Basic,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/2. BASIC/BASIC_Taxifahrt/BASIC_Taxifahrt.xml,Version23,Basic,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,3
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,1
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_1_Teilrechnung/EN16931_1_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_2_Teilrechnung/EN16931_2_Teilrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_AbweichenderZahlungsempfaenger/EN16931_AbweichenderZahlungsempf.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Betriebskostenabrechnung/EN16931_Betriebskostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron_Anlage_XML.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach/EN16931_Einfach.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_DueDate/EN16931_Einfach_DueDate.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Einfach_negativePaymentDue/EN16931_Einfach_negativePaymentDue.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Elektron/EN16931_Elektron_Anlage_XML.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_ElektronischeAdresse/EN16931_ElektronischeAdresse.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,Version23,Comfort,CII,mustang,valid,,6
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Gutschrift/EN16931_Gutschrift.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Haftpflichtversicherung_Versicherungssteuer/EN16931_Haftpflichtversicherung_Versicherungssteuer.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Innergemeinschaftliche_Lieferungen/EN16931_Innergemeinschaftliche_Lieferungen.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kleinunternehmer_ohne_USt_ID/EN16931_Kleinunternehmer_ohneUStId.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Kraftfahrversicherung_Bruttopreise/EN16931_Kraftfahrversicherung_Bruttopreise.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Miete/EN16931_Miete.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_OEPNV/EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Photovoltaik/EN16931_Photovoltaik.xml,Version23,Comfort,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Photovoltaik/EN16931_Photovoltaik.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Physiotherapeut/EN16931_Physiotherapeut.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,Version23,Comfort,CII,mustang,valid,,3
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rabatte/EN16931_Rabatte.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_RechnungsUebertragung/EN16931_RechnungsUebertragung.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,Version23,Comfort,CII,mustang,valid,,1
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,4
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,2
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,,1
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung.xml,Version23,Comfort,CII,mustang,valid,,3
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Rechnungskorrektur/EN16931_Rechnungskorrektur.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,Version23,Extended,CII,mustang,valid,,15
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,valid,,0

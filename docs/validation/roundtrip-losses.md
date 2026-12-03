@@ -5,7 +5,6 @@ are missing after load + save, although the written document may still be valid.
 
 | Lost | Files | Path | Example |
 |---:|---:|---|---|
-| 73 | 36 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/GrossPriceProductTradePrice/ChargeAmount` | `zugferd_2p0_EN16931_SEPA_Prenotification.xml` |
 | 15 | 15 | `UBL:/InvoiceLine/OrderLineReference/LineID` | `01.01a-INVOICE_ubl.xml` |
 | 12 | 12 | `UBL:/PayeeParty/PartyName/Name` | `01.02a-INVOICE_ubl.xml` |
 | 12 | 12 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID` | `02.01a-INVOICE_ubl.xml` |
@@ -34,8 +33,6 @@ are missing after load + save, although the written document may still be valid.
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/Name` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/UnitQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/UnitQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
-| 5 | 3 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/GrossPriceProductTradePrice/BasisQuantity` | `EN16931_Innergemeinschaftliche_Lieferungen.xml` |
-| 5 | 3 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/GrossPriceProductTradePrice/BasisQuantity/@unitCode` | `EN16931_Innergemeinschaftliche_Lieferungen.xml` |
 | 4 | 4 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/ID` | `03.01a-INVOICE_uncefact.xml` |
 | 4 | 4 | `UBL:/InvoiceLine/Item/OriginCountry/IdentificationCode` | `01.01_comprehensive_test_ubl.xml` |
 | 4 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedTradeAllowanceCharge/CalculationPercent` | `ZUGFeRD-invoice-1.0.xml` |
