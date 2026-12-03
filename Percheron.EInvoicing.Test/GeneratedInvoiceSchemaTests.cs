@@ -26,6 +26,7 @@ namespace Percheron.EInvoicing.Test
     public class GeneratedInvoiceSchemaTests : TestBase
     {
         private const string SchemaDir = @"..\..\..\..\documentation\zugferd240de\Schema\";
+        private const string Schema252Dir = @"..\..\..\..\documentation\zugferd252de\Schema\";
         private const string Schema20Dir = @"..\..\..\..\documentation\zugferd20\Schema\";
 
 
@@ -39,6 +40,19 @@ namespace Percheron.EInvoicing.Test
         {
             _AssertSchemaValid(ZUGFeRDVersion.Version23, profile, SchemaDir + schema);
         } // !GeneratedInvoiceIsSchemaValid()
+
+
+        /// <summary>ZUGFeRD 2.5.2 / Factur-X 1.09.2 schemas (only the schemas of the info package are in the repository).</summary>
+        [TestMethod]
+        [DataRow(Profile.Minimum, @"0_Factur-X_1.09.2_MINIMUM\Factur-X_1.09.2_MINIMUM.xsd")]
+        [DataRow(Profile.BasicWL, @"1_Factur-X_1.09.2_BASICWL\Factur-X_1.09.2_BASICWL.xsd")]
+        [DataRow(Profile.Basic, @"2_Factur-X_1.09.2_BASIC\Factur-X_1.09.2_BASIC.xsd")]
+        [DataRow(Profile.Comfort, @"3_Factur-X_1.09.2_EN16931\Factur-X_1.09.2_EN16931.xsd")]
+        [DataRow(Profile.Extended, @"4_Factur-X_1.09.2_EXTENDED\Factur-X_1.09.2_EXTENDED.xsd")]
+        public void GeneratedInvoiceIsSchemaValidFacturX1092(Profile profile, string schema)
+        {
+            _AssertSchemaValid(ZUGFeRDVersion.Version23, profile, Schema252Dir + schema);
+        } // !GeneratedInvoiceIsSchemaValidFacturX1092()
 
 
         /// <summary>

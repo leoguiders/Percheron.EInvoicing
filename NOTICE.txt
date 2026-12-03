@@ -24,6 +24,15 @@ invoices published by FeRD, FNFE-MPE, KoSIT and other parties. This material
 is subject to the terms of use of its respective publishers and is not
 licensed under the Apache License by this project.
 
+The ZUGFeRD 2.5.2 / Factur-X 1.09.2 schemas and Schematron/XSLT files in
+"documentation/zugferd252de/Schema" are published by FeRD (AWV e.V.) under the
+Apache License, Version 2.0. The rest of that info package (specification,
+samples, code list workbooks, logos) is not included.
+
+This product implements the ZUGFeRD/Factur-X specification, which is based on
+the European standard EN 16931 (EN 16931-1 and CEN/TS 16931-2). It is based on
+these publications with the permission of CEN and DIN as copyright holders.
+
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at

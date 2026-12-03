@@ -1,0 +1,53 @@
+# ZUGFeRD 2.5.2 / Factur-X 1.09.2
+
+Info package of August 4, 2026 (valid from September 1, 2026). Only the schemas and Schematron/XSLT
+(Apache-2.0) are in the repository (`documentation/zugferd252de/Schema`); specification, samples, code list
+workbook and logos need AWV e.V. consent for redistribution and are kept local (see `.gitignore`).
+
+## Spec diff against ZUGFeRD 2.4 / Factur-X 1.08
+
+Generated with `tools/specdiff/specdiff.py`, full output in [specdiff-2.4-2.5.2.md](specdiff-2.4-2.5.2.md)
+(the code list workbook part needs the local info packages).
+
+### XSD (EXTENDED only, MINIMUM to EN16931 unchanged)
+
+| Change | Impact |
+|---|---|
+| `ram:SpecifiedFinancialAdjustment` (`ActualAmount`, `Reason`) in `HeaderTradeSettlement`, 0..n | new model element |
+| `ram:ManufacturerTradeParty` in `TradeProduct`, 0..1 | new model element |
+| `ram:PayerSpecifiedDebtorFinancialInstitution/ram:BICID` in payment means, 0..1 | new model element |
+| `ram:AccountName` in `PayerPartyDebtorFinancialAccount`, 0..1 | new model element |
+| Line monetary summation and `LineTotalAmount`, line `ApplicableTradeTax/CategoryCode` and `TypeCode`, `ApplicableProductCharacteristic/Description` and `Value` become optional | GROUP/INFORMATION sub-lines (BT-X-8) without amounts or tax; reader must tolerate absence, writer must not invent values |
+
+### Schematron
+
+- MINIMUM no longer checks the VAT category rules BR-IC-* / BR-O-* and the PersonName/DepartmentName rule.
+- BASIC WL to EXTENDED: new CII syntax rules CII-SR-467 to CII-SR-476 (one payment means type code/text across all
+  payment means, payment reference at most once, VAT category code on every allowance/charge, one ActualAmount,
+  at most one line reference document with type 130, one name/attachment per document with type 916);
+  BR-CO-25 and BR-CO-27 and BR-FX-EN-04 removed; several rules made stricter (e.g. BR-18 now requires a non-empty name).
+- EXTENDED: the VAT breakdown and total rules are replaced by BR-FXEXT-* variants that only sum lines with BT-X-8
+  `DETAIL` (or no subtype), BR-FXEXT-12 for GROUP lines, BR-FXEXT-CO-16 includes amounts collected on behalf of
+  third parties (BT-179).
+
+### Code lists (EN 16931 code lists v17b, used from May 15, 2026)
+
+- Currency: `XCG` (Caribbean guilder) added, `ANG` and `BGN` (Bulgaria joined the euro) removed.
+- ICD `0245` to `0248`, EAS `0242`, `0245`, `0246`, `0248` added.
+- The workbook now also contains the Factur-X lists (line status, language, incoterms, transport mode, ...).
+
+## Current library against the 2.5.2 samples
+
+Local run (`baseline.py --include-local`): of 57 valid XML samples all 57 still validate after a roundtrip, of
+61 PDFs 60 (the remaining one is `XRECHNUNG_Betriebskostenabrechnung`, as for 2.4). Mustang 2.26.0 already checks
+the ZF 2.5 rules. None of the samples uses the new EXTENDED elements.
+
+## Work items
+
+1. Code lists v17b (`CurrencyCodes.XCG`, `ANG`/`BGN` obsolete, ICD/EAS). The workbook may not be committed; check
+   whether the European Commission publishes it under a reusable licence and pin that copy instead.
+2. EXTENDED model: financial adjustments, manufacturer party, payer bank BIC and account name (reader + writer +
+   profile gate + test).
+3. Optional line amounts and taxes for GROUP/INFORMATION lines (reader/writer, BR-FXEXT-*).
+4. Writer checks for CII-SR-467 to CII-SR-476.
+5. Data that is silently lost on a roundtrip although the result still validates (see the validation baseline).

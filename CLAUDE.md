@@ -20,6 +20,7 @@ Main consumers run on .NET Framework 4.8, so Framework compatibility is a hard r
 - `docs/` – user documentation; `docs/validation/` holds the validation baseline.
 - `tools/validation/` – validation baseline: pinned validators (`validators.json`), `fetch_validators.py`, `baseline.py`.
 - `tools/check_license_headers.py` – license header check (rules in `.licenserc.json`), runs in CI.
+- `tools/specdiff/specdiff.py` – spec diff between two Factur-X schema folders (phase 4), reports in `docs/phase4/`.
 - `tools/codelists/` – code list generator: `codelists.json` (pinned sources, enum mapping), `generate.py`.
 - `tools/Percheron.EInvoicing.Baseline/` – console helper that writes library output for the baseline (not in the solution).
 
@@ -46,7 +47,8 @@ The net48 test targets build everywhere but run only on Windows (CI matrix).
 - Every change: reader + writer for each affected version, test with an official sample file,
   validator run must be green.
 - The CI job "Validator roundtrip" must not report regressions. When a change improves results, update
-  `docs/validation/baseline-results.csv` in the same PR (run `tools/validation/baseline.py`, copy `results.csv`).
+  `docs/validation/baseline-results.csv` in the same PR (run `tools/validation/baseline.py`, copy `results.csv`; never with `--include-local`, the local
+  ZUGFeRD 2.5.2 samples are not in the repository).
 - Never handwrite code lists: enums listed in `tools/codelists/codelists.json` are generated
   (`python3 tools/codelists/generate.py`, CI runs it with `--check`). Existing members keep their value,
   codes dropped from the official list become `[Obsolete]`, never removed. Never edit vendored spec files in

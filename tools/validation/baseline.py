@@ -37,8 +37,11 @@ SVRL = "{http://purl.oclc.org/dsdl/svrl}"
 REP = "{http://www.xoev.de/de/validator/varl/1}"
 
 
-def corpus(repo, testsuite):
-    """Return a list of (group, path) for the official samples."""
+def corpus(repo, testsuite, include_local=False):
+    """Return a list of (group, path) for the official samples.
+
+    include_local adds the samples of info packages that are not committed (ZUGFeRD 2.5.2: only the schemas
+    may be redistributed). Such results must not go into the committed baseline-results.csv."""
     items = []
 
     def add(group, pattern):
@@ -51,6 +54,9 @@ def corpus(repo, testsuite):
     add("zugferd-2.3.3", os.path.join(doc, "zugferd233de", "Beispiele", "**", "*.xml"))
     add("xrechnung-testsuite", os.path.join(testsuite, "src", "test", "**", "*.xml"))
     add("demodata", os.path.join(repo, "demodata", "**", "*.xml"))
+    if include_local:
+        add("zugferd-2.5.2", os.path.join(doc, "zugferd252de", "Beispiele", "**", "*.xml"))
+        add("zugferd-2.5.2-pdf", os.path.join(doc, "zugferd252de", "Beispiele", "**", "*_fx.pdf"))
     return items
 
 
@@ -191,13 +197,15 @@ def main():
     ap.add_argument("--tools", required=True)
     ap.add_argument("--testsuite", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--include-local", action="store_true",
+                    help="also run the samples of local, uncommitted info packages (not for baseline-results.csv)")
     a = ap.parse_args()
     # absolute paths everywhere, so results do not depend on the working directory
     a.repo, a.tools, a.testsuite = (os.path.abspath(x) for x in (a.repo, a.tools, a.testsuite))
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
 
-    samples = corpus(a.repo, a.testsuite)
+    samples = corpus(a.repo, a.testsuite, a.include_local)
     lib = run_library(a.repo, out, samples, os.path.join(a.repo, "Percheron.EInvoicing.Pdf.Test", "dummy.pdf"))
 
     entries = [{"set": "original", "group": g, "input": p, "file": p} for g, p in samples]

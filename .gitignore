@@ -339,3 +339,12 @@ ASALocalRun/
 documentation/xRechnung/XRechnung 2.3.1/Schematron/generated/ubl-inv-br-de-20-paymentmeans-code59-test-106-code-urn_cen.eu_en16931_2017_compliant_urn_xoev-de_kosit_standard_xrechnung_2.3_conformant_urn_xoev-de_kosit_extension_xrechnung_2.3.xml
 /documentation/Factur-X 1.0.06 2022 03 01 - FINAL EN
 /ZUGFeRD.Excel.Test/Appsettings.json
+
+# ZUGFeRD 2.5.2 / Factur-X 1.09.2 info package (FeRD): only the schemas and Schematron/XSLT
+# are Apache-2.0 licensed and committed. Specification, samples, code list workbooks and logos
+# need AWV e.V. consent for redistribution and stay local. The EN package has identical schemas.
+/ZUGFeRD_*.zip
+/documentation/zugferd252de/*
+!/documentation/zugferd252de/Schema/
+/documentation/zugferd252de/Schema/**/*.xlsx
+/documentation/zugferd252en/
