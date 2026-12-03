@@ -383,10 +383,21 @@ namespace Percheron.EInvoicing
                     bool hasGrossUnitPrice = tradeLineItem.GrossUnitPrice.HasValue;
                     bool hasAllowanceCharges = tradeLineItem.GetTradeAllowanceCharges().Count > 0;
 
-                    if ((descriptor.Profile == Profile.XRechnung) || (descriptor.Profile == Profile.XRechnung1) || (descriptor.Profile == Profile.Comfort))
+                    if ((descriptor.Profile == Profile.XRechnung) || (descriptor.Profile == Profile.XRechnung1))
                     {
-                        // PEPPOL-EN16931-R046: For XRechnung, both must be present
-                        needToWriteGrossUnitPrice = hasGrossUnitPrice && hasAllowanceCharges;
+                        // XRechnung: net price = gross price - price discount (PEPPOL-EN16931-R046). Without price discounts
+                        // (BT-147) the gross price is only consistent if it equals the net price; an inconsistent one is dropped.
+                        // compare per unit: the base quantities (BT-149) may differ or be absent (= 1)
+                        bool grossEqualsNet = hasGrossUnitPrice
+                                              && (tradeLineItem.GrossUnitPrice.Value / _basisQuantity(tradeLineItem.GrossQuantity)
+                                                  == tradeLineItem.NetUnitPrice / _basisQuantity(tradeLineItem.NetQuantity));
+                        needToWriteGrossUnitPrice = hasGrossUnitPrice && (hasAllowanceCharges || grossEqualsNet);
+                    }
+                    else if (descriptor.Profile == Profile.Comfort)
+                    {
+                        // EN 16931 CII has no such rule: the official samples carry gross prices (BT-148) that differ from the
+                        // net price without a price discount. Without a gross price there is nothing to write (ChargeAmount is mandatory).
+                        needToWriteGrossUnitPrice = hasGrossUnitPrice;
                     }
                     else
                     {
@@ -1809,6 +1820,12 @@ namespace Percheron.EInvoicing
                 writer.WriteEndElement(); // !ApplicableTradeTax
             });
         } // !_writeOptionalTaxes()
+
+
+        private static decimal _basisQuantity(decimal? quantity)
+        {
+            return (quantity.HasValue && quantity.Value != 0m) ? quantity.Value : 1m; // absent or 0: price per one unit
+        } // !_basisQuantity()
 
 
         private void _writeNotes(ProfileAwareXmlTextWriter writer, List<Note> notes, Profile profile = Profile.Unknown)
