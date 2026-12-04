@@ -473,10 +473,10 @@ namespace Percheron.EInvoicing
             _Writer.WriteOptionalElementString("ram", "BuyerReference", this._Descriptor.ReferenceOrderNo);
 
             _WriteComment(_Writer, options, InvoiceCommentConstants.SellerTradePartyComment);
-            _writeOptionalParty(_Writer, "ram", "SellerTradeParty", this._Descriptor.Seller, this._Descriptor.SellerContact, taxRegistrations: this._Descriptor.SellerTaxRegistration);
+            _writeOptionalParty(_Writer, "ram", "SellerTradeParty", this._Descriptor.Seller, this._Descriptor.SellerContact, taxRegistrations: this._Descriptor.SellerTaxRegistration, electronicAddress: this._Descriptor.SellerElectronicAddress);
 
             _WriteComment(_Writer, options, InvoiceCommentConstants.BuyerTradePartyComment);
-            _writeOptionalParty(_Writer, "ram", "BuyerTradeParty", this._Descriptor.Buyer, this._Descriptor.BuyerContact, taxRegistrations: this._Descriptor.BuyerTaxRegistration);
+            _writeOptionalParty(_Writer, "ram", "BuyerTradeParty", this._Descriptor.Buyer, this._Descriptor.BuyerContact, taxRegistrations: this._Descriptor.BuyerTaxRegistration, electronicAddress: this._Descriptor.BuyerElectronicAddress);
 
             #region ApplicableTradeDeliveryTerms
             if (_Descriptor.ApplicableTradeDeliveryTermsCode.HasValue)
@@ -587,7 +587,7 @@ namespace Percheron.EInvoicing
 
             if (_Descriptor.Profile == Profile.Extended)
             {
-                _writeOptionalParty(_Writer, "ram", "ShipToTradeParty", this._Descriptor.ShipTo);
+                _writeOptionalParty(_Writer, "ram", "ShipToTradeParty", this._Descriptor.ShipTo, electronicAddress: this._Descriptor.ShipToElectronicAddress); // inside the EXTENDED-only block, as the ship-to address requires
                 _writeOptionalParty(_Writer, "ram", "ShipFromTradeParty", this._Descriptor.ShipFrom);
             }
 
@@ -1255,7 +1255,7 @@ namespace Percheron.EInvoicing
         } // !_writeNotes()
 
 
-        private void _writeOptionalParty(ProfileAwareXmlTextWriter writer, string prefix, string partyTag, Party party, Contact contact = null, List<TaxRegistration> taxRegistrations = null)
+        private void _writeOptionalParty(ProfileAwareXmlTextWriter writer, string prefix, string partyTag, Party party, Contact contact = null, List<TaxRegistration> taxRegistrations = null, ElectronicAddress electronicAddress = null)
         {
             if (party != null)
             {
@@ -1306,6 +1306,16 @@ namespace Percheron.EInvoicing
 
                 writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName, ALL_PROFILES ^ Profile.Minimum); // BT-79
                 writer.WriteEndElement(); // !PostalTradeAddress
+
+                if (!String.IsNullOrWhiteSpace(electronicAddress?.Address))
+                {
+                    writer.WriteStartElement("ram", "URIUniversalCommunication", ALL_PROFILES ^ Profile.Minimum); // seller BT-34, buyer BT-49
+                    writer.WriteStartElement("ram", "URIID");
+                    writer.WriteAttributeString("schemeID", electronicAddress.ElectronicAddressSchemeID.EnumToString());
+                    writer.WriteValue(electronicAddress.Address);
+                    writer.WriteEndElement(); // !URIID
+                    writer.WriteEndElement(); // !URIUniversalCommunication
+                }
 
                 if (taxRegistrations != null)
                 {

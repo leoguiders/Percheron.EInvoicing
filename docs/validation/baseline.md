@@ -44,7 +44,7 @@ Current state (after the fixes below, `baseline-results.csv`): ZUGFeRD 2.4 XML 5
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 27.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 26, 27.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -104,9 +104,9 @@ each case needs a look. UBL credit note element names count as the corresponding
 | ZUGFeRD 2.4 | 55 | 4 | 4 |
 | ZUGFeRD 2.3.3 | 39 | 5 | 6 |
 | KoSIT XRechnung test suite | 86 | 10 | 37 |
-| `demodata/` | 29 | 16 | 72 |
+| `demodata/` | 29 | 16 | 70 |
 
-Findings (20 to 24 fixed, 25 not a library issue, others open):
+Findings (20 to 24 and 26 fixed, 25 not a library issue, others open):
 
 | # | Lost data | Files | Area |
 |---|---|---:|---|
@@ -116,7 +116,7 @@ Findings (20 to 24 fixed, 25 not a library issue, others open):
 | 23 | CII EXTENDED: ship-to electronic address, tax currency exchange, line-level additional documents (BG-X-3), line quotation reference, product instances with serial number (BT-X-307). Fixed (new API, see CHANGELOG). Line documents with type code 130 go to BT-128 unless they carry data BT-128 cannot hold in EXTENDED (line ID, name, URI, date, attachment); `ReferenceTypeCode` is now written after `Name`/`AttachmentBinaryObject` as the schema requires. Left: ZUGFeRD 2.0 (26) | 1–6 each | CII reader/writer |
 | 24 | ZUGFeRD 1.0 EXTENDED: package quantity, product characteristics (with type code, new `ApplicableProductCharacteristic.TypeCode`), included products, allowance percentage and basis amount, payment discount period, header references, ship-to contact; service charge amounts lacked the currency. Fixed. Header reference type is UNCL 1153 in `TypeCode` (= `ReferenceTypeCode` in the model), package units are written as UNCL 7065 codes (`CT`, not `XCT`). Left: allowance basis quantity (not modelled); `ZUGFeRD_1p0_COMFORT_Rabatte` uses the allowance basis amount, which 1.0 allows in EXTENDED only | 2 | 1.0 reader/writer |
 | 25 | UBL credit notes with an invoice type code (326, 384 in the BR-DE-17 mutation tests) were counted as entirely lost because they are written as `Invoice`. Not a library issue: UBL allows only credit note codes in `CreditNote` (BR-CL-01), and both originals are invalid. The loss check now compares the UBL credit note element names (`CreditNote`, `CreditNoteLine`, `CreditedQuantity`, ...) as the invoice names; the remaining path is an empty `PartyTaxScheme` in the mutated originals | 2 (demodata) | loss check |
-| 26 | ZUGFeRD 2.0 reader/writer have no electronic addresses (`URIUniversalCommunication`, BT-34, BT-49, ship-to) | 1 | 2.0 reader/writer |
+| 26 | ZUGFeRD 2.0 reader/writer had no electronic addresses (`URIUniversalCommunication`). Fixed: seller (BT-34) and buyer (BT-49) from BASIC WL up, ship-to in EXTENDED (the 2.0 EN16931 Schematron forbids it there). Left: two demodata files use the withdrawn EAS code 9958 (Leitweg-ID, now 0204), which the code list no longer has, so the address is dropped on read | 2 | 2.0 reader/writer, code lists |
 
 `SellerTradeParty/DefinedTradeContact/DepartmentName` is dropped on purpose when `PersonName` is present (finding 17).
 
