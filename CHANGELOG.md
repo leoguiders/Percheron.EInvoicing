@@ -21,6 +21,12 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
 - CII EXTENDED: line documents with type code 130 that carry a line ID, name, URI, date or attachment are written as
   `SpecifiedLineTradeAgreement/AdditionalReferencedDocument` (BG-X-3) instead of the line object identifier (BT-128),
   which cannot hold these in EXTENDED. The CII reader now reads BG-X-3, so other line documents are no longer dropped.
+- ZUGFeRD 1.0: additional references follow the 1.0 specification. On header level the UNCL 1153 qualifier is written
+  to and read from `TypeCode` (model: `ReferenceTypeCode`); a UNTDID 1001 `TypeCode` has no place in 1.0 and is not
+  written. On line level `LineID` is the referenced document's line (`AdditionalReferencedDocument.LineID`), no longer
+  the invoice line's own ID. Package units are written as UNCL 7065 codes (`CT`, not `XCT`).
+- ZUGFeRD 1.0 reader: allowance basis amount and percentage stay `null` when absent (were `0`), a line allowance
+  without basis amount takes the currency of its actual amount (was the enum default `AED`).
 
 ### Code lists
 
@@ -47,3 +53,4 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   `InvoiceDescriptor.TaxApplicableTradeCurrencyExchange` (uses the existing `TradeCurrencyExchange`),
   `TradeLineItem.QuotationReferencedDocument`/`SetQuotationReferencedDocument()`,
   `TradeLineItem.IndividualTradeProductInstances`/`AddIndividualTradeProductInstance()` (`TradeProductInstance`, BT-X-307)
+- `ApplicableProductCharacteristic.TypeCode` (written and read by ZUGFeRD 1.0 EXTENDED)

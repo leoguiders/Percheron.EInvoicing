@@ -5,20 +5,8 @@ are missing after load + save, although the written document may still be valid.
 
 | Lost | Files | Path | Example |
 |---:|---:|---|---|
-| 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity` | `ZUGFeRD-invoice-1.0.xml` |
-| 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 10 | 10 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact/DepartmentName` | `xrechnung with trade line settlement data.xml` |
-| 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/TypeCode` | `ZUGFeRD-invoice-1.0.xml` |
-| 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Description` | `ZUGFeRD-invoice-1.0.xml` |
-| 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Value` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/GlobalID` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/GlobalID/@schemeID` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/SellerAssignedID` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/Name` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/UnitQuantity` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/UnitQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 4 | 4 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/ID` | `03.01a-INVOICE_uncefact.xml` |
-| 4 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedTradeAllowanceCharge/CalculationPercent` | `ZUGFeRD-invoice-1.0.xml` |
 | 4 | 2 | `/CreditNote/AccountingSupplierParty/Party/PartyTaxScheme/TaxScheme/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 4 | 2 | `/CreditNote/CreditNoteLine/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 4 | 2 | `/CreditNote/CreditNoteLine/CreditedQuantity` | `ubl-cn-br-de-17-test-557-code-326.xml` |
@@ -34,18 +22,11 @@ are missing after load + save, although the written document may still be valid.
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@mimeCode` | `xrechnung with trade line settlement data.xml` |
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@filename` | `xrechnung with trade line settlement data.xml` |
 | 3 | 2 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeSettlement/ApplicableTradeTax/ExemptionReason` | `non_rsm_zugferd-invoice.xml` |
-| 3 | 3 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedLogisticsServiceCharge/AppliedAmount/@currencyID` | `ZUGFeRD-invoice-1.0.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/GlobalID` | `xRechnung CII.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/ID` | `05.01a-INVOICE_ubl.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/PaidAmount` | `05.01a-INVOICE_ubl.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/PaidAmount/@currencyID` | `05.01a-INVOICE_ubl.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/InstructionID` | `05.01a-INVOICE_ubl.xml` |
-| 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeAgreement/AdditionalReferencedDocument/IssueDateTime` | `ZUGFeRD-invoice-1.0.xml` |
-| 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeAgreement/AdditionalReferencedDocument/TypeCode` | `ZUGFeRD-invoice-1.0.xml` |
-| 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeAgreement/AdditionalReferencedDocument/ID` | `ZUGFeRD-invoice-1.0.xml` |
-| 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeDelivery/ShipToTradeParty/DefinedTradeContact/DepartmentName` | `ZUGFeRD-invoice-1.0.xml` |
-| 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedTradePaymentTerms/ApplicableTradePaymentDiscountTerms/BasisPeriodMeasure` | `ZUGFeRD-invoice-1.0.xml` |
-| 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedTradePaymentTerms/ApplicableTradePaymentDiscountTerms/BasisPeriodMeasure/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeAgreement/GrossPriceProductTradePrice/AppliedTradeAllowanceCharge/BasisQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeAgreement/GrossPriceProductTradePrice/AppliedTradeAllowanceCharge/BasisQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 2 | 2 | `UBL:/@schemaLocation` | `01.01a-INVOICE_ubl.xml` |

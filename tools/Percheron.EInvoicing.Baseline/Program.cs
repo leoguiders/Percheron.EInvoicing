@@ -64,7 +64,7 @@ else if (args.Length >= 3 && args[0] == "generate")
 {
     Directory.CreateDirectory(args[1]);
     Profile[] profiles = { Profile.Minimum, Profile.BasicWL, Profile.Basic, Profile.Comfort, Profile.Extended, Profile.XRechnung };
-    ZUGFeRDVersion[] versions = { ZUGFeRDVersion.Version20, ZUGFeRDVersion.Version23 };
+    ZUGFeRDVersion[] versions = { ZUGFeRDVersion.Version1, ZUGFeRDVersion.Version20, ZUGFeRDVersion.Version23 };
     foreach (ZUGFeRDVersion version in versions)
     foreach (Profile profile in profiles)
     foreach (ZUGFeRDFormats format in new[] { ZUGFeRDFormats.CII, ZUGFeRDFormats.UBL })

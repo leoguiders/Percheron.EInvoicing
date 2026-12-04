@@ -24,6 +24,11 @@ namespace Percheron.EInvoicing
     public class ApplicableProductCharacteristic
     {
         /// <summary>
+        /// Art der Produkteigenschaft (Code), written by ZUGFeRD 1.0 EXTENDED
+        /// </summary>
+        public string TypeCode { get; set; }
+
+        /// <summary>
         /// Beschriebene Produkteigenschaft
         /// </summary>
         public string Description { get; set; }

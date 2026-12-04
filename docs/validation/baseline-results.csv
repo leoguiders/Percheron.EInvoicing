@@ -1,4 +1,13 @@
 set,group,input,version,profile,format,validator,status,errors,lost
+generate,generated,gen_Version1_BasicWL_CII,Version1,BasicWL,CII,,library-error,LIBRARY,
+generate,generated,gen_Version1_BasicWL_UBL,Version1,BasicWL,UBL,,library-error,LIBRARY,
+generate,generated,gen_Version1_Basic_UBL,Version1,Basic,UBL,,library-error,LIBRARY,
+generate,generated,gen_Version1_Comfort_UBL,Version1,Comfort,UBL,,library-error,LIBRARY,
+generate,generated,gen_Version1_Extended_UBL,Version1,Extended,UBL,,library-error,LIBRARY,
+generate,generated,gen_Version1_Minimum_CII,Version1,Minimum,CII,,library-error,LIBRARY,
+generate,generated,gen_Version1_Minimum_UBL,Version1,Minimum,UBL,,library-error,LIBRARY,
+generate,generated,gen_Version1_XRechnung_CII,Version1,XRechnung,CII,,library-error,LIBRARY,
+generate,generated,gen_Version1_XRechnung_UBL,Version1,XRechnung,UBL,,library-error,LIBRARY,
 generate,generated,gen_Version20_BasicWL_CII,Version20,BasicWL,CII,,library-error,LIBRARY,
 generate,generated,gen_Version20_BasicWL_UBL,Version20,BasicWL,UBL,,library-error,LIBRARY,
 generate,generated,gen_Version20_Basic_UBL,Version20,Basic,UBL,,library-error,LIBRARY,
@@ -12,6 +21,9 @@ generate,generated,gen_Version23_Basic_UBL,Version23,Basic,UBL,,library-error,LI
 generate,generated,gen_Version23_Comfort_UBL,Version23,Comfort,UBL,,library-error,LIBRARY,
 generate,generated,gen_Version23_Extended_UBL,Version23,Extended,UBL,,library-error,LIBRARY,
 generate,generated,gen_Version23_Minimum_UBL,Version23,Minimum,UBL,,library-error,LIBRARY,
+generate,generated,generate/gen_Version1_Basic_CII.xml,Version1,Basic,CII,mustang,valid,,
+generate,generated,generate/gen_Version1_Comfort_CII.xml,Version1,Comfort,CII,mustang,valid,,
+generate,generated,generate/gen_Version1_Extended_CII.xml,Version1,Extended,CII,mustang,valid,,
 generate,generated,generate/gen_Version20_Basic_CII.xml,Version20,Basic,CII,mustang,valid,,
 generate,generated,generate/gen_Version20_Comfort_CII.xml,Version20,Comfort,CII,mustang,valid,,
 generate,generated,generate/gen_Version20_Extended_CII.xml,Version20,Extended,CII,mustang,valid,,
@@ -295,7 +307,7 @@ original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECH
 original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf,,,,mustang,valid,,
 original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf,,,,mustang,valid,,
 original,zugferd-2.4-pdf,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung_fx.pdf,,,,mustang,valid,,
-roundtrip,demodata,demodata/ZUGFeRD-invoice-1.0.xml,Version1,Extended,CII,mustang,invalid,OTHER XSD,53
+roundtrip,demodata,demodata/ZUGFeRD-invoice-1.0.xml,Version1,Extended,CII,mustang,valid,,2
 roundtrip,demodata,demodata/ZUGFeRD-invoice-pdflib.xml,,,,,library-error,LIBRARY,
 roundtrip,demodata,demodata/pha2ma5v.vpc.xml,,,,,library-error,LIBRARY,
 roundtrip,demodata,demodata/xRechnung/01.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,PEPPOL-EN16931-R010 PEPPOL-EN16931-R020,2
@@ -309,10 +321,10 @@ roundtrip,demodata,demodata/xRechnung/xRechnung UBL.xml,Version23,XRechnung,UBL,
 roundtrip,demodata,demodata/xRechnung/xRechnung with LineId.xml,Version23,XRechnung,UBL,kosit,valid,,0
 roundtrip,demodata,demodata/xRechnung/xrechnung with trade line settlement data.xml,Version23,XRechnung1,CII,kosit,no-scenario,,5
 roundtrip,demodata,demodata/xRechnung/xrechnung with trade line settlement empty.xml,Version23,XRechnung1,CII,kosit,no-scenario,,5
-roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_BASIC_Einfach.xml,Version1,Basic,CII,mustang,invalid,OTHER XSD,0
-roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Einfach.xml,Version1,Comfort,CII,mustang,invalid,XSD,0
-roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Rabatte.xml,Version1,Comfort,CII,mustang,invalid,OTHER XSD,5
-roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_EXTENDED_Warenrechnung.xml,Version1,Extended,CII,mustang,invalid,OTHER XSD,53
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_BASIC_Einfach.xml,Version1,Basic,CII,mustang,valid,,0
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Einfach.xml,Version1,Comfort,CII,mustang,valid,,0
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_COMFORT_Rabatte.xml,Version1,Comfort,CII,mustang,valid,,4
+roundtrip,demodata,demodata/zugferd10/ZUGFeRD_1p0_EXTENDED_Warenrechnung.xml,Version1,Extended,CII,mustang,valid,,2
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_BASIC_Einfach.xml,Version20,Basic,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_OEPNV.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,demodata,demodata/zugferd20/zugferd_2p0_EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
