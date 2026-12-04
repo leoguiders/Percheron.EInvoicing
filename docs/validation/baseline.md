@@ -97,16 +97,16 @@ A valid roundtrip is not necessarily lossless. For every XML roundtrip `baseline
 attributes of the original with the written document; the column `lost` in `baseline-results.csv` counts the leaf
 paths that occur less often afterwards. The CI job fails if an entry loses more than in the committed file.
 All lost paths: [roundtrip-losses.md](roundtrip-losses.md). A path can also be reported because an element moved;
-each case needs a look.
+each case needs a look. UBL credit note element names count as the corresponding invoice names.
 
 | Corpus | XML roundtrips | with losses | lost leaf paths |
 |---|---:|---:|---:|
 | ZUGFeRD 2.4 | 55 | 4 | 4 |
 | ZUGFeRD 2.3.3 | 39 | 5 | 6 |
 | KoSIT XRechnung test suite | 86 | 10 | 37 |
-| `demodata/` | 29 | 16 | 342 |
+| `demodata/` | 29 | 16 | 72 |
 
-Findings (20 to 24 fixed, others open):
+Findings (20 to 24 fixed, 25 not a library issue, others open):
 
 | # | Lost data | Files | Area |
 |---|---|---:|---|
@@ -115,7 +115,7 @@ Findings (20 to 24 fixed, others open):
 | 22 | UBL: order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), tender or lot reference (BT-17), external attachment URI (BT-124), preceding invoice references (BG-3), VAT point date and its code (BT-7, BT-8), payment means text (BT-82, at most once per UBL-SR-46), line accounting reference (BT-133; the reader no longer moves it to BT-19), item standard identifier (BT-157), country of origin (BT-159), delivery location identifier scheme (BT-71-1). Fixed. Left: a second non-GLN seller identifier (model limit), third-party payments (18), CVD (19), `04.03a` repeats sub-line ID `3.9.40.` and the reader keeps only the first | 2–15 each | UBL reader/writer |
 | 23 | CII EXTENDED: ship-to electronic address, tax currency exchange, line-level additional documents (BG-X-3), line quotation reference, product instances with serial number (BT-X-307). Fixed (new API, see CHANGELOG). Line documents with type code 130 go to BT-128 unless they carry data BT-128 cannot hold in EXTENDED (line ID, name, URI, date, attachment); `ReferenceTypeCode` is now written after `Name`/`AttachmentBinaryObject` as the schema requires. Left: ZUGFeRD 2.0 (26) | 1–6 each | CII reader/writer |
 | 24 | ZUGFeRD 1.0 EXTENDED: package quantity, product characteristics (with type code, new `ApplicableProductCharacteristic.TypeCode`), included products, allowance percentage and basis amount, payment discount period, header references, ship-to contact; service charge amounts lacked the currency. Fixed. Header reference type is UNCL 1153 in `TypeCode` (= `ReferenceTypeCode` in the model), package units are written as UNCL 7065 codes (`CT`, not `XCT`). Left: allowance basis quantity (not modelled); `ZUGFeRD_1p0_COMFORT_Rabatte` uses the allowance basis amount, which 1.0 allows in EXTENDED only | 2 | 1.0 reader/writer |
-| 25 | UBL credit notes with an invoice type code (e.g. 326 in the BR-DE-17 tests) are written as `Invoice`, so every `/CreditNote/...` path counts as lost although the content is kept | 2 (demodata) | UBL writer |
+| 25 | UBL credit notes with an invoice type code (326, 384 in the BR-DE-17 mutation tests) were counted as entirely lost because they are written as `Invoice`. Not a library issue: UBL allows only credit note codes in `CreditNote` (BR-CL-01), and both originals are invalid. The loss check now compares the UBL credit note element names (`CreditNote`, `CreditNoteLine`, `CreditedQuantity`, ...) as the invoice names; the remaining path is an empty `PartyTaxScheme` in the mutated originals | 2 (demodata) | loss check |
 | 26 | ZUGFeRD 2.0 reader/writer have no electronic addresses (`URIUniversalCommunication`, BT-34, BT-49, ship-to) | 1 | 2.0 reader/writer |
 
 `SellerTradeParty/DefinedTradeContact/DepartmentName` is dropped on purpose when `PersonName` is present (finding 17).
