@@ -399,13 +399,13 @@ namespace Percheron.EInvoicing
             //                                   XmlUtils.NodeAsDecimal(node, ".//ram:AppliedTradeTax/ram:RateApplicablePercent", nsmgr, 0).Value);
             //
 
-            foreach (XmlNode invoiceReferencedDocumentNodes in doc.DocumentElement.SelectNodes("//cac:BillingReference/cac:InvoiceDocumentReference", nsmgr))
+            // BG-3 preceding invoice reference, 0..n (one cac:BillingReference each)
+            foreach (XmlNode invoiceReferencedDocumentNodes in doc.DocumentElement.SelectNodes("cac:BillingReference/cac:InvoiceDocumentReference", nsmgr))
             {
                 retval.AddInvoiceReferencedDocument(
                     XmlUtils.NodeAsString(invoiceReferencedDocumentNodes, "./cbc:ID", nsmgr),
                     XmlUtils.NodeAsDateTime(invoiceReferencedDocumentNodes, "./cbc:IssueDate", nsmgr)
                 );
-                break; // only one occurrence allowed in UBL
             }
 
             XmlNode despatchDocumentReferenceIdNode = baseNode.SelectSingleNode("./cac:DespatchDocumentReference/cbc:ID", nsmgr);
@@ -503,8 +503,19 @@ namespace Percheron.EInvoicing
                     document.Filename = binaryObjectNode.Attributes["filename"]?.InnerText;
                     document.AttachmentBinaryObject = Convert.FromBase64String(binaryObjectNode.InnerText);
                 }
+                document.URIID = XmlUtils.NodeAsString(node, ".//cac:Attachment/cac:ExternalReference/cbc:URI", nsmgr); // BT-124
 
                 retval.AdditionalReferencedDocuments.Add(document);
+            }
+
+            // BT-17 tender or lot reference: in the model an additional referenced document with type code 50 (as in CII)
+            foreach (XmlNode node in doc.DocumentElement.SelectNodes("cac:OriginatorDocumentReference", nsmgr))
+            {
+                retval.AdditionalReferencedDocuments.Add(new AdditionalReferencedDocument()
+                {
+                    ID = XmlUtils.NodeAsString(node, "cbc:ID", nsmgr),
+                    TypeCode = AdditionalReferencedDocumentTypeCode.PriceSalesCatalogueResponse
+                });
             }
 
             retval.SpecifiedProcuringProject = new SpecifiedProcuringProject
@@ -644,7 +655,7 @@ namespace Percheron.EInvoicing
                 {
                     ID = XmlUtils.NodeAsString(tradeLineItem, ".//cbc:IssuerAssignedID", nsmgr),
                     IssueDateTime = XmlUtils.NodeAsDateTime(tradeLineItem, ".//cac:FormattedIssueDateTime/cbc:DateTimeString", nsmgr),
-                    LineID = XmlUtils.NodeAsString(tradeLineItem, ".//cbc:LineID", nsmgr),
+                    LineID = XmlUtils.NodeAsString(tradeLineItem, "cac:OrderLineReference/cbc:LineID", nsmgr), // BT-132
                 };
             }
 

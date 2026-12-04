@@ -5,14 +5,11 @@ are missing after load + save, although the written document may still be valid.
 
 | Lost | Files | Path | Example |
 |---:|---:|---|---|
-| 15 | 15 | `UBL:/InvoiceLine/OrderLineReference/LineID` | `01.01a-INVOICE_ubl.xml` |
 | 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
-| 11 | 11 | `UBL:/OriginatorDocumentReference/ID` | `01.09a-INVOICE_ubl.xml` |
 | 10 | 10 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact/DepartmentName` | `xrechnung with trade line settlement data.xml` |
 | 9 | 9 | `UBL:/PaymentMeans/PaymentMeansCode/@name` | `01.20a-INVOICE_ubl.xml` |
 | 9 | 9 | `UBL:/TaxPointDate` | `02.01a-INVOICE_ubl.xml` |
-| 9 | 6 | `UBL:/AdditionalDocumentReference/Attachment/ExternalReference/URI` | `03.03a-INVOICE_ubl.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/TypeCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Description` | `ZUGFeRD-invoice-1.0.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Value` | `ZUGFeRD-invoice-1.0.xml` |
@@ -54,11 +51,8 @@ are missing after load + save, although the written document may still be valid.
 | 3 | 3 | `CII:/ApplicableHeaderTradeSettlement/TaxApplicableTradeCurrencyExchange/ConversionRateDateTime/DateTimeString/@format` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@mimeCode` | `xrechnung with trade line settlement data.xml` |
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@filename` | `xrechnung with trade line settlement data.xml` |
-| 3 | 2 | `UBL:/BillingReference/InvoiceDocumentReference/ID` | `04.03a-INVOICE_ubl.xml` |
 | 3 | 2 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeSettlement/ApplicableTradeTax/ExemptionReason` | `non_rsm_zugferd-invoice.xml` |
 | 3 | 3 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedLogisticsServiceCharge/AppliedAmount/@currencyID` | `ZUGFeRD-invoice-1.0.xml` |
-| 3 | 3 | `/CreditNote/OriginatorDocumentReference/ID` | `maxRechnung_creditnote.xml` |
-| 3 | 3 | `/CreditNote/CreditNoteLine/OrderLineReference/LineID` | `maxRechnung_creditnote.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/GlobalID` | `xRechnung CII.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/ID` | `05.01a-INVOICE_ubl.xml` |
 | 2 | 1 | `UBL:/PrepaidPayment/PaidAmount` | `05.01a-INVOICE_ubl.xml` |
@@ -89,6 +83,7 @@ are missing after load + save, although the written document may still be valid.
 | 2 | 2 | `/CreditNote/InvoicePeriod/EndDate` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/OrderReference/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/OrderReference/SalesOrderID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
+| 2 | 2 | `/CreditNote/OriginatorDocumentReference/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/AccountingSupplierParty/Party/EndpointID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/AccountingSupplierParty/Party/EndpointID/@schemeID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/AccountingSupplierParty/Party/PartyIdentification/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
@@ -184,6 +179,7 @@ are missing after load + save, although the written document may still be valid.
 | 2 | 2 | `/CreditNote/CreditNoteLine/Note` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/CreditNoteLine/InvoicePeriod/StartDate` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/CreditNoteLine/InvoicePeriod/EndDate` | `ubl-cn-br-de-17-test-557-code-326.xml` |
+| 2 | 2 | `/CreditNote/CreditNoteLine/OrderLineReference/LineID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/CreditNoteLine/Item/Description` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/CreditNoteLine/Item/SellersItemIdentification/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 2 | 2 | `/CreditNote/CreditNoteLine/Item/CommodityClassification/ItemClassificationCode` | `ubl-cn-br-de-17-test-557-code-326.xml` |
@@ -224,7 +220,6 @@ are missing after load + save, although the written document may still be valid.
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/PayeeTradeParty/GlobalID` | `04.05a-INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/PayeeTradeParty/GlobalID/@schemeID` | `04.05a-INVOICE_uncefact.xml` |
 | 1 | 1 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID` | `03.01a-INVOICE_ubl.xml` |
-| 1 | 1 | `UBL:/BillingReference/InvoiceDocumentReference/IssueDate` | `01.01_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/InvoicePeriod/DescriptionCode` | `01.02_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/Delivery/DeliveryLocation/ID/@schemeID` | `01.02_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/Item/CommodityClassification/ItemClassificationCode` | `02.01a-cvd_INVOICE_ubl.xml` |

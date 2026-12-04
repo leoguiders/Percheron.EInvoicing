@@ -183,21 +183,21 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); // !OrderReference
             }
 
-            // BillingReference
-            if (this._Descriptor.GetInvoiceReferencedDocuments().Count > 0)
+            // BillingReference: BG-3 preceding invoice reference, 0..n; one cac:BillingReference per referenced invoice
+            foreach (InvoiceReferencedDocument invoiceReferencedDocument in this._Descriptor.GetInvoiceReferencedDocuments())
             {
-                _Writer.WriteStartElement("cac", "BillingReference");
-                foreach (InvoiceReferencedDocument invoiceReferencedDocument in this._Descriptor.GetInvoiceReferencedDocuments())
+                if (String.IsNullOrWhiteSpace(invoiceReferencedDocument.ID))
                 {
-                    _Writer.WriteStartElement("cac", "InvoiceDocumentReference", Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                    _Writer.WriteOptionalElementString("cbc", "ID", invoiceReferencedDocument.ID);
-                    if (invoiceReferencedDocument.IssueDateTime.HasValue)
-                    {
-                        _Writer.WriteElementString("cbc", "IssueDate", _formatDate(invoiceReferencedDocument.IssueDateTime.Value, false, true));
-                    }
-                    _Writer.WriteEndElement(); // !cac:InvoiceDocumentReference
-                    break; // only one reference allowed in UBL
+                    continue; // BT-25 is mandatory in BG-3
                 }
+                _Writer.WriteStartElement("cac", "BillingReference");
+                _Writer.WriteStartElement("cac", "InvoiceDocumentReference", Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
+                _Writer.WriteElementString("cbc", "ID", invoiceReferencedDocument.ID); // BT-25
+                if (invoiceReferencedDocument.IssueDateTime.HasValue)
+                {
+                    _Writer.WriteElementString("cbc", "IssueDate", _formatDate(invoiceReferencedDocument.IssueDateTime.Value, false, true)); // BT-26
+                }
+                _Writer.WriteEndElement(); // !cac:InvoiceDocumentReference
                 _Writer.WriteEndElement(); // !cac:BillingReference
             }
 
@@ -218,6 +218,11 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); // !ReceiptDocumentReference
             }
 
+            if (isInvoice)
+            {
+                _writeOriginatorDocumentReferences(); // Invoice: before ContractDocumentReference
+            }
+
             // ContractDocumentReference
             if (this._Descriptor.ContractReferencedDocument != null)
             {
@@ -228,7 +233,7 @@ namespace Percheron.EInvoicing
 
             if (this._Descriptor.AdditionalReferencedDocuments.Count > 0)
             {
-                foreach (AdditionalReferencedDocument document in this._Descriptor.AdditionalReferencedDocuments)
+                foreach (AdditionalReferencedDocument document in this._Descriptor.AdditionalReferencedDocuments.Where(d => d.TypeCode != AdditionalReferencedDocumentTypeCode.PriceSalesCatalogueResponse))
                 {
                     _Writer.WriteStartElement("cac", "AdditionalDocumentReference");
                     _Writer.WriteStartElement("cbc", "ID"); // BT-18, BT-22
@@ -240,36 +245,44 @@ namespace Percheron.EInvoicing
 
                     _Writer.WriteValue(document.ID);
                     _Writer.WriteEndElement(); // !cbc:ID
-                    if (document.TypeCode.HasValue)
+                    // UBL knows a document type code only for the invoiced object (BT-18, 130); supporting documents (BT-122)
+                    // have none (UBL-SR-43), the tender reference (50) is written as OriginatorDocumentReference
+                    if (document.TypeCode == AdditionalReferencedDocumentTypeCode.InvoiceDataSheet)
                     {
                         _Writer.WriteElementString("cbc", "DocumentTypeCode", EnumExtensions.EnumToString<AdditionalReferencedDocumentTypeCode>(document.TypeCode.Value));
                     }
                     _Writer.WriteOptionalElementString("cbc", "DocumentDescription", document.Name); // BT-123
 
-                    if (document.AttachmentBinaryObject != null)
+                    if ((document.AttachmentBinaryObject != null) || !String.IsNullOrWhiteSpace(document.URIID))
                     {
                         _Writer.WriteStartElement("cac", "Attachment");
 
-                        _Writer.WriteStartElement("cbc", "EmbeddedDocumentBinaryObject"); // BT-125
-                        _Writer.WriteAttributeString("filename", document.Filename);
-                        _Writer.WriteAttributeString("mimeCode", MimeTypeMapper.GetMimeType(document.Filename));
-                        _Writer.WriteValue(Convert.ToBase64String(document.AttachmentBinaryObject));
-                        _Writer.WriteEndElement(); // !cbc:EmbeddedDocumentBinaryObject
+                        if (document.AttachmentBinaryObject != null)
+                        {
+                            _Writer.WriteStartElement("cbc", "EmbeddedDocumentBinaryObject"); // BT-125
+                            _Writer.WriteAttributeString("filename", document.Filename);
+                            _Writer.WriteAttributeString("mimeCode", MimeTypeMapper.GetMimeType(document.Filename));
+                            _Writer.WriteValue(Convert.ToBase64String(document.AttachmentBinaryObject));
+                            _Writer.WriteEndElement(); // !cbc:EmbeddedDocumentBinaryObject
+                        }
 
-                        /*
-                         // not supported yet
-                        _Writer.WriteStartElement("cac", "ExternalReference");
-                        _Writer.WriteStartElement("cbc", "URI"); // BT-124
-                        _Writer.WriteValue("");
-                        _Writer.WriteEndElement(); // !cbc:URI
-                        _Writer.WriteEndElement(); // !cac:ExternalReference
-                        */
+                        if (!String.IsNullOrWhiteSpace(document.URIID))
+                        {
+                            _Writer.WriteStartElement("cac", "ExternalReference");
+                            _Writer.WriteElementString("cbc", "URI", document.URIID); // BT-124
+                            _Writer.WriteEndElement(); // !cac:ExternalReference
+                        }
 
                         _Writer.WriteEndElement(); // !cac:Attachment
                     }
 
                     _Writer.WriteEndElement(); // !AdditionalDocumentReference
                 }
+            }
+
+            if (!isInvoice)
+            {
+                _writeOriginatorDocumentReferences(); // CreditNote: after AdditionalDocumentReference
             }
 
             // ProjectReference
@@ -740,6 +753,14 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); // !InvoicePeriod
             }
 
+            // BT-132 referenced purchase order line
+            if (!String.IsNullOrWhiteSpace(tradeLineItem.BuyerOrderReferencedDocument?.LineID))
+            {
+                _Writer.WriteStartElement("cac", "OrderLineReference");
+                _Writer.WriteElementString("cbc", "LineID", tradeLineItem.BuyerOrderReferencedDocument.LineID);
+                _Writer.WriteEndElement(); // !OrderLineReference
+            }
+
             if (tradeLineItem.AdditionalReferencedDocuments.Count > 0)
             {
                 foreach (AdditionalReferencedDocument document in tradeLineItem.AdditionalReferencedDocuments)
@@ -966,6 +987,21 @@ namespace Percheron.EInvoicing
         {
             return String.IsNullOrWhiteSpace(card.NetworkId) ? "mapped-from-cii" : card.NetworkId;
         } // !_CardNetworkId()
+
+
+        /// <summary>
+        /// BT-17 tender or lot reference as cac:OriginatorDocumentReference (in CII and in the model an additional
+        /// referenced document with type code 50). Its position differs between Invoice and CreditNote.
+        /// </summary>
+        private void _writeOriginatorDocumentReferences()
+        {
+            foreach (AdditionalReferencedDocument document in this._Descriptor.AdditionalReferencedDocuments.Where(d => d.TypeCode == AdditionalReferencedDocumentTypeCode.PriceSalesCatalogueResponse))
+            {
+                _Writer.WriteStartElement("cac", "OriginatorDocumentReference");
+                _Writer.WriteElementString("cbc", "ID", document.ID);
+                _Writer.WriteEndElement(); // !OriginatorDocumentReference
+            }
+        } // !_writeOriginatorDocumentReferences()
 
 
         private static void _writeOptionalPartyIdentification(ProfileAwareXmlTextWriter writer, GlobalID id)
