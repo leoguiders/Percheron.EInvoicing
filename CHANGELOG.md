@@ -16,6 +16,8 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
 - Seller contact: `DepartmentName` is only written when `PersonName` is empty (CII-SR-465).
 - Reading codes: an unknown code is now `null` (or the enum default) instead of being parsed as the enum's
   numeric value, e.g. unit code `999` no longer becomes whatever member has the value 999.
+- UBL reader: a line's `cbc:AccountingCost` (BT-133) now goes to the line's
+  `ReceivableSpecifiedTradeAccountingAccounts` instead of the document's accounting accounts (BT-19).
 
 ### Code lists
 

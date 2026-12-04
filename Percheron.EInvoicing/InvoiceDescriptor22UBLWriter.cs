@@ -45,6 +45,7 @@ namespace Percheron.EInvoicing
             long streamPosition = stream.Position;
 
             this._Descriptor = descriptor;
+            this._paymentMeansTextWritten = false;
             this._Writer = new ProfileAwareXmlTextWriter(stream, descriptor.Profile, options?.AutomaticallyCleanInvalidCharacters ?? false);
             bool isInvoice = _IsInvoiceAccordingToUBLSpecification(this._Descriptor.Type);
 
@@ -111,6 +112,14 @@ namespace Percheron.EInvoicing
                 }
             }
 
+            // BT-7: UBL hat das Steuerdatum einmal im Kopf, das Modell je Steuer. Der erste gesetzte Wert gilt.
+            DateTime? taxPointDate = this._Descriptor.GetApplicableTradeTaxes().FirstOrDefault(t => t.TaxPointDate.HasValue)?.TaxPointDate;
+            if (!isInvoice && taxPointDate.HasValue)
+            {
+                // CreditNote: TaxPointDate steht vor CreditNoteTypeCode
+                _Writer.WriteElementString("cbc", "TaxPointDate", _formatDate(taxPointDate.Value, false, true));
+            }
+
             if (isInvoice)
             {
                 _Writer.WriteElementString("cbc", "InvoiceTypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code für den Rechnungstyp
@@ -122,6 +131,12 @@ namespace Percheron.EInvoicing
 
 
             _writeNotes(_Writer, this._Descriptor.Notes);
+
+            if (isInvoice && taxPointDate.HasValue)
+            {
+                // Invoice: TaxPointDate steht nach Note
+                _Writer.WriteElementString("cbc", "TaxPointDate", _formatDate(taxPointDate.Value, false, true));
+            }
 
             _Writer.WriteElementString("cbc", "DocumentCurrencyCode", this._Descriptor.Currency.EnumToString());
 
@@ -156,7 +171,9 @@ namespace Percheron.EInvoicing
 
             _Writer.WriteOptionalElementString("cbc", "BuyerReference", this._Descriptor.ReferenceOrderNo);
 
-            if (this._Descriptor.BillingPeriodStart.HasValue || this._Descriptor.BillingPeriodEnd.HasValue)
+            // BT-8: only without BT-7 (BR-CO-3); UBL uses UNTDID 2005 codes 3/35/432 instead of the CII codes 5/29/72
+            string taxPointDateCode = taxPointDate.HasValue ? null : _toUblDateTypeCode(this._Descriptor.GetApplicableTradeTaxes().FirstOrDefault(t => t.DueDateTypeCode.HasValue)?.DueDateTypeCode);
+            if (this._Descriptor.BillingPeriodStart.HasValue || this._Descriptor.BillingPeriodEnd.HasValue || taxPointDateCode != null)
             {
                 _Writer.WriteStartElement("cac", "InvoicePeriod");
 
@@ -168,6 +185,7 @@ namespace Percheron.EInvoicing
                 {
                     _Writer.WriteElementString("cbc", "EndDate", _formatDate(this._Descriptor.BillingPeriodEnd.Value, false, true));
                 }
+                _Writer.WriteOptionalElementString("cbc", "DescriptionCode", taxPointDateCode);
 
                 _Writer.WriteEndElement(); // !InvoicePeriod
             }
@@ -331,9 +349,15 @@ namespace Percheron.EInvoicing
                 {
                     _Writer.WriteStartElement("cac", "DeliveryLocation");
 
-                    if (this._Descriptor.ShipTo.ID != null) // despite this is a mandatory field, the component should not throw an exception if this is not the case
+                    if (!string.IsNullOrWhiteSpace(this._Descriptor.ShipTo.ID?.ID)) // despite this is a mandatory field, the component should not throw an exception if this is not the case
                     {
-                        _Writer.WriteOptionalElementString("cbc", "ID", this._Descriptor.ShipTo.ID.ID);
+                        _Writer.WriteStartElement("cbc", "ID"); // BT-71
+                        if (this._Descriptor.ShipTo.ID.SchemeID.HasValue)
+                        {
+                            _Writer.WriteAttributeString("schemeID", this._Descriptor.ShipTo.ID.SchemeID.Value.EnumToString()); // BT-71-1
+                        }
+                        _Writer.WriteValue(this._Descriptor.ShipTo.ID.ID);
+                        _Writer.WriteEndElement(); // !ID
                     }
                     _Writer.WriteStartElement("cac", "Address");
                     _Writer.WriteOptionalElementString("cbc", "StreetName", this._Descriptor.ShipTo.Street);
@@ -382,7 +406,7 @@ namespace Percheron.EInvoicing
                     {
                         _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementPaymentMeansComment);
                         _Writer.WriteStartElement("cac", "PaymentMeans", Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                        _Writer.WriteElementString("cbc", "PaymentMeansCode", this._Descriptor.PaymentMeans.TypeCode.EnumToString());
+                        _writePaymentMeansCode();
                         _Writer.WriteOptionalElementString("cbc", "PaymentID", this._Descriptor.PaymentReference);
 
                         if (this._Descriptor.PaymentMeans.FinancialCard != null)
@@ -406,7 +430,7 @@ namespace Percheron.EInvoicing
 
                     if ((this._Descriptor.PaymentMeans != null) && this._Descriptor.PaymentMeans.TypeCode.HasValue)
                     {
-                        _Writer.WriteElementString("cbc", "PaymentMeansCode", this._Descriptor.PaymentMeans.TypeCode.EnumToString());
+                        _writePaymentMeansCode();
                         _Writer.WriteOptionalElementString("cbc", "PaymentID", this._Descriptor.PaymentReference);
 
                         if (this._Descriptor.PaymentMeans.FinancialCard != null)
@@ -449,7 +473,7 @@ namespace Percheron.EInvoicing
 
                     if ((this._Descriptor.PaymentMeans != null) && this._Descriptor.PaymentMeans.TypeCode.HasValue)
                     {
-                        _Writer.WriteElementString("cbc", "PaymentMeansCode", this._Descriptor.PaymentMeans.TypeCode.EnumToString());
+                        _writePaymentMeansCode();
                         _Writer.WriteOptionalElementString("cbc", "PaymentID", this._Descriptor.PaymentReference);
                     }
 
@@ -736,6 +760,12 @@ namespace Percheron.EInvoicing
             _Writer.WriteValue(_formatDecimal(lineTotalAmount));
             _Writer.WriteEndElement(); // cbc:LineExtensionAmount
 
+            // BT-133: UBL erlaubt eine Buchungsreferenz je Position
+            string lineAccountingCost = tradeLineItem.ReceivableSpecifiedTradeAccountingAccounts?
+                .Select(a => a.TradeAccountID)
+                .FirstOrDefault(id => !string.IsNullOrWhiteSpace(id));
+            _Writer.WriteOptionalElementString("cbc", "AccountingCost", lineAccountingCost);
+
             if (tradeLineItem.BillingPeriodStart.HasValue || tradeLineItem.BillingPeriodEnd.HasValue)
             {
                 _Writer.WriteStartElement("cac", "InvoicePeriod");
@@ -812,6 +842,23 @@ namespace Percheron.EInvoicing
                 _Writer.WriteStartElement("cac", "SellersItemIdentification");
                 _Writer.WriteElementString("cbc", "ID", tradeLineItem.SellerAssignedID);
                 _Writer.WriteEndElement(); //!SellersItemIdentification
+            }
+
+            if (!string.IsNullOrWhiteSpace(tradeLineItem.GlobalID?.ID) && tradeLineItem.GlobalID.SchemeID.HasValue)
+            {
+                _Writer.WriteStartElement("cac", "StandardItemIdentification"); // BT-157
+                _Writer.WriteStartElement("cbc", "ID");
+                _Writer.WriteAttributeString("schemeID", tradeLineItem.GlobalID.SchemeID.Value.EnumToString());
+                _Writer.WriteValue(tradeLineItem.GlobalID.ID);
+                _Writer.WriteEndElement(); // !ID
+                _Writer.WriteEndElement(); // !StandardItemIdentification
+            }
+
+            if (tradeLineItem.OriginTradeCountry.HasValue)
+            {
+                _Writer.WriteStartElement("cac", "OriginCountry"); // BT-159
+                _Writer.WriteElementString("cbc", "IdentificationCode", tradeLineItem.OriginTradeCountry.Value.EnumToString());
+                _Writer.WriteEndElement(); // !OriginCountry
             }
 
             _writeIncludedReferencedProducts(_Writer, tradeLineItem.IncludedReferencedProducts);
@@ -1285,6 +1332,33 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); //!*TradeParty
             }
         } // !_writeOptionalParty()
+
+        internal static string _toUblDateTypeCode(DateTypeCodes? code)
+        {
+            switch (code)
+            {
+                case DateTypeCodes.InvoiceDate: return "3";
+                case DateTypeCodes.DeliveryDate: return "35";
+                case DateTypeCodes.PaymentDate: return "432";
+                default: return null;
+            }
+        } // !_toUblDateTypeCode()
+
+
+        private bool _paymentMeansTextWritten;
+
+        private void _writePaymentMeansCode()
+        {
+            _Writer.WriteStartElement("cbc", "PaymentMeansCode");
+            // BT-82, UBL-SR-46: the payment means text shall occur at most once, even with several PaymentMeans
+            if (!_paymentMeansTextWritten && !string.IsNullOrWhiteSpace(this._Descriptor.PaymentMeans.Information))
+            {
+                _Writer.WriteAttributeString("name", this._Descriptor.PaymentMeans.Information);
+                _paymentMeansTextWritten = true;
+            }
+            _Writer.WriteValue(this._Descriptor.PaymentMeans.TypeCode.EnumToString());
+            _Writer.WriteEndElement(); // !PaymentMeansCode
+        }
 
         private void _writeIncludedReferencedProducts(ProfileAwareXmlTextWriter writer, List<IncludedReferencedProduct> includedReferencedProducts)
         {
