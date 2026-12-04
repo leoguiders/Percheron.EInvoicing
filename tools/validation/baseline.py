@@ -60,14 +60,29 @@ def corpus(repo, testsuite, include_local=False):
     return items
 
 
+# UBL credit notes use their own element names for the same data. A document whose type code is not a credit note
+# code is written as Invoice (UBL allows only credit note codes in CreditNote), so the names are compared as one.
+UBL_CREDIT_NOTE_NAMES = {
+    "CreditNote": "Invoice",
+    "CreditNoteTypeCode": "InvoiceTypeCode",
+    "CreditNoteLine": "InvoiceLine",
+    "SubCreditNoteLine": "SubInvoiceLine",
+    "CreditedQuantity": "InvoicedQuantity",
+}
+
+
 def leaf_paths(path):
     """Counter of the leaf paths of an XML file: elements with text and attributes, local names only.
-    E.g. /CrossIndustryInvoice/SupplyChainTradeTransaction/.../GrossPriceProductTradePrice/ChargeAmount."""
+    E.g. /CrossIndustryInvoice/SupplyChainTradeTransaction/.../GrossPriceProductTradePrice/ChargeAmount.
+    UBL credit note names are mapped to the invoice names."""
     import xml.etree.ElementTree as ET
     counter = collections.Counter()
 
     def walk(element, prefix):
-        name = prefix + "/" + element.tag.split("}")[-1]
+        local = element.tag.split("}")[-1]
+        if element.tag.startswith("{urn:oasis:names:specification:ubl:schema:xsd:"):
+            local = UBL_CREDIT_NOTE_NAMES.get(local, local)
+        name = prefix + "/" + local
         if len(element) == 0 and (element.text or "").strip():
             counter[name] += 1
         for attribute in element.attrib:
