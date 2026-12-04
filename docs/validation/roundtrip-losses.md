@@ -11,8 +11,6 @@ are missing after load + save, although the written document may still be valid.
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/TypeCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Description` | `ZUGFeRD-invoice-1.0.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Value` | `ZUGFeRD-invoice-1.0.xml` |
-| 6 | 6 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID` | `non_rsm_zugferd-invoice.xml` |
-| 6 | 6 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID/@schemeID` | `non_rsm_zugferd-invoice.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/GlobalID` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/GlobalID/@schemeID` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/SellerAssignedID` | `ZUGFeRD-invoice-1.0.xml` |
@@ -33,16 +31,6 @@ are missing after load + save, although the written document may still be valid.
 | 4 | 2 | `/CreditNote/CreditNoteLine/Item/ClassifiedTaxCategory/TaxScheme/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 4 | 2 | `/CreditNote/CreditNoteLine/Price/PriceAmount` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 4 | 2 | `/CreditNote/CreditNoteLine/Price/PriceAmount/@currencyID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
-| 3 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/AdditionalReferencedDocument/IssuerAssignedID` | `ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml` |
-| 3 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/AdditionalReferencedDocument/LineID` | `ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml` |
-| 3 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/AdditionalReferencedDocument/TypeCode` | `ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml` |
-| 3 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/AdditionalReferencedDocument/Name` | `ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml` |
-| 3 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/AdditionalReferencedDocument/ReferenceTypeCode` | `ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml` |
-| 3 | 3 | `CII:/ApplicableHeaderTradeSettlement/TaxApplicableTradeCurrencyExchange/SourceCurrencyCode` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
-| 3 | 3 | `CII:/ApplicableHeaderTradeSettlement/TaxApplicableTradeCurrencyExchange/TargetCurrencyCode` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
-| 3 | 3 | `CII:/ApplicableHeaderTradeSettlement/TaxApplicableTradeCurrencyExchange/ConversionRate` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
-| 3 | 3 | `CII:/ApplicableHeaderTradeSettlement/TaxApplicableTradeCurrencyExchange/ConversionRateDateTime/DateTimeString` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
-| 3 | 3 | `CII:/ApplicableHeaderTradeSettlement/TaxApplicableTradeCurrencyExchange/ConversionRateDateTime/DateTimeString/@format` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@mimeCode` | `xrechnung with trade line settlement data.xml` |
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@filename` | `xrechnung with trade line settlement data.xml` |
 | 3 | 2 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeSettlement/ApplicableTradeTax/ExemptionReason` | `non_rsm_zugferd-invoice.xml` |
@@ -192,9 +180,6 @@ are missing after load + save, although the written document may still be valid.
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/BuyerTradeParty/PostalTradeAddress/LineTwo` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/BuyerTradeParty/PostalTradeAddress/CityName` | `zugferd_2p1_EREPORTING-factur-x.xml` |
 | 2 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeSettlement/SpecifiedTradeAllowanceCharge/ReasonCode` | `zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml` |
-| 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IndividualTradeProductInstance/SupplierAssignedSerialID` | `ZF_Extended_Maschinen-Serial_NR__BT-X-307.xml` |
-| 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/QuotationReferencedDocument/IssuerAssignedID` | `ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml` |
-| 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeAgreement/QuotationReferencedDocument/LineID` | `ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/SubInvoiceLine/SubInvoiceLine/SubInvoiceLine/ID` | `04.03a-INVOICE_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/SubInvoiceLine/SubInvoiceLine/SubInvoiceLine/InvoicedQuantity` | `04.03a-INVOICE_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/SubInvoiceLine/SubInvoiceLine/SubInvoiceLine/LineExtensionAmount` | `04.03a-INVOICE_ubl.xml` |
@@ -219,6 +204,8 @@ are missing after load + save, although the written document may still be valid.
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode` | `02.01a-cvd_INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode/@listID` | `02.01a-cvd_INVOICE_uncefact.xml` |
 | 1 | 1 | `/CrossIndustryInvoice/@schemaLocation` | `non_rsm_zugferd-invoice.xml` |
+| 1 | 1 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID` | `non_rsm_zugferd-invoice.xml` |
+| 1 | 1 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID/@schemeID` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/IBANID` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/AccountName` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/TaxCurrencyCode` | `xRechnung CII.xml` |

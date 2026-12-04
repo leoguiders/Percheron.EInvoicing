@@ -2229,7 +2229,7 @@ namespace Percheron.EInvoicing.Test
             lineItem.SetDeliveryNoteReferencedDocument("12345", timestamp, "1");
             lineItem.SetContractReferencedDocument("12345", timestamp, "1");
 
-            lineItem.AddAdditionalReferencedDocument("xyz", AdditionalReferencedDocumentTypeCode.ReferenceDocument, ReferenceTypeCodes.AAB, timestamp); // To align with PEPPOL-EN16931-R101, this shall be ignored
+            lineItem.AddAdditionalReferencedDocument("xyz", AdditionalReferencedDocumentTypeCode.ReferenceDocument, ReferenceTypeCodes.AAB, timestamp); // not an object identifier (PEPPOL-EN16931-R101), EXTENDED keeps it in BG-X-3
             lineItem.AddAdditionalReferencedDocument("abc", AdditionalReferencedDocumentTypeCode.InvoiceDataSheet, ReferenceTypeCodes.PP, timestamp);
 
             lineItem.NetQuantity = 3m;
@@ -2447,10 +2447,11 @@ namespace Percheron.EInvoicing.Test
             Assert.AreEqual("12345", loadedLineItem.ContractReferencedDocument.ID);
             Assert.AreEqual(timestamp, loadedLineItem.ContractReferencedDocument.IssueDateTime);
 
-            Assert.HasCount(1, loadedLineItem.GetAdditionalReferencedDocuments());
-            var lineItemReferencedDoc = loadedLineItem.GetAdditionalReferencedDocuments().FirstOrDefault();
+            // both documents are kept in BG-X-3: "abc" carries a date, which BT-128 cannot hold in EXTENDED
+            Assert.HasCount(2, loadedLineItem.GetAdditionalReferencedDocuments());
+            Assert.AreEqual(AdditionalReferencedDocumentTypeCode.ReferenceDocument, loadedLineItem.GetAdditionalReferencedDocuments().Single(d => d.ID == "xyz").TypeCode);
+            var lineItemReferencedDoc = loadedLineItem.GetAdditionalReferencedDocuments().SingleOrDefault(d => d.ID == "abc");
             Assert.IsNotNull(lineItemReferencedDoc);
-            Assert.AreEqual("abc", lineItemReferencedDoc.ID);
             Assert.AreEqual(AdditionalReferencedDocumentTypeCode.InvoiceDataSheet, lineItemReferencedDoc.TypeCode);
             Assert.AreEqual(timestamp, lineItemReferencedDoc.IssueDateTime);
             Assert.AreEqual(ReferenceTypeCodes.PP, lineItemReferencedDoc.ReferenceTypeCode);
