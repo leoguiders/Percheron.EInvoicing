@@ -102,8 +102,8 @@ each case needs a look.
 |---|---:|---:|---:|
 | ZUGFeRD 2.4 | 55 | 9 | 31 |
 | ZUGFeRD 2.3.3 | 39 | 7 | 15 |
-| KoSIT XRechnung test suite | 86 | 26 | 116 |
-| `demodata/` | 29 | 18 | 461 |
+| KoSIT XRechnung test suite | 86 | 22 | 79 |
+| `demodata/` | 29 | 17 | 457 |
 
 Findings (20 and 21 fixed, others open):
 
@@ -111,7 +111,7 @@ Findings (20 and 21 fixed, others open):
 |---|---|---:|---|
 | 20 | Gross price (`GrossPriceProductTradePrice/ChargeAmount`, `BasisQuantity`). Fixed: EN16931 writes BT-148 whenever it is set, XRechnung when it is consistent with the net price (PEPPOL-EN16931-R046) | 36 | CII writer |
 | 21 | Seller tax registration (`SellerTradeParty/SpecifiedTaxRegistration`) in MINIMUM/BASIC samples. Fixed: the seller's fiscal number (BT-32, `FC`) is written in all profiles, as Factur-X allows | 9 | CII writer |
-| 22 | UBL: order line reference (BT-132), ~~payee name and identifier (BG-10), seller identifier (BT-29)~~ (fixed: payee written, seller GLN kept; a second non-GLN seller identifier is a model limit), project/originator reference (BT-17), VAT point date (BT-7), payment means text (BT-82), external attachment URI (BT-124), line accounting cost (BT-133), item standard identifier (BT-157), country of origin (BT-159), preceding invoice reference (BG-3) | 2–15 each | UBL reader/writer |
+| 22 | UBL: ~~order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), tender or lot reference (BT-17), external attachment URI (BT-124), preceding invoice references (BG-3)~~ (fixed; a second non-GLN seller identifier is a model limit), VAT point date (BT-7), payment means text (BT-82), line accounting cost (BT-133), item standard identifier (BT-157), country of origin (BT-159) | 2–15 each | UBL reader/writer |
 | 23 | CII EXTENDED: ship-to URI, tax currency exchange, line-level referenced documents (additional, quotation), serial number (BT-X-307) | 1–6 each | CII reader/writer |
 | 24 | ZUGFeRD 1.0: package quantity, product characteristics | 2 | 1.0 reader/writer |
 | 25 | UBL credit notes with an invoice type code (e.g. 326 in the BR-DE-17 tests) are written as `Invoice`, so every `/CreditNote/...` path counts as lost although the content is kept | 2 (demodata) | UBL writer |
