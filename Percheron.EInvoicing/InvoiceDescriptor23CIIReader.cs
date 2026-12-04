@@ -204,6 +204,15 @@ namespace Percheron.EInvoicing
 
             retval.ShipTo = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty", nsmgr);
             retval.ShipToContact = _nodeAsContact(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:DefinedTradeContact", nsmgr);
+            {
+                string shipToUri = XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:URIUniversalCommunication/ram:URIID", nsmgr);
+                var shipToEas = EnumExtensions.StringToNullableEnum<ElectronicAddressSchemeIdentifiers>(
+                    XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:URIUniversalCommunication/ram:URIID/@schemeID", nsmgr));
+                if (!string.IsNullOrWhiteSpace(shipToUri) && shipToEas.HasValue)
+                {
+                    retval.SetShipToElectronicAddress(shipToUri, shipToEas.Value);
+                }
+            }
             retval.UltimateShipTo = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:UltimateShipToTradeParty", nsmgr);
             retval.UltimateShipToContact = _nodeAsContact(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:UltimateShipToTradeParty/ram:DefinedTradeContact", nsmgr);
             retval.ShipFrom = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipFromTradeParty", nsmgr);
@@ -288,6 +297,21 @@ namespace Percheron.EInvoicing
             }
 
             retval.Payee = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty", nsmgr);
+
+            XmlNode exchangeNode = doc.SelectSingleNode("//ram:ApplicableHeaderTradeSettlement/ram:TaxApplicableTradeCurrencyExchange", nsmgr);
+            if (exchangeNode != null)
+            {
+                CurrencyCodes? sourceCurrency = EnumExtensions.StringToNullableEnum<CurrencyCodes>(XmlUtils.NodeAsString(exchangeNode, "ram:SourceCurrencyCode", nsmgr));
+                CurrencyCodes? targetCurrency = EnumExtensions.StringToNullableEnum<CurrencyCodes>(XmlUtils.NodeAsString(exchangeNode, "ram:TargetCurrencyCode", nsmgr));
+                decimal? conversionRate = XmlUtils.NodeAsDecimal(exchangeNode, "ram:ConversionRate", nsmgr);
+                DateTime? conversionRateDate = XmlUtils.NodeAsDateTime(exchangeNode, "ram:ConversionRateDateTime/udt:DateTimeString", nsmgr);
+                if (sourceCurrency.HasValue && targetCurrency.HasValue && conversionRate.HasValue)
+                {
+                    retval.TaxApplicableTradeCurrencyExchange = conversionRateDate.HasValue
+                        ? new TradeCurrencyExchange(sourceCurrency.Value, targetCurrency.Value, conversionRate.Value, conversionRateDate.Value)
+                        : new TradeCurrencyExchange(sourceCurrency.Value, targetCurrency.Value, conversionRate.Value);
+                }
+            }
 
             retval.PaymentReference = XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeSettlement/ram:PaymentReference", nsmgr);
             retval.Currency = EnumExtensions.StringToEnum<CurrencyCodes>(XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeSettlement/ram:InvoiceCurrencyCode", nsmgr));
@@ -720,6 +744,32 @@ namespace Percheron.EInvoicing
                     ID = XmlUtils.NodeAsString(tradeLineItem, ".//ram:SpecifiedLineTradeAgreement/ram:SellerOrderReferencedDocument/ram:IssuerAssignedID", nsmgr),
                     IssueDateTime = DataTypeReader.ReadFormattedIssueDateTime(tradeLineItem, ".//ram:SpecifiedLineTradeAgreement/ram:SellerOrderReferencedDocument/ram:FormattedIssueDateTime", nsmgr)
                 };
+            }
+
+            XmlNode quotationNode = tradeLineItem.SelectSingleNode("./ram:SpecifiedLineTradeAgreement/ram:QuotationReferencedDocument", nsmgr);
+            if (quotationNode != null)
+            {
+                item.QuotationReferencedDocument = new QuotationReferencedDocument()
+                {
+                    ID = XmlUtils.NodeAsString(quotationNode, "ram:IssuerAssignedID", nsmgr),
+                    LineID = XmlUtils.NodeAsString(quotationNode, "ram:LineID", nsmgr),
+                    IssueDateTime = DataTypeReader.ReadFormattedIssueDateTime(quotationNode, "ram:FormattedIssueDateTime", nsmgr)
+                };
+            }
+
+            // BG-X-3 (EXTENDED); the object identifiers in SpecifiedLineTradeSettlement (BT-128) are read below
+            foreach (XmlNode additionalReferencedDocumentNode in tradeLineItem.SelectNodes("./ram:SpecifiedLineTradeAgreement/ram:AdditionalReferencedDocument", nsmgr))
+            {
+                item.AdditionalReferencedDocuments.Add(_readAdditionalReferencedDocument(additionalReferencedDocumentNode, nsmgr));
+            }
+
+            foreach (XmlNode instanceNode in tradeLineItem.SelectNodes("./ram:SpecifiedTradeProduct/ram:IndividualTradeProductInstance", nsmgr))
+            {
+                item.IndividualTradeProductInstances.Add(new TradeProductInstance()
+                {
+                    BatchID = XmlUtils.NodeAsString(instanceNode, "ram:BatchID", nsmgr),
+                    SupplierAssignedSerialID = XmlUtils.NodeAsString(instanceNode, "ram:SupplierAssignedSerialID", nsmgr)
+                });
             }
 
             if (tradeLineItem.SelectSingleNode(".//ram:SpecifiedLineTradeAgreement/ram:ContractReferencedDocument", nsmgr) != null)

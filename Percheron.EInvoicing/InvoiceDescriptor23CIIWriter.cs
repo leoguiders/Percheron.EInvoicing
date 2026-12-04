@@ -248,7 +248,19 @@ namespace Percheron.EInvoicing
                     _Writer.WriteEndElement(); // !ram:DesignatedProductClassification
                 }
 
-                // TODO: IndividualTradeProductInstance, BG-X-84, Artikel (Handelsprodukt) Instanzen
+                // BG-X-84, Artikel (Handelsprodukt) Instanzen
+                foreach (TradeProductInstance instance in tradeLineItem.IndividualTradeProductInstances ?? new List<TradeProductInstance>())
+                {
+                    if (string.IsNullOrWhiteSpace(instance?.BatchID) && string.IsNullOrWhiteSpace(instance?.SupplierAssignedSerialID))
+                    {
+                        continue;
+                    }
+
+                    _Writer.WriteStartElement("ram", "IndividualTradeProductInstance", Profile.Extended);
+                    _Writer.WriteOptionalElementString("ram", "BatchID", instance.BatchID);
+                    _Writer.WriteOptionalElementString("ram", "SupplierAssignedSerialID", instance.SupplierAssignedSerialID); // BT-X-307
+                    _Writer.WriteEndElement(); // !ram:IndividualTradeProductInstance
+                }
 
                 // BT-159, Detailinformationen zur Produktherkunft
                 if (tradeLineItem.OriginTradeCountry != null)
@@ -343,6 +355,25 @@ namespace Percheron.EInvoicing
 
                         _Writer.WriteEndElement(); // !ram:BuyerOrderReferencedDocument
                     }
+
+                    #region QuotationReferencedDocument (Extended)
+                    if (!string.IsNullOrWhiteSpace(tradeLineItem.QuotationReferencedDocument?.ID))
+                    {
+                        _Writer.WriteStartElement("ram", "QuotationReferencedDocument", Profile.Extended);
+                        _Writer.WriteElementString("ram", "IssuerAssignedID", tradeLineItem.QuotationReferencedDocument.ID);
+                        _Writer.WriteOptionalElementString("ram", "LineID", tradeLineItem.QuotationReferencedDocument.LineID);
+                        if (tradeLineItem.QuotationReferencedDocument.IssueDateTime.HasValue)
+                        {
+                            _Writer.WriteStartElement("ram", "FormattedIssueDateTime");
+                            _Writer.WriteStartElement("qdt", "DateTimeString");
+                            _Writer.WriteAttributeString("format", "102");
+                            _Writer.WriteValue(_formatDate(tradeLineItem.QuotationReferencedDocument.IssueDateTime.Value));
+                            _Writer.WriteEndElement(); // !qdt:DateTimeString
+                            _Writer.WriteEndElement(); // !ram:FormattedIssueDateTime
+                        }
+                        _Writer.WriteEndElement(); // !ram:QuotationReferencedDocument
+                    }
+                    #endregion
                     #endregion
 
                     #region ContractReferencedDocument
@@ -372,7 +403,7 @@ namespace Percheron.EInvoicing
                     #region AdditionalReferencedDocument (Extended)
 
                     //Detailangaben zu einer zusätzlichen Dokumentenreferenz
-                    foreach (AdditionalReferencedDocument document in tradeLineItem.AdditionalReferencedDocuments.Where(x => x.TypeCode != AdditionalReferencedDocumentTypeCode.InvoiceDataSheet))
+                    foreach (AdditionalReferencedDocument document in tradeLineItem.AdditionalReferencedDocuments.Where(x => !_isLineObjectIdentifier(x)))
                     {
                         _writeAdditionalReferencedDocument(document, Profile.Extended, "BG-X-3");
                     } // !foreach(document)
@@ -600,7 +631,7 @@ namespace Percheron.EInvoicing
                 if (tradeLineItem.GetAdditionalReferencedDocuments().Count > 0)
                 {
                     foreach (var document in tradeLineItem.GetAdditionalReferencedDocuments()
-                                                          .Where(x => x.TypeCode == AdditionalReferencedDocumentTypeCode.InvoiceDataSheet))  // PEPPOL-EN16931-R101: Element Document reference can only be used for Invoice line object
+                                                          .Where(x => _isLineObjectIdentifier(x)))  // PEPPOL-EN16931-R101: Element Document reference can only be used for Invoice line object
                     {
                         if (string.IsNullOrWhiteSpace(document.ID))
                         {
@@ -796,7 +827,9 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); // !ram:RelatedSupplyChainConsignment
             }
 
-            _writeOptionalParty(_Writer, PartyTypes.ShipToTradeParty, this._Descriptor.ShipTo, ALL_PROFILES ^ Profile.Minimum, this._Descriptor.ShipToContact, default, this._Descriptor.GetShipToTaxRegistration());
+            _writeOptionalParty(_Writer, PartyTypes.ShipToTradeParty, this._Descriptor.ShipTo, ALL_PROFILES ^ Profile.Minimum, this._Descriptor.ShipToContact,
+                                this._Descriptor.Profile == Profile.Extended ? this._Descriptor.ShipToElectronicAddress : null, // URIUniversalCommunication: EXTENDED only
+                                this._Descriptor.GetShipToTaxRegistration());
             _writeOptionalParty(_Writer, PartyTypes.UltimateShipToTradeParty, this._Descriptor.UltimateShipTo, Profile.Extended | Profile.XRechnung1 | Profile.XRechnung, this._Descriptor.UltimateShipToContact);
             _writeOptionalParty(_Writer, PartyTypes.ShipFromTradeParty, this._Descriptor.ShipFrom, Profile.Extended);
 
@@ -939,6 +972,26 @@ namespace Percheron.EInvoicing
 
             //   8. PayeeTradeParty (optional), BG-10
             _writeOptionalParty(_Writer, PartyTypes.PayeeTradeParty, this._Descriptor.Payee, ALL_PROFILES ^ Profile.Minimum);
+
+            //   9. TaxApplicableTradeCurrencyExchange (optional, EXTENDED)
+            TradeCurrencyExchange exchange = this._Descriptor.TaxApplicableTradeCurrencyExchange;
+            if (exchange != null)
+            {
+                _Writer.WriteStartElement("ram", "TaxApplicableTradeCurrencyExchange", Profile.Extended);
+                _Writer.WriteElementString("ram", "SourceCurrencyCode", exchange.SourceCurrency.EnumToString());
+                _Writer.WriteElementString("ram", "TargetCurrencyCode", exchange.TargetCurrency.EnumToString());
+                _Writer.WriteElementString("ram", "ConversionRate", exchange.ConversionRate.ToString(System.Globalization.CultureInfo.InvariantCulture)); // keep the given precision
+                if (exchange.ConversionRateTimestamp.HasValue)
+                {
+                    _Writer.WriteStartElement("ram", "ConversionRateDateTime");
+                    _Writer.WriteStartElement("udt", "DateTimeString");
+                    _Writer.WriteAttributeString("format", "102");
+                    _Writer.WriteValue(_formatDate(exchange.ConversionRateTimestamp.Value));
+                    _Writer.WriteEndElement(); // !udt:DateTimeString
+                    _Writer.WriteEndElement(); // !ram:ConversionRateDateTime
+                }
+                _Writer.WriteEndElement(); // !ram:TaxApplicableTradeCurrencyExchange
+            }
 
             #region SpecifiedTradeSettlementPaymentMeans
             //  10. SpecifiedTradeSettlementPaymentMeans (optional), BG-16
@@ -1593,6 +1646,31 @@ namespace Percheron.EInvoicing
         } // !_WriteItemLevelAppliedTradeAllowanceCharge()
 
 
+        /// <summary>
+        /// Line-level documents share one list: invoice line object identifiers (BT-128, TypeCode 130) go to
+        /// SpecifiedLineTradeSettlement, all others to SpecifiedLineTradeAgreement (BG-X-3, EXTENDED).
+        /// In EXTENDED a TypeCode 130 document carrying data BT-128 cannot hold stays in BG-X-3.
+        /// </summary>
+        private bool _isLineObjectIdentifier(AdditionalReferencedDocument document)
+        {
+            if (document.TypeCode != AdditionalReferencedDocumentTypeCode.InvoiceDataSheet)
+            {
+                return false;
+            }
+
+            if (this._Descriptor.Profile != Profile.Extended)
+            {
+                return true;
+            }
+
+            return string.IsNullOrWhiteSpace(document.LineID)
+                && string.IsNullOrWhiteSpace(document.Name)
+                && string.IsNullOrWhiteSpace(document.URIID)
+                && !document.IssueDateTime.HasValue
+                && document.AttachmentBinaryObject == null;
+        } // !_isLineObjectIdentifier()
+
+
         private void _writeAdditionalReferencedDocument(AdditionalReferencedDocument document, Profile profile, string parentElement = "")
         {
             if (string.IsNullOrWhiteSpace(document?.ID))
@@ -1628,16 +1706,6 @@ namespace Percheron.EInvoicing
                 _Writer.WriteElementString("ram", "TypeCode", EnumExtensions.EnumToString<AdditionalReferencedDocumentTypeCode>(document.TypeCode.Value));
             }
 
-            if (document.ReferenceTypeCode.HasValue)
-            {
-                // CII-DT-024: ReferenceTypeCode is only allowed in BT-18-00 and BT-128-00 for InvoiceDataSheet
-                if (((parentElement == "BT-18-00" || parentElement == "BT-128-00") && document.TypeCode == AdditionalReferencedDocumentTypeCode.InvoiceDataSheet)
-                    || parentElement == "BG-X-3")
-                {
-                    _Writer.WriteOptionalElementString("ram", "ReferenceTypeCode", document.ReferenceTypeCode.Value.EnumToString()); // BT-128-1, BT-18-1, BT-X-32
-                }
-            }
-
             if (parentElement == "BG-24" || parentElement == "BG-X-3")
             {
                 _Writer.WriteOptionalElementString("ram", "Name", document.Name, subProfile); // BT-123, BT-X-299
@@ -1650,6 +1718,17 @@ namespace Percheron.EInvoicing
                 _Writer.WriteAttributeString("mimeCode", MimeTypeMapper.GetMimeType(document.Filename));
                 _Writer.WriteValue(Convert.ToBase64String(document.AttachmentBinaryObject));
                 _Writer.WriteEndElement(); // !AttachmentBinaryObject()
+            }
+
+            // ReferencedDocumentType order: ... TypeCode, Name, AttachmentBinaryObject, ReferenceTypeCode, FormattedIssueDateTime
+            if (document.ReferenceTypeCode.HasValue)
+            {
+                // CII-DT-024: ReferenceTypeCode is only allowed in BT-18-00 and BT-128-00 for InvoiceDataSheet
+                if (((parentElement == "BT-18-00" || parentElement == "BT-128-00") && document.TypeCode == AdditionalReferencedDocumentTypeCode.InvoiceDataSheet)
+                    || parentElement == "BG-X-3")
+                {
+                    _Writer.WriteOptionalElementString("ram", "ReferenceTypeCode", document.ReferenceTypeCode.Value.EnumToString()); // BT-128-1, BT-18-1, BT-X-32
+                }
             }
 
             if (document.IssueDateTime.HasValue)

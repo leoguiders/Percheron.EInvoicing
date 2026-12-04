@@ -279,6 +279,16 @@ namespace Percheron.EInvoicing
         public ContractReferencedDocument ContractReferencedDocument { get; set; }
 
         /// <summary>
+        /// Details of the quotation this line is based on (EXTENDED)
+        /// </summary>
+        public QuotationReferencedDocument QuotationReferencedDocument { get; set; }
+
+        /// <summary>
+        /// Individual product instances with batch and serial numbers (EXTENDED, BG-X-84)
+        /// </summary>
+        public List<TradeProductInstance> IndividualTradeProductInstances { get; set; } = new List<TradeProductInstance>();
+
+        /// <summary>
         /// Details of an additional document reference
         ///
         /// Marked as internal so it can be accessed by the readers and writers
@@ -764,6 +774,41 @@ namespace Percheron.EInvoicing
             };
             return this;
         } // !SetContractReferencedDocument()
+
+
+        /// <summary>
+        /// Sets the quotation reference for this trade line item.
+        /// Only available in Extended profile.
+        /// </summary>
+        /// <param name="quotationId">The identifier of the quotation</param>
+        /// <param name="quotationDate">The date of the quotation</param>
+        /// <param name="quotationLineId">The identifier of the quotation line</param>
+        public TradeLineItem SetQuotationReferencedDocument(string quotationId, DateTime? quotationDate = null, string quotationLineId = null)
+        {
+            this.QuotationReferencedDocument = new QuotationReferencedDocument()
+            {
+                ID = quotationId,
+                IssueDateTime = quotationDate,
+                LineID = quotationLineId
+            };
+            return this;
+        } // !SetQuotationReferencedDocument()
+
+
+        /// <summary>
+        /// Adds an individual product instance (EXTENDED, BG-X-84)
+        /// </summary>
+        /// <param name="supplierAssignedSerialId">Serial number, BT-X-307</param>
+        /// <param name="batchId">Batch identifier</param>
+        public TradeLineItem AddIndividualTradeProductInstance(string supplierAssignedSerialId, string batchId = null)
+        {
+            this.IndividualTradeProductInstances.Add(new TradeProductInstance()
+            {
+                SupplierAssignedSerialID = supplierAssignedSerialId,
+                BatchID = batchId
+            });
+            return this;
+        } // !AddIndividualTradeProductInstance()
 
 
         /// <summary>

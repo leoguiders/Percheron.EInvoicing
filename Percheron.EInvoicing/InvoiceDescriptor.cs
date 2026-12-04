@@ -132,6 +132,11 @@ namespace Percheron.EInvoicing
         /// </summary>
         public CurrencyCodes? TaxCurrency { get; set; }
 
+        /// <summary>
+        /// Exchange rate between the invoice currency and the tax currency (EXTENDED only)
+        /// </summary>
+        public TradeCurrencyExchange TaxApplicableTradeCurrencyExchange { get; set; }
+
 
         /// <summary>
         /// Information about the buyer
@@ -251,6 +256,11 @@ namespace Percheron.EInvoicing
         /// BG-X-26
         /// </summary>
         public Contact ShipToContact { get; set; }
+
+        /// <summary>
+        /// Electronic address of the goods recipient (EXTENDED only)
+        /// </summary>
+        public ElectronicAddress ShipToElectronicAddress { get; set; }
 
         /// <summary>
         /// This party is optional and only relevant for Extended profile
@@ -987,6 +997,21 @@ namespace Percheron.EInvoicing
                 ElectronicAddressSchemeID = electronicAddressSchemeID
             };
         } // !SetSellerEndpointID()
+
+
+        /// <summary>
+        /// Sets the electronic address of the goods recipient (EXTENDED only)
+        /// </summary>
+        /// <param name="address">Electronic address</param>
+        /// <param name="electronicAddressSchemeID">Type of electronic address</param>
+        public void SetShipToElectronicAddress(string address, ElectronicAddressSchemeIdentifiers electronicAddressSchemeID)
+        {
+            this.ShipToElectronicAddress = new ElectronicAddress()
+            {
+                Address = address,
+                ElectronicAddressSchemeID = electronicAddressSchemeID
+            };
+        } // !SetShipToElectronicAddress()
 
 
         /// <summary>

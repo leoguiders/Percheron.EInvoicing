@@ -3168,3 +3168,24 @@ Percheron.EInvoicing.SubjectCodes.TRA = 399 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.SubjectCodes.TRR = 400 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.TaxExemptionReasonCodes.VATEX_EU_135_1 = 87 -> Percheron.EInvoicing.TaxExemptionReasonCodes
 Percheron.EInvoicing.TaxTypes.STT = 54 -> Percheron.EInvoicing.TaxTypes
+Percheron.EInvoicing.InvoiceDescriptor.SetShipToElectronicAddress(string address, Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers electronicAddressSchemeID) -> void
+Percheron.EInvoicing.InvoiceDescriptor.ShipToElectronicAddress.get -> Percheron.EInvoicing.ElectronicAddress
+Percheron.EInvoicing.InvoiceDescriptor.ShipToElectronicAddress.set -> void
+Percheron.EInvoicing.InvoiceDescriptor.TaxApplicableTradeCurrencyExchange.get -> Percheron.EInvoicing.TradeCurrencyExchange
+Percheron.EInvoicing.InvoiceDescriptor.TaxApplicableTradeCurrencyExchange.set -> void
+Percheron.EInvoicing.QuotationReferencedDocument
+Percheron.EInvoicing.QuotationReferencedDocument.LineID.get -> string
+Percheron.EInvoicing.QuotationReferencedDocument.LineID.set -> void
+Percheron.EInvoicing.QuotationReferencedDocument.QuotationReferencedDocument() -> void
+Percheron.EInvoicing.TradeLineItem.AddIndividualTradeProductInstance(string supplierAssignedSerialId, string batchId = null) -> Percheron.EInvoicing.TradeLineItem
+Percheron.EInvoicing.TradeLineItem.IndividualTradeProductInstances.get -> System.Collections.Generic.List<Percheron.EInvoicing.TradeProductInstance>
+Percheron.EInvoicing.TradeLineItem.IndividualTradeProductInstances.set -> void
+Percheron.EInvoicing.TradeLineItem.QuotationReferencedDocument.get -> Percheron.EInvoicing.QuotationReferencedDocument
+Percheron.EInvoicing.TradeLineItem.QuotationReferencedDocument.set -> void
+Percheron.EInvoicing.TradeLineItem.SetQuotationReferencedDocument(string quotationId, System.DateTime? quotationDate = null, string quotationLineId = null) -> Percheron.EInvoicing.TradeLineItem
+Percheron.EInvoicing.TradeProductInstance
+Percheron.EInvoicing.TradeProductInstance.BatchID.get -> string
+Percheron.EInvoicing.TradeProductInstance.BatchID.set -> void
+Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.get -> string
+Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.set -> void
+Percheron.EInvoicing.TradeProductInstance.TradeProductInstance() -> void

@@ -325,7 +325,7 @@ roundtrip,demodata,demodata/zugferd21/zugferd_2p1_EXTENDED_Warenrechnung-factur-
 roundtrip,demodata,demodata/zugferd21/zugferd_2p1_MINIMUM_Rechnung-factur-x.xml,Version23,Minimum,CII,mustang,valid,,7
 roundtrip,demodata,demodata/zugferd22/zugferd_23_local_namespaces.xml,Version23,Extended,CII,mustang,invalid,BR-02 BR-03 BR-06 BR-07 BR-08 BR-09 BR-10 BR-11 BR-13 BR-14 BR-15 BR-16 BR-CO-18 BR-FXEXT-CO-13 BR-FXEXT-CO-15 BR-FXEXT-CO-16 FX-SCH-A-000041 FX-SCH-A-000043 FX-SCH-A-000044 FX-SCH-A-000173 FX-SCH-A-000265 XSD,0
 roundtrip,demodata,demodata/zugferd22/zugferd_23_namespace.xml,Version23,XRechnung,CII,kosit,invalid,BR-DE-30 BR-DE-31 PEPPOL-EN16931-R001 PEPPOL-EN16931-R110,2
-roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,valid,,12
+roundtrip,demodata,demodata/zugferd22/zugferd_2p2_EXTENDED_Fremdwaehrung-factur-x.xml,Version23,Extended,CII,mustang,valid,,5
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,11
@@ -441,8 +441,8 @@ roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Reisekostenabrechnung/EN16931_Reisekostenabrechnung.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,,7
-roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,,2
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,,0
+roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,Version23,Extended,CII,mustang,valid,,0
@@ -483,25 +483,25 @@ roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Re
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_SEPA_Prenotification/EN16931_SEPA_Prenotification.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_Sachversicherung_berechneter_Steuersatz/EN16931_Sachversicherung_berechneter_Steuersatz.xml,Version23,Comfort,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/3. EN16931/EN16931_steuerbefreite Auslandslieferung/EN16931_steuerbefreite_Auslandslieferung.xml,Version23,Comfort,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,Version23,Extended,CII,mustang,valid,,15
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Abschlagsrechnung SubInvoiceLine Bsp 1/ZUGFeRD_Extended__Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__1_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Bau Teil- & Schlussrechnungen mit Steuerzusammenstellung/Extended_einfach_Bau__2_Abschlagsrechnung.xml,Version23,Extended,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,,7
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Fremdwaehrung/EXTENDED_Fremdwaehrung.xml,Version23,Extended,CII,mustang,valid,,0
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_InnergemeinschLieferungMehrereBestellungen/EXTENDED_InnergemeinschLieferungMehrereBestellungen.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Kostenrechnung/EXTENDED_Kostenrechnung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Projektabschlussrechnung/EXTENDED_Projektabschlussrechnung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Rechnungskorrektur/EXTENDED_Rechnungskorrektur.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/EXTENDED_Warenrechnung/EXTENDED_Warenrechnung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Herkunftsland Zolltarif-Nr_HS_UNSPSC_TST_eClass_STQ/Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Kleinunternehmer ohne USt_ID/EXTENDED_Kleinunternehmer_ohneUStId.xml,Version23,Extended,CII,mustang,valid,,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307.xml,Version23,Extended,CII,mustang,valid,,1
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Maschinen Serial-Nr/ZF_Extended_Maschinen-Serial_NR__BT-X-307.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Sammel_Rechnung_3 Bestellungen/ZF_Extended__Sammelrechnung_3_Bestellungen.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLine Büromaterial Bsp 3/Extended___SubInvoiceLines_Buero_Material_Bsp3__.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Fallschutzset Bsp 5/Extended_Fallschutz-Set_SubInvoiceLine_Bsp5.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/SubInvoiceLines Hardware Bsp 2/Extended_SubInvoiceLines_Hardware_Bsp2.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/Subinvoiceline Kaffee Bundle Set Bsp 4/Extended___SubInvoiceLines_Kaffee_Bundle_Set_Bsp4__.xml,Version23,Extended,CII,mustang,invalid,BR-S-05,0
-roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml,Version23,Extended,CII,mustang,valid,,2
+roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/4. EXTENDED/steuerfreie Innergemeinschaftliche Lieferung/ZF_Extended_steuerfreie_Innergemeinschaftliche_Lieferung.xml,Version23,Extended,CII,mustang,valid,,0
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml,Version23,XRechnung,CII,kosit,invalid,PEPPOL-EN16931-R001 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020,1
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml,Version23,XRechnung,CII,kosit,valid,,1
 roundtrip,zugferd-2.4,documentation/zugferd240de/Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml,Version23,XRechnung,CII,kosit,valid,,1

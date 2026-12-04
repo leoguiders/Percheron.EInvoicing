@@ -18,6 +18,9 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   numeric value, e.g. unit code `999` no longer becomes whatever member has the value 999.
 - UBL reader: a line's `cbc:AccountingCost` (BT-133) now goes to the line's
   `ReceivableSpecifiedTradeAccountingAccounts` instead of the document's accounting accounts (BT-19).
+- CII EXTENDED: line documents with type code 130 that carry a line ID, name, URI, date or attachment are written as
+  `SpecifiedLineTradeAgreement/AdditionalReferencedDocument` (BG-X-3) instead of the line object identifier (BT-128),
+  which cannot hold these in EXTENDED. The CII reader now reads BG-X-3, so other line documents are no longer dropped.
 
 ### Code lists
 
@@ -40,3 +43,7 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
 - `InvoicePdfProcessor.SaveToPdf`/`SaveToPdfAsync` overloads with `InvoiceFormatOptions`
 - `InvoiceDescriptor.SpecificationIdentifier` (BT-24)
 - `FinancialCard.NetworkId`
+- EXTENDED: `InvoiceDescriptor.ShipToElectronicAddress`/`SetShipToElectronicAddress()`,
+  `InvoiceDescriptor.TaxApplicableTradeCurrencyExchange` (uses the existing `TradeCurrencyExchange`),
+  `TradeLineItem.QuotationReferencedDocument`/`SetQuotationReferencedDocument()`,
+  `TradeLineItem.IndividualTradeProductInstances`/`AddIndividualTradeProductInstance()` (`TradeProductInstance`, BT-X-307)
