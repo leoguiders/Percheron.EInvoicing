@@ -133,6 +133,18 @@ namespace Percheron.EInvoicing
             }
 
             retval.ShipTo = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableSupplyChainTradeDelivery/ram:ShipToTradeParty", nsmgr);
+            XmlNode shipToContactNode = doc.SelectSingleNode("//ram:ApplicableSupplyChainTradeDelivery/ram:ShipToTradeParty/ram:DefinedTradeContact", nsmgr);
+            if (shipToContactNode != null)
+            {
+                retval.ShipToContact = new Contact()
+                {
+                    Name = XmlUtils.NodeAsString(shipToContactNode, "ram:PersonName", nsmgr),
+                    OrgUnit = XmlUtils.NodeAsString(shipToContactNode, "ram:DepartmentName", nsmgr),
+                    PhoneNo = XmlUtils.NodeAsString(shipToContactNode, "ram:TelephoneUniversalCommunication/ram:CompleteNumber", nsmgr),
+                    FaxNo = XmlUtils.NodeAsString(shipToContactNode, "ram:FaxUniversalCommunication/ram:CompleteNumber", nsmgr),
+                    EmailAddress = XmlUtils.NodeAsString(shipToContactNode, "ram:EmailURIUniversalCommunication/ram:URIID", nsmgr)
+                };
+            }
             retval.ShipFrom = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableSupplyChainTradeDelivery/ram:ShipFromTradeParty", nsmgr);
             retval.ActualDeliveryDate = XmlUtils.NodeAsDateTime(doc.DocumentElement, "//ram:ApplicableSupplyChainTradeDelivery/ram:ActualDeliverySupplyChainEvent/ram:OccurrenceDateTime/udt:DateTimeString", nsmgr);
 
@@ -214,14 +226,17 @@ namespace Percheron.EInvoicing
                                               lineTotalBasisAmount: XmlUtils.NodeAsDecimal(node, ".//ram:LineTotalBasisAmount", nsmgr));
             }
 
-            foreach (XmlNode node in doc.SelectNodes("//ram:SpecifiedTradeAllowanceCharge", nsmgr))
+            foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableSupplyChainTradeSettlement/ram:SpecifiedTradeAllowanceCharge", nsmgr))
             {
                 bool chargeIndicator = XmlUtils.NodeAsBool(node, ".//ram:ChargeIndicator", nsmgr);
+                decimal? basisAmount = XmlUtils.NodeAsDecimal(node, "./ram:BasisAmount", nsmgr, null); // optional
+                decimal? percentage = XmlUtils.NodeAsDecimal(node, "./ram:CalculationPercent", nsmgr, null);
                 if (chargeIndicator) // charge
                 {
-                    retval._AddTradeCharge(XmlUtils.NodeAsDecimal(node, ".//ram:BasisAmount", nsmgr, 0).Value,
+                    retval._AddTradeCharge(basisAmount,
                                            retval.Currency,
                                            XmlUtils.NodeAsDecimal(node, ".//ram:ActualAmount", nsmgr, 0).Value,
+                                           percentage,
                                            XmlUtils.NodeAsString(node, ".//ram:Reason", nsmgr),
                                            EnumExtensions.StringToNullableEnum<TaxTypes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:TypeCode", nsmgr)),
                                            EnumExtensions.StringToNullableEnum<TaxCategoryCodes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:CategoryCode", nsmgr)),
@@ -230,17 +245,16 @@ namespace Percheron.EInvoicing
                 }
                 else // allowance
                 {
-                    retval._AddTradeAllowance(XmlUtils.NodeAsDecimal(node, ".//ram:BasisAmount", nsmgr, 0).Value,
+                    retval._AddTradeAllowance(basisAmount,
                                               retval.Currency,
                                               XmlUtils.NodeAsDecimal(node, ".//ram:ActualAmount", nsmgr, 0).Value,
+                                              percentage,
                                               XmlUtils.NodeAsString(node, ".//ram:Reason", nsmgr),
                                               EnumExtensions.StringToNullableEnum<TaxTypes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:TypeCode", nsmgr)),
                                               EnumExtensions.StringToNullableEnum<TaxCategoryCodes>(XmlUtils.NodeAsString(node, ".//ram:CategoryTradeTax/ram:CategoryCode", nsmgr)),
                                               XmlUtils.NodeAsDecimal(node, ".//ram:CategoryTradeTax/ram:ApplicablePercent", nsmgr, 0).Value,
                                               EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(XmlUtils.NodeAsString(node, "./ram:ReasonCode", nsmgr)));
                 }
-
-
             }
 
             foreach (XmlNode node in doc.SelectNodes("//ram:SpecifiedLogisticsServiceCharge", nsmgr))
@@ -255,11 +269,11 @@ namespace Percheron.EInvoicing
             foreach (XmlNode node in doc.SelectNodes("//ram:SpecifiedTradePaymentTerms", nsmgr))
             {
                 decimal? discountPercent = XmlUtils.NodeAsDecimal(node, ".//ram:ApplicableTradePaymentDiscountTerms/ram:CalculationPercent", nsmgr, null);
-                int? discountDueDays = null; // XmlUtils.NodeAsInt(node, ".//ram:ApplicableTradePaymentDiscountTerms/ram:BasisPeriodMeasure", nsmgr);
+                int? discountDueDays = _basisPeriodDays(node, ".//ram:ApplicableTradePaymentDiscountTerms/ram:BasisPeriodMeasure", nsmgr);
                 decimal? discountBaseAmount = XmlUtils.NodeAsDecimal(node, ".//ram:ApplicableTradePaymentDiscountTerms/ram:BasisAmount", nsmgr, null);
                 decimal? discountActualAmount = XmlUtils.NodeAsDecimal(node, ".//ram:ApplicableTradePaymentDiscountTerms/ram:ActualDiscountAmount", nsmgr, null);
                 decimal? penaltyPercent = XmlUtils.NodeAsDecimal(node, ".//ram:ApplicableTradePaymentPenaltyTerms/ram:CalculationPercent", nsmgr, null);
-                int? penaltyDueDays = null; // XmlUtils.NodeAsInt(node, ".//ram:ApplicableTradePaymentPenaltyTerms/ram:BasisPeriodMeasure", nsmgr);
+                int? penaltyDueDays = _basisPeriodDays(node, ".//ram:ApplicableTradePaymentPenaltyTerms/ram:BasisPeriodMeasure", nsmgr);
                 decimal? penaltyBaseAmount = XmlUtils.NodeAsDecimal(node, ".//ram:ApplicableTradePaymentPenaltyTerms/ram:BasisAmount", nsmgr, null);
                 decimal? penaltyActualAmount = XmlUtils.NodeAsDecimal(node, ".//ram:ApplicableTradePaymentPenaltyTerms/ram:ActualPenaltyAmount", nsmgr, null);
                 PaymentTermsType? paymentTermsType = discountPercent.HasValue ? PaymentTermsType.Skonto :
@@ -291,6 +305,17 @@ namespace Percheron.EInvoicing
             }
             retval.OrderNo = XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableSupplyChainTradeAgreement/ram:BuyerOrderReferencedDocument/ram:ID", nsmgr);
 
+
+            // ZUGFeRD 1.0 header references: TypeCode carries the UNCL 1153 qualifier (= ReferenceTypeCode)
+            foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableSupplyChainTradeAgreement/ram:AdditionalReferencedDocument", nsmgr))
+            {
+                retval.AdditionalReferencedDocuments.Add(new AdditionalReferencedDocument()
+                {
+                    ID = XmlUtils.NodeAsString(node, "ram:ID", nsmgr),
+                    IssueDateTime = XmlUtils.NodeAsDateTime(node, "ram:IssueDateTime", nsmgr),
+                    ReferenceTypeCode = EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(XmlUtils.NodeAsString(node, "ram:TypeCode", nsmgr))
+                });
+            }
 
             foreach (XmlNode node in doc.SelectNodes("//ram:IncludedSupplyChainTradeLineItem", nsmgr))
             {
@@ -365,9 +390,14 @@ namespace Percheron.EInvoicing
             foreach (XmlNode appliedTradeAllowanceChargeNode in appliedTradeAllowanceChargeNodes)
             {
                 bool chargeIndicator = XmlUtils.NodeAsBool(appliedTradeAllowanceChargeNode, "./ram:ChargeIndicator/udt:Indicator", nsmgr);
-                decimal basisAmount = XmlUtils.NodeAsDecimal(appliedTradeAllowanceChargeNode, "./ram:BasisAmount", nsmgr, 0).Value;
-                decimal calculationPercent = XmlUtils.NodeAsDecimal(appliedTradeAllowanceChargeNode, "./ram:CalculationPercent", nsmgr, 0).Value;
+                decimal? basisAmount = XmlUtils.NodeAsDecimal(appliedTradeAllowanceChargeNode, "./ram:BasisAmount", nsmgr, null); // optional
+                decimal? calculationPercent = XmlUtils.NodeAsDecimal(appliedTradeAllowanceChargeNode, "./ram:CalculationPercent", nsmgr, null);
+                // the currency is on every amount; BasisAmount is optional, ActualAmount is not
                 string basisAmountCurrency = XmlUtils.NodeAsString(appliedTradeAllowanceChargeNode, "./ram:BasisAmount/@currencyID", nsmgr);
+                if (string.IsNullOrWhiteSpace(basisAmountCurrency))
+                {
+                    basisAmountCurrency = XmlUtils.NodeAsString(appliedTradeAllowanceChargeNode, "./ram:ActualAmount/@currencyID", nsmgr);
+                }
                 decimal actualAmount = XmlUtils.NodeAsDecimal(appliedTradeAllowanceChargeNode, "./ram:ActualAmount", nsmgr, 0).Value;
                 string reason = XmlUtils.NodeAsString(appliedTradeAllowanceChargeNode, "./ram:Reason", nsmgr);
 
@@ -433,19 +463,65 @@ namespace Percheron.EInvoicing
             XmlNodeList referenceNodes = tradeLineItem.SelectNodes(".//ram:SpecifiedSupplyChainTradeAgreement/ram:AdditionalReferencedDocument", nsmgr);
             foreach (XmlNode referenceNode in referenceNodes)
             {
-                string typeCodeAsString = XmlUtils.NodeAsString(referenceNode, "ram:TypeCode", nsmgr);
-                string codeAsString = XmlUtils.NodeAsString(referenceNode, "ram:ReferenceTypeCode", nsmgr);
+                item.AdditionalReferencedDocuments.Add(new AdditionalReferencedDocument()
+                {
+                    ID = XmlUtils.NodeAsString(referenceNode, "ram:ID", nsmgr),
+                    LineID = XmlUtils.NodeAsString(referenceNode, "ram:LineID", nsmgr, null), // position in the referenced document
+                    TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(referenceNode, "ram:TypeCode", nsmgr)),
+                    ReferenceTypeCode = EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(XmlUtils.NodeAsString(referenceNode, "ram:ReferenceTypeCode", nsmgr)),
+                    IssueDateTime = XmlUtils.NodeAsDateTime(referenceNode, "ram:IssueDateTime", nsmgr)
+                });
+            }
 
-                item.AddAdditionalReferencedDocument(
-                    id: XmlUtils.NodeAsString(referenceNode, "ram:ID", nsmgr),
-                    typeCode: EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(typeCodeAsString),
-                    code: EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(codeAsString),
-                    issueDateTime: XmlUtils.NodeAsDateTime(referenceNode, "ram:IssueDateTime", nsmgr)
-                );
+            XmlNode deliveryNode = tradeLineItem.SelectSingleNode("./ram:SpecifiedSupplyChainTradeDelivery", nsmgr);
+            if (deliveryNode != null)
+            {
+                item.ChargeFreeQuantity = XmlUtils.NodeAsDecimal(deliveryNode, "ram:ChargeFreeQuantity", nsmgr, null);
+                item.ChargeFreeUnitCode = EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(deliveryNode, "ram:ChargeFreeQuantity/@unitCode", nsmgr));
+                item.PackageQuantity = XmlUtils.NodeAsDecimal(deliveryNode, "ram:PackageQuantity", nsmgr, null);
+                item.PackageUnitCode = EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(deliveryNode, "ram:PackageQuantity/@unitCode", nsmgr));
+            }
+
+            foreach (XmlNode characteristicNode in tradeLineItem.SelectNodes("./ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic", nsmgr))
+            {
+                item.ApplicableProductCharacteristics.Add(new ApplicableProductCharacteristic()
+                {
+                    TypeCode = XmlUtils.NodeAsString(characteristicNode, "ram:TypeCode", nsmgr, null),
+                    Description = XmlUtils.NodeAsString(characteristicNode, "ram:Description", nsmgr),
+                    Value = XmlUtils.NodeAsString(characteristicNode, "ram:Value", nsmgr)
+                });
+            }
+
+            foreach (XmlNode productNode in tradeLineItem.SelectNodes("./ram:SpecifiedTradeProduct/ram:IncludedReferencedProduct", nsmgr))
+            {
+                item.IncludedReferencedProducts.Add(new IncludedReferencedProduct()
+                {
+                    GlobalID = new GlobalID(EnumExtensions.StringToNullableEnum<GlobalIDSchemeIdentifiers>(XmlUtils.NodeAsString(productNode, "ram:GlobalID/@schemeID", nsmgr)),
+                                            XmlUtils.NodeAsString(productNode, "ram:GlobalID", nsmgr)),
+                    SellerAssignedID = XmlUtils.NodeAsString(productNode, "ram:SellerAssignedID", nsmgr, null),
+                    BuyerAssignedID = XmlUtils.NodeAsString(productNode, "ram:BuyerAssignedID", nsmgr, null),
+                    Name = XmlUtils.NodeAsString(productNode, "ram:Name", nsmgr),
+                    Description = XmlUtils.NodeAsString(productNode, "ram:Description", nsmgr, null),
+                    UnitQuantity = XmlUtils.NodeAsDecimal(productNode, "ram:UnitQuantity", nsmgr, null),
+                    UnitCode = EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(productNode, "ram:UnitQuantity/@unitCode", nsmgr))
+                });
             }
 
             return item;
         } // !_parseTradeLineItem()
+
+
+        private static int? _basisPeriodDays(XmlNode node, string xpath, XmlNamespaceManager nsmgr)
+        {
+            // only days can be mapped to PaymentTerms.DueDays
+            string unitCode = XmlUtils.NodeAsString(node, xpath + "/@unitCode", nsmgr);
+            decimal? value = XmlUtils.NodeAsDecimal(node, xpath, nsmgr, null);
+            if (!value.HasValue || (!string.IsNullOrWhiteSpace(unitCode) && unitCode != "DAY"))
+            {
+                return null;
+            }
+            return (int)value.Value;
+        } // !_basisPeriodDays()
 
 
         private static Party _nodeAsParty(XmlNode baseNode, string xpath, XmlNamespaceManager nsmgr = null)

@@ -3189,3 +3189,5 @@ Percheron.EInvoicing.TradeProductInstance.BatchID.set -> void
 Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.get -> string
 Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.set -> void
 Percheron.EInvoicing.TradeProductInstance.TradeProductInstance() -> void
+Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.get -> string
+Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.set -> void

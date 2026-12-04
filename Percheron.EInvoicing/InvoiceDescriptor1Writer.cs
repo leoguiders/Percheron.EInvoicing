@@ -171,14 +171,10 @@ namespace Percheron.EInvoicing
                     _Writer.WriteEndElement(); // !IssueDateTime()
                 }
 
-                if (document.TypeCode.HasValue)
-                {
-                    _Writer.WriteElementString("ram", "TypeCode", document.TypeCode.Value.EnumToString());
-                }
-
+                // ZUGFeRD 1.0: the header reference type is UNCL 1153 (e.g. VN, AAJ) in TypeCode; ReferenceTypeCode is not used here
                 if (document.ReferenceTypeCode.HasValue)
                 {
-                    _Writer.WriteElementString("ram", "ReferenceTypeCode", document.ReferenceTypeCode.Value.EnumToString());
+                    _Writer.WriteElementString("ram", "TypeCode", document.ReferenceTypeCode.Value.EnumToString());
                 }
 
                 _Writer.WriteElementString("ram", "ID", document.ID);
@@ -201,7 +197,7 @@ namespace Percheron.EInvoicing
 
             if (_Descriptor.Profile == Profile.Extended)
             {
-                _writeOptionalParty(_Writer, "ram", "ShipToTradeParty", this._Descriptor.ShipTo);
+                _writeOptionalParty(_Writer, "ram", "ShipToTradeParty", this._Descriptor.ShipTo, this._Descriptor.ShipToContact);
                 _writeOptionalParty(_Writer, "ram", "ShipFromTradeParty", this._Descriptor.ShipFrom);
             }
 
@@ -237,6 +233,7 @@ namespace Percheron.EInvoicing
             _Writer.WriteEndElement(); // !ApplicableSupplyChainTradeDelivery
 
             _Writer.WriteStartElement("ram", "ApplicableSupplyChainTradeSettlement");
+            _Writer.WriteOptionalElementString("ram", "PaymentReference", this._Descriptor.PaymentReference); // the schema expects it before InvoiceCurrencyCode
             _Writer.WriteElementString("ram", "InvoiceCurrencyCode", this._Descriptor.Currency.EnumToString());
 
             if (_Descriptor.Profile != Profile.Basic)
@@ -247,8 +244,6 @@ namespace Percheron.EInvoicing
             {
                 _writeOptionalParty(_Writer, "ram", "PayeeTradeParty", this._Descriptor.Payee);
             }
-
-            _Writer.WriteOptionalElementString("ram", "PaymentReference", this._Descriptor.PaymentReference);
 
             if (!this._Descriptor.AnyCreditorFinancialAccount() && ! this._Descriptor.AnyDebitorFinancialAccount())
             {
@@ -359,7 +354,10 @@ namespace Percheron.EInvoicing
             {
                 _Writer.WriteStartElement("ram", "SpecifiedLogisticsServiceCharge");
                 _Writer.WriteOptionalElementString("ram", "Description", serviceCharge.Description, Profile.Comfort | Profile.Extended);
-                _Writer.WriteElementString("ram", "AppliedAmount", _formatDecimal(serviceCharge.Amount), Profile.Comfort | Profile.Extended);
+                _Writer.WriteStartElement("ram", "AppliedAmount", Profile.Comfort | Profile.Extended);
+                _Writer.WriteAttributeString("currencyID", this._Descriptor.Currency.EnumToString());
+                _Writer.WriteValue(_formatDecimal(serviceCharge.Amount));
+                _Writer.WriteEndElement(); // !AppliedAmount
                 if (serviceCharge.Tax != null)
                 {
                     _Writer.WriteStartElement("ram", "AppliedTradeTax");
@@ -403,6 +401,7 @@ namespace Percheron.EInvoicing
                             if (paymentTerms.PaymentTermsType == PaymentTermsType.Skonto)
                             {
                                 _Writer.WriteStartElement("ram", "ApplicableTradePaymentDiscountTerms");
+                                _writeOptionalBasisPeriodMeasure(paymentTerms.DueDays);
                                 _writeOptionalAmount(_Writer, "ram", "BasisAmount", paymentTerms.BaseAmount);
                                 _Writer.WriteOptionalElementString("ram", "CalculationPercent", _formatDecimal(paymentTerms.Percentage));
                                 _writeOptionalAmount(_Writer, "ram", "ActualDiscountAmount", paymentTerms.ActualAmount);
@@ -411,6 +410,7 @@ namespace Percheron.EInvoicing
                             if (paymentTerms.PaymentTermsType == PaymentTermsType.Verzug)
                             {
                                 _Writer.WriteStartElement("ram", "ApplicableTradePaymentPenaltyTerms");
+                                _writeOptionalBasisPeriodMeasure(paymentTerms.DueDays);
                                 _writeOptionalAmount(_Writer, "ram", "BasisAmount", paymentTerms.BaseAmount);
                                 _Writer.WriteOptionalElementString("ram", "CalculationPercent", _formatDecimal(paymentTerms.Percentage));
                                 _writeOptionalAmount(_Writer, "ram", "ActualPenaltyAmount", paymentTerms.ActualAmount);
@@ -468,17 +468,21 @@ namespace Percheron.EInvoicing
                 _WriteComment(_Writer, options, InvoiceCommentConstants.IncludedSupplyChainTradeLineItemComment);
                 _Writer.WriteStartElement("ram", "IncludedSupplyChainTradeLineItem");
 
+                // ZUGFeRD 1.0 requires AssociatedDocumentLineDocument in every line, even without line ID or notes
+                _Writer.WriteMandatoryStartElement("ram", "AssociatedDocumentLineDocument");
                 if (tradeLineItem.AssociatedDocument != null)
                 {
-                    _Writer.WriteStartElement("ram", "AssociatedDocumentLineDocument");
                     _Writer.WriteOptionalElementString("ram", "LineID", tradeLineItem.AssociatedDocument.LineID);
                     _writeNotes(_Writer, tradeLineItem.AssociatedDocument.Notes);
-                    _Writer.WriteEndElement(); // ram:AssociatedDocumentLineDocument
                 }
+                _Writer.WriteEndElement(); // ram:AssociatedDocumentLineDocument
 
                 // handelt es sich um einen Kommentar?
                 if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && (tradeLineItem.BilledQuantity == 0) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
                 {
+                    // comment lines still need the (empty) settlement
+                    _Writer.WriteMandatoryStartElement("ram", "SpecifiedSupplyChainTradeSettlement");
+                    _Writer.WriteEndElement(); // !ram:SpecifiedSupplyChainTradeSettlement
                     _Writer.WriteEndElement(); // !ram:IncludedSupplyChainTradeLineItemComment
                     continue;
                 }
@@ -527,7 +531,7 @@ namespace Percheron.EInvoicing
                                 _Writer.WriteEndElement(); // !ram:IssueDateTime
                             }
 
-                            _Writer.WriteElementString("ram", "LineID", String.Format("{0}", tradeLineItem.AssociatedDocument?.LineID));
+                            _Writer.WriteOptionalElementString("ram", "LineID", document.LineID); // position in the referenced document
                             _Writer.WriteOptionalElementString("ram", "ID", document.ID);
 
                             if (document.ReferenceTypeCode.HasValue)
@@ -554,7 +558,10 @@ namespace Percheron.EInvoicing
                         _Writer.WriteElementString("udt", "Indicator", tradeAllowanceCharge.ChargeIndicator ? "true" : "false");
                         _Writer.WriteEndElement(); // !ram:ChargeIndicator
 
-                        _writeOptionalAmount(_Writer, "ram", "CalculationPercent", tradeAllowanceCharge.ChargePercentage);
+                        if (tradeAllowanceCharge.ChargePercentage.HasValue)
+                        {
+                            _Writer.WriteElementString("ram", "CalculationPercent", _formatDecimal(tradeAllowanceCharge.ChargePercentage.Value), Profile.Extended); // a percentage, no currency
+                        }
 
                         if (tradeAllowanceCharge.BasisAmount.HasValue)
                         {
@@ -592,6 +599,18 @@ namespace Percheron.EInvoicing
                 {
                     _Writer.WriteStartElement("ram", "SpecifiedSupplyChainTradeDelivery");
                     _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+
+                    if (_Descriptor.Profile == Profile.Extended)
+                    {
+                        if (tradeLineItem.ChargeFreeQuantity.HasValue)
+                        {
+                            _writeElementWithAttribute(_Writer, "ram", "ChargeFreeQuantity", "unitCode", (tradeLineItem.ChargeFreeUnitCode ?? tradeLineItem.UnitCode).EnumToString(), _formatDecimal(tradeLineItem.ChargeFreeQuantity.Value, 4));
+                        }
+                        if (tradeLineItem.PackageQuantity.HasValue)
+                        {
+                            _writeElementWithAttribute(_Writer, "ram", "PackageQuantity", "unitCode", _packageUnitCode(tradeLineItem.PackageUnitCode ?? tradeLineItem.UnitCode), _formatDecimal(tradeLineItem.PackageQuantity.Value, 4));
+                        }
+                    }
 
                     if ((tradeLineItem.ShipTo != null) && (_Descriptor.Profile == Profile.Extended))
                     {
@@ -702,6 +721,36 @@ namespace Percheron.EInvoicing
                 _Writer.WriteOptionalElementString("ram", "Name", tradeLineItem.Name);
                 _Writer.WriteOptionalElementString("ram", "Description", tradeLineItem.Description);
 
+                if (_Descriptor.Profile == Profile.Extended)
+                {
+                    foreach (ApplicableProductCharacteristic characteristic in tradeLineItem.ApplicableProductCharacteristics ?? new List<ApplicableProductCharacteristic>())
+                    {
+                        _Writer.WriteStartElement("ram", "ApplicableProductCharacteristic");
+                        _Writer.WriteOptionalElementString("ram", "TypeCode", characteristic.TypeCode);
+                        _Writer.WriteOptionalElementString("ram", "Description", characteristic.Description);
+                        _Writer.WriteOptionalElementString("ram", "Value", characteristic.Value);
+                        _Writer.WriteEndElement(); // !ram:ApplicableProductCharacteristic
+                    }
+
+                    foreach (IncludedReferencedProduct product in tradeLineItem.IncludedReferencedProducts ?? new List<IncludedReferencedProduct>())
+                    {
+                        _Writer.WriteStartElement("ram", "IncludedReferencedProduct");
+                        if (!String.IsNullOrWhiteSpace(product.GlobalID?.ID) && product.GlobalID.SchemeID.HasValue)
+                        {
+                            _writeElementWithAttribute(_Writer, "ram", "GlobalID", "schemeID", product.GlobalID.SchemeID.Value.EnumToString(), product.GlobalID.ID);
+                        }
+                        _Writer.WriteOptionalElementString("ram", "SellerAssignedID", product.SellerAssignedID);
+                        _Writer.WriteOptionalElementString("ram", "BuyerAssignedID", product.BuyerAssignedID);
+                        _Writer.WriteOptionalElementString("ram", "Name", product.Name);
+                        _Writer.WriteOptionalElementString("ram", "Description", product.Description);
+                        if (product.UnitQuantity.HasValue)
+                        {
+                            _writeElementWithAttribute(_Writer, "ram", "UnitQuantity", "unitCode", product.UnitCode.EnumToString(), _formatDecimal(product.UnitQuantity.Value, 4));
+                        }
+                        _Writer.WriteEndElement(); // !ram:IncludedReferencedProduct
+                    }
+                }
+
                 _Writer.WriteEndElement(); // !ram:SpecifiedTradeProduct
                 _Writer.WriteEndElement(); // !ram:IncludedSupplyChainTradeLineItemComment
             } // !foreach(tradeLineItem)
@@ -728,6 +777,11 @@ namespace Percheron.EInvoicing
             _Writer.WriteStartElement("ram", "ChargeIndicator", Profile.Comfort | Profile.Extended);
             _Writer.WriteElementString("udt", "Indicator", tradeAllowanceCharge.ChargeIndicator ? "true" : "false");
             _Writer.WriteEndElement(); // !ram:ChargeIndicator
+
+            if (tradeAllowanceCharge.ChargePercentage.HasValue)
+            {
+                _Writer.WriteElementString("ram", "CalculationPercent", _formatDecimal(tradeAllowanceCharge.ChargePercentage.Value), Profile.Extended);
+            }
 
             if (tradeAllowanceCharge.BasisAmount.HasValue)
             {
@@ -796,6 +850,34 @@ namespace Percheron.EInvoicing
 
             return true;
         } // !Validate()
+
+
+        /// <summary>
+        /// ZUGFeRD 1.0 package units are UNCL 7065 codes (CT, BO, PX), i.e. the Rec 21 codes without the X prefix
+        /// that QuantityCodes uses; those are kept as legacy values of the X members.
+        /// </summary>
+        private static string _packageUnitCode(QuantityCodes? code)
+        {
+            string value = code.EnumToString();
+            if (!code.HasValue || value.Length != 3 || value[0] != 'X')
+            {
+                return value;
+            }
+
+            EnumStringValueAttribute attribute = typeof(QuantityCodes).GetField(code.Value.ToString())?
+                .GetCustomAttributes(typeof(EnumStringValueAttribute), false).OfType<EnumStringValueAttribute>().FirstOrDefault();
+            string unprefixed = value.Substring(1);
+            return (attribute?.LegacyValues?.Contains(unprefixed) == true) ? unprefixed : value;
+        } // !_packageUnitCode()
+
+
+        private void _writeOptionalBasisPeriodMeasure(int? days)
+        {
+            if (days.HasValue)
+            {
+                _writeElementWithAttribute(_Writer, "ram", "BasisPeriodMeasure", "unitCode", "DAY", days.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+        } // !_writeOptionalBasisPeriodMeasure()
 
 
         private void _writeOptionalAmount(ProfileAwareXmlTextWriter writer, string prefix, string tagName, decimal? value, int numDecimals = 2)
