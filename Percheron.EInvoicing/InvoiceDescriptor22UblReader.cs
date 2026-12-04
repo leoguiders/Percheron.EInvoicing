@@ -344,9 +344,18 @@ namespace Percheron.EInvoicing
                 retval._AddDebitorFinancialAccount(_nodeAsBankAccount(node, ".", nsmgr));
             }
 
+            // BT-7 steht in UBL einmal im Kopf, das Modell führt es je Steuer
+            DateTime? taxPointDate = XmlUtils.NodeAsDateTime(doc.DocumentElement, "/*/cbc:TaxPointDate", nsmgr);
+            DateTypeCodes? dueDateTypeCode = null; // BT-8, UBL codes 3/35/432
+            switch (XmlUtils.NodeAsString(doc.DocumentElement, "/*/cac:InvoicePeriod/cbc:DescriptionCode", nsmgr))
+            {
+                case "3": dueDateTypeCode = DateTypeCodes.InvoiceDate; break;
+                case "35": dueDateTypeCode = DateTypeCodes.DeliveryDate; break;
+                case "432": dueDateTypeCode = DateTypeCodes.PaymentDate; break;
+            }
             foreach (XmlNode node in doc.SelectNodes("/*/cac:TaxTotal/cac:TaxSubtotal", nsmgr))
             {
-                retval.AddApplicableTradeTax(XmlUtils.NodeAsDecimal(node, "cbc:TaxableAmount", nsmgr, 0).Value,
+                Tax tax = retval.AddApplicableTradeTax(XmlUtils.NodeAsDecimal(node, "cbc:TaxableAmount", nsmgr, 0).Value,
                                              XmlUtils.NodeAsDecimal(node, "cac:TaxCategory/cbc:Percent", nsmgr, 0).Value,
                                              XmlUtils.NodeAsDecimal(node, "cbc:TaxAmount", nsmgr, 0).Value,
                                              EnumExtensions.StringToEnum<TaxTypes>(XmlUtils.NodeAsString(node, "cac:TaxCategory/cac:TaxScheme/cbc:ID", nsmgr)),
@@ -355,6 +364,10 @@ namespace Percheron.EInvoicing
                                              EnumExtensions.StringToNullableEnum<TaxExemptionReasonCodes>(XmlUtils.NodeAsString(node, "cac:TaxCategory/cbc:TaxExemptionReasonCode", nsmgr)),
                                              XmlUtils.NodeAsString(node, "cac:TaxCategory/cbc:TaxExemptionReason", nsmgr)
                                              );
+                if (taxPointDate.HasValue || dueDateTypeCode.HasValue)
+                {
+                    tax.SetTaxPointDate(taxPointDate, dueDateTypeCode);
+                }
             }
 
             // As both document level and document item level element have same name
@@ -454,7 +467,7 @@ namespace Percheron.EInvoicing
             retval.TotalPrepaidAmount = XmlUtils.NodeAsDecimal(doc.DocumentElement, "//cac:LegalMonetaryTotal/cbc:PrepaidAmount", nsmgr);
             retval.DuePayableAmount = XmlUtils.NodeAsDecimal(doc.DocumentElement, "//cac:LegalMonetaryTotal/cbc:PayableAmount", nsmgr);
 
-            foreach (XmlNode node in doc.SelectNodes("//cbc:AccountingCost", nsmgr))
+            foreach (XmlNode node in doc.SelectNodes("/*/cbc:AccountingCost", nsmgr)) // nur Kopf (BT-19), BT-133 gehört zur Position
             {
                 string content = XmlUtils.NodeAsString(node, ".", nsmgr);
                 if (string.IsNullOrWhiteSpace(content)) continue;
@@ -678,6 +691,20 @@ namespace Percheron.EInvoicing
                 }
 
                 item.AdditionalReferencedDocuments.Add(document);
+            }
+
+            // BT-133
+            string lineAccountingCost = XmlUtils.NodeAsString(tradeLineItem, "./cbc:AccountingCost", nsmgr);
+            if (!string.IsNullOrWhiteSpace(lineAccountingCost))
+            {
+                item.AddReceivableSpecifiedTradeAccountingAccount(lineAccountingCost);
+            }
+
+            // BT-159
+            string originCountry = XmlUtils.NodeAsString(tradeLineItem, "./cac:Item/cac:OriginCountry/cbc:IdentificationCode", nsmgr);
+            if (!string.IsNullOrWhiteSpace(originCountry))
+            {
+                item.OriginTradeCountry = EnumExtensions.StringToNullableEnum<CountryCodes>(originCountry);
             }
 
             //Read IncludedReferencedProducts

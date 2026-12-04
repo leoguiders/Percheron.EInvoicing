@@ -8,16 +8,11 @@ are missing after load + save, although the written document may still be valid.
 | 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 12 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeDelivery/PackageQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 10 | 10 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact/DepartmentName` | `xrechnung with trade line settlement data.xml` |
-| 9 | 9 | `UBL:/PaymentMeans/PaymentMeansCode/@name` | `01.20a-INVOICE_ubl.xml` |
-| 9 | 9 | `UBL:/TaxPointDate` | `02.01a-INVOICE_ubl.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/TypeCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Description` | `ZUGFeRD-invoice-1.0.xml` |
 | 8 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/ApplicableProductCharacteristic/Value` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 6 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID` | `non_rsm_zugferd-invoice.xml` |
 | 6 | 6 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID/@schemeID` | `non_rsm_zugferd-invoice.xml` |
-| 6 | 6 | `UBL:/InvoiceLine/AccountingCost` | `03.07a-INVOICE_ubl.xml` |
-| 6 | 6 | `UBL:/InvoiceLine/Item/StandardItemIdentification/ID` | `03.07a-INVOICE_ubl.xml` |
-| 6 | 6 | `UBL:/InvoiceLine/Item/StandardItemIdentification/ID/@schemeID` | `03.07a-INVOICE_ubl.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/GlobalID` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/GlobalID/@schemeID` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/SellerAssignedID` | `ZUGFeRD-invoice-1.0.xml` |
@@ -25,7 +20,6 @@ are missing after load + save, although the written document may still be valid.
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/UnitQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 6 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/IncludedReferencedProduct/UnitQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 4 | 4 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/ID` | `03.01a-INVOICE_uncefact.xml` |
-| 4 | 4 | `UBL:/InvoiceLine/Item/OriginCountry/IdentificationCode` | `01.01_comprehensive_test_ubl.xml` |
 | 4 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/ApplicableSupplyChainTradeSettlement/SpecifiedTradeAllowanceCharge/CalculationPercent` | `ZUGFeRD-invoice-1.0.xml` |
 | 4 | 2 | `/CreditNote/AccountingSupplierParty/Party/PartyTaxScheme/TaxScheme/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
 | 4 | 2 | `/CreditNote/CreditNoteLine/ID` | `ubl-cn-br-de-17-test-557-code-326.xml` |
@@ -220,17 +214,10 @@ are missing after load + save, although the written document may still be valid.
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/PayeeTradeParty/GlobalID` | `04.05a-INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/PayeeTradeParty/GlobalID/@schemeID` | `04.05a-INVOICE_uncefact.xml` |
 | 1 | 1 | `UBL:/AccountingSupplierParty/Party/PartyIdentification/ID` | `03.01a-INVOICE_ubl.xml` |
-| 1 | 1 | `UBL:/InvoicePeriod/DescriptionCode` | `01.02_comprehensive_test_ubl.xml` |
-| 1 | 1 | `UBL:/Delivery/DeliveryLocation/ID/@schemeID` | `01.02_comprehensive_test_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/Item/CommodityClassification/ItemClassificationCode` | `02.01a-cvd_INVOICE_ubl.xml` |
 | 1 | 1 | `UBL:/InvoiceLine/Item/CommodityClassification/ItemClassificationCode/@listID` | `02.01a-cvd_INVOICE_ubl.xml` |
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode` | `02.01a-cvd_INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode/@listID` | `02.01a-cvd_INVOICE_uncefact.xml` |
-| 1 | 1 | `/CreditNote/Delivery/DeliveryLocation/ID/@schemeID` | `maxRechnung_creditnote.xml` |
-| 1 | 1 | `/CreditNote/PaymentMeans/PaymentMeansCode/@name` | `maxRechnung_creditnote.xml` |
-| 1 | 1 | `/CreditNote/CreditNoteLine/AccountingCost` | `maxRechnung_creditnote.xml` |
-| 1 | 1 | `/CreditNote/CreditNoteLine/Item/StandardItemIdentification/ID` | `maxRechnung_creditnote.xml` |
-| 1 | 1 | `/CreditNote/CreditNoteLine/Item/StandardItemIdentification/ID/@schemeID` | `maxRechnung_creditnote.xml` |
 | 1 | 1 | `/CrossIndustryInvoice/@schemaLocation` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/IBANID` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/AccountName` | `non_rsm_zugferd-invoice.xml` |

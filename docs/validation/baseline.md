@@ -44,7 +44,7 @@ Current state (after the fixes below, `baseline-results.csv`): ZUGFeRD 2.4 XML 5
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -102,16 +102,16 @@ each case needs a look.
 |---|---:|---:|---:|
 | ZUGFeRD 2.4 | 55 | 9 | 31 |
 | ZUGFeRD 2.3.3 | 39 | 7 | 15 |
-| KoSIT XRechnung test suite | 86 | 22 | 79 |
-| `demodata/` | 29 | 17 | 457 |
+| KoSIT XRechnung test suite | 86 | 10 | 37 |
+| `demodata/` | 29 | 16 | 452 |
 
-Findings (20 and 21 fixed, others open):
+Findings (20, 21 and 22 fixed, others open):
 
 | # | Lost data | Files | Area |
 |---|---|---:|---|
 | 20 | Gross price (`GrossPriceProductTradePrice/ChargeAmount`, `BasisQuantity`). Fixed: EN16931 writes BT-148 whenever it is set, XRechnung when it is consistent with the net price (PEPPOL-EN16931-R046) | 36 | CII writer |
 | 21 | Seller tax registration (`SellerTradeParty/SpecifiedTaxRegistration`) in MINIMUM/BASIC samples. Fixed: the seller's fiscal number (BT-32, `FC`) is written in all profiles, as Factur-X allows | 9 | CII writer |
-| 22 | UBL: ~~order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), tender or lot reference (BT-17), external attachment URI (BT-124), preceding invoice references (BG-3)~~ (fixed; a second non-GLN seller identifier is a model limit), VAT point date (BT-7), payment means text (BT-82), line accounting cost (BT-133), item standard identifier (BT-157), country of origin (BT-159) | 2–15 each | UBL reader/writer |
+| 22 | UBL: order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), tender or lot reference (BT-17), external attachment URI (BT-124), preceding invoice references (BG-3), VAT point date and its code (BT-7, BT-8), payment means text (BT-82, at most once per UBL-SR-46), line accounting reference (BT-133; the reader no longer moves it to BT-19), item standard identifier (BT-157), country of origin (BT-159), delivery location identifier scheme (BT-71-1). Fixed. Left: a second non-GLN seller identifier (model limit), third-party payments (18), CVD (19), `04.03a` repeats sub-line ID `3.9.40.` and the reader keeps only the first | 2–15 each | UBL reader/writer |
 | 23 | CII EXTENDED: ship-to URI, tax currency exchange, line-level referenced documents (additional, quotation), serial number (BT-X-307) | 1–6 each | CII reader/writer |
 | 24 | ZUGFeRD 1.0: package quantity, product characteristics | 2 | 1.0 reader/writer |
 | 25 | UBL credit notes with an invoice type code (e.g. 326 in the BR-DE-17 tests) are written as `Invoice`, so every `/CreditNote/...` path counts as lost although the content is kept | 2 (demodata) | UBL writer |
