@@ -61,8 +61,6 @@ are missing after load + save, although the written document may still be valid.
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode` | `02.01a-cvd_INVOICE_uncefact.xml` |
 | 1 | 1 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedTradeProduct/DesignatedProductClassification/ClassCode/@listID` | `02.01a-cvd_INVOICE_uncefact.xml` |
 | 1 | 1 | `/CrossIndustryInvoice/@schemaLocation` | `non_rsm_zugferd-invoice.xml` |
-| 1 | 1 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID` | `non_rsm_zugferd-invoice.xml` |
-| 1 | 1 | `CII:/ApplicableHeaderTradeDelivery/ShipToTradeParty/URIUniversalCommunication/URIID/@schemeID` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/IBANID` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/AccountName` | `non_rsm_zugferd-invoice.xml` |
 | 1 | 1 | `CII:/ApplicableHeaderTradeSettlement/TaxCurrencyCode` | `xRechnung CII.xml` |

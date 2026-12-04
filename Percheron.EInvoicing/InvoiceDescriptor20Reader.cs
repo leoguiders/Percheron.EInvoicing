@@ -91,6 +91,7 @@ namespace Percheron.EInvoicing
             retval.ReferenceOrderNo = XmlUtils.NodeAsString(doc, "//ram:ApplicableHeaderTradeAgreement/ram:BuyerReference", nsmgr);
 
             retval.Seller = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty", nsmgr);
+            retval.SellerElectronicAddress = _nodeAsElectronicAddress(doc.DocumentElement, "//ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty", nsmgr); // BT-34
             foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedTaxRegistration", nsmgr))
             {
                 string id = XmlUtils.NodeAsString(node, ".//ram:ID", nsmgr);
@@ -112,6 +113,7 @@ namespace Percheron.EInvoicing
             }
 
             retval.Buyer = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty", nsmgr);
+            retval.BuyerElectronicAddress = _nodeAsElectronicAddress(doc.DocumentElement, "//ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty", nsmgr); // BT-49
             foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedTaxRegistration", nsmgr))
             {
                 string id = XmlUtils.NodeAsString(node, ".//ram:ID", nsmgr);
@@ -157,6 +159,7 @@ namespace Percheron.EInvoicing
             }
 
             retval.ShipTo = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty", nsmgr);
+            retval.ShipToElectronicAddress = _nodeAsElectronicAddress(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty", nsmgr);
             retval.ShipFrom = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ShipFromTradeParty", nsmgr);
             retval.ActualDeliveryDate = XmlUtils.NodeAsDateTime(doc.DocumentElement, "//ram:ApplicableHeaderTradeDelivery/ram:ActualDeliverySupplyChainEvent/ram:OccurrenceDateTime/udt:DateTimeString", nsmgr);
 
@@ -639,6 +642,20 @@ namespace Percheron.EInvoicing
 
             return item;
         } // !_parseTradeLineItem()
+
+
+        private static ElectronicAddress _nodeAsElectronicAddress(XmlNode baseNode, string partyXPath, XmlNamespaceManager nsmgr)
+        {
+            string address = XmlUtils.NodeAsString(baseNode, partyXPath + "/ram:URIUniversalCommunication/ram:URIID", nsmgr);
+            ElectronicAddressSchemeIdentifiers? scheme = EnumExtensions.StringToNullableEnum<ElectronicAddressSchemeIdentifiers>(
+                XmlUtils.NodeAsString(baseNode, partyXPath + "/ram:URIUniversalCommunication/ram:URIID/@schemeID", nsmgr));
+            if (string.IsNullOrWhiteSpace(address) || !scheme.HasValue)
+            {
+                return null;
+            }
+
+            return new ElectronicAddress() { Address = address, ElectronicAddressSchemeID = scheme.Value };
+        } // !_nodeAsElectronicAddress()
 
 
         private static Party _nodeAsParty(XmlNode baseNode, string xpath, XmlNamespaceManager nsmgr = null)
