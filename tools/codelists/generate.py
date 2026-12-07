@@ -15,7 +15,8 @@ Rules:
   - new member names: the code (default) or the PascalCase official name (naming = pascalName),
     memberNames overrides single codes; a name clash is an error
   - obsoleteMissing = false for subsets of larger lists: members outside the subset stay without [Obsolete]
-  - extraMembers: members that are deliberately not part of the list (e.g. Unknown = 0)
+  - extraMembers: members that are deliberately not part of the list (e.g. Unknown = 0); they must exist in
+    PublicAPI*.txt, extraMemberDocs gives their documentation
   - sources of kind xsd (UN/CEFACT code list schemas) only carry codes; names come from the existing docs
     or, for new codes, from names in codelists.json
   - sources of kind genericode-zip: a zip of OASIS genericode files (the EN 16931 code lists as published by the
@@ -326,7 +327,8 @@ def generate(repo, cfg, spec, check):
             for remark in entry["remarks"]:
                 out.append("        /// " + xml_escape(remark))
         elif member in extra_members:
-            for line in existing_docs.get(member) or ["Not part of the code list."]:
+            docs = [xml_escape(line) for line in spec.get("extraMemberDocs", {}).get(member, [])]
+            for line in docs or existing_docs.get(member) or ["Not part of the code list."]:
                 out.append("        /// " + line)
         elif obsolete_missing:
             out.append("        /// No longer part of the code list.")

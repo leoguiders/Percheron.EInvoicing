@@ -18,6 +18,9 @@ Compatibility rules:
 - New member names: the code itself (default, e.g. `CNH`, `VATEX_EU_135_1`) or, for enums with descriptive
   names, the PascalCase official name (`"naming": "pascalName"`, e.g. `CustomsInvoice`). `memberNames` sets a
   name for single codes; a clash with an existing name stops the generator.
+- Members deliberately outside the official list (`extraMembers`, e.g. `LineStatusCodes.Unknown`,
+  `DesignatedProductClassificationClassCodes.CVD` from XRechnung): add the member to `PublicAPI.Unshipped.txt` and its
+  documentation as `extraMemberDocs`.
 - Subsets of larger lists (`"obsoleteMissing": false`, e.g. `InvoiceType`, `AllowanceReasonCodes`): members
   outside the EN 16931 subset are kept without `[Obsolete]`, they may be valid in EXTENDED.
 

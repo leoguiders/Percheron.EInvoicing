@@ -44,7 +44,7 @@ Current state (after the fixes below, `baseline-results.csv`): ZUGFeRD 2.4 XML 5
 
 Ordered by number of affected samples. Each line is a candidate issue/PR.
 
-Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8 (extension; CVD is only recognised, see 19), 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 26, 27.
+Fixed so far: 1, 2, 3, 4 (ZUGFeRD 2.3+), 5, 6, 7 (empty `unitCode` only, see 7a), 7a, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27.
 
 | # | Finding | Rule | Affected | Area |
 |---|---|---|---:|---|
@@ -71,7 +71,7 @@ schematron rules only on schema-valid documents):
 | 7a | Unit codes missing from `QuantityCodes` are lost on read, e.g. `MTS` or the Rec 21 codes without `X` prefix in ZUGFeRD 2.0 (`CT`, `BO`, `BC`); the 2.0 reader does not read `PackageQuantity/@unitCode` at all. Until finding 7 these were hidden behind `unitCode=""`. Fixed: `QuantityCodes` is generated from the full Rec 20/21 list (`tools/codelists`), the 2.0 reader reads the package and charge-free unit codes, unknown numeric codes are no longer parsed as enum numbers | – | 3 | code lists, 2.0 reader |
 | 18 | XRechnung extension: third-party payments (BG-DEX-09, UBL `cac:PrepaidPayment`) are not modelled and get lost, so the totals no longer add up (BR-CO-16, BR-DEX-09). Fixed: `InvoiceDescriptor.ThirdPartyPayments`/`AddThirdPartyPayment()`, written to UBL invoices (CreditNote has no `PrepaidPayment`, XRechnung defines no CII binding). `05.01a` now validates; BR-CO-16 remains a warning there, as the extension intends | BR-DEX-09 | 1 | model, UBL reader/writer |
 | 27 | ZUGFeRD 1.0 roundtrips and generated invoices were invalid: `PaymentReference` written after `InvoiceCurrencyCode`, `currencyID` on `CalculationPercent` (XSD); `AssociatedDocumentLineDocument` dropped when empty and comment lines without `SpecifiedSupplyChainTradeSettlement` (1.0 Schematron). Not visible before because the generate set had no 1.0. Fixed: all five 1.0 samples and the generated BASIC/COMFORT/EXTENDED invoices are valid | XSD, 1.0 Schematron | 5 | 1.0 writer |
-| 19 | XRechnung CVD (Clean Vehicles Directive): vehicle data is not modelled; CVD invoices are read and written as standard XRechnung | BR-DE-CVD-* | – | model |
+| 19 | XRechnung CVD (Clean Vehicles Directive): CVD invoices were written as standard XRechnung and lost the vehicle category, so the CVD rules were silently no longer applied. CVD needs no new model: it uses BT-12, BT-17, BT-158 with scheme `CVD` and the item attribute `cva`. Fixed: the CVD identifier is kept, `DesignatedProductClassificationClassCodes.CVD` added; both CVD test invoices validate in the CVD scenario (BR-CL-13 warning as in the originals) | BR-DE-CVD-* | 2 | identifier, code list |
 
 Generated invoices (`InvoiceProvider`) additionally show:
 
@@ -103,7 +103,7 @@ each case needs a look. UBL credit note element names count as the corresponding
 |---|---:|---:|---:|
 | ZUGFeRD 2.4 | 55 | 4 | 4 |
 | ZUGFeRD 2.3.3 | 39 | 5 | 6 |
-| KoSIT XRechnung test suite | 86 | 9 | 29 |
+| KoSIT XRechnung test suite | 86 | 8 | 25 |
 | `demodata/` | 29 | 16 | 70 |
 
 Findings (20 to 24 and 26 fixed, 25 not a library issue, others open):
@@ -112,7 +112,7 @@ Findings (20 to 24 and 26 fixed, 25 not a library issue, others open):
 |---|---|---:|---|
 | 20 | Gross price (`GrossPriceProductTradePrice/ChargeAmount`, `BasisQuantity`). Fixed: EN16931 writes BT-148 whenever it is set, XRechnung when it is consistent with the net price (PEPPOL-EN16931-R046) | 36 | CII writer |
 | 21 | Seller tax registration (`SellerTradeParty/SpecifiedTaxRegistration`) in MINIMUM/BASIC samples. Fixed: the seller's fiscal number (BT-32, `FC`) is written in all profiles, as Factur-X allows | 9 | CII writer |
-| 22 | UBL: order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), tender or lot reference (BT-17), external attachment URI (BT-124), preceding invoice references (BG-3), VAT point date and its code (BT-7, BT-8), payment means text (BT-82, at most once per UBL-SR-46), line accounting reference (BT-133; the reader no longer moves it to BT-19), item standard identifier (BT-157), country of origin (BT-159), delivery location identifier scheme (BT-71-1). Fixed. Left: a second non-GLN seller identifier (model limit), CVD (19), `04.03a` repeats sub-line ID `3.9.40.` and the reader keeps only the first | 2–15 each | UBL reader/writer |
+| 22 | UBL: order line reference (BT-132), payee name and identifier (BG-10), seller identifier (BT-29), tender or lot reference (BT-17), external attachment URI (BT-124), preceding invoice references (BG-3), VAT point date and its code (BT-7, BT-8), payment means text (BT-82, at most once per UBL-SR-46), line accounting reference (BT-133; the reader no longer moves it to BT-19), item standard identifier (BT-157), country of origin (BT-159), delivery location identifier scheme (BT-71-1). Fixed. Left: a second non-GLN seller identifier (model limit), `04.03a` repeats sub-line ID `3.9.40.` and the reader keeps only the first | 2–15 each | UBL reader/writer |
 | 23 | CII EXTENDED: ship-to electronic address, tax currency exchange, line-level additional documents (BG-X-3), line quotation reference, product instances with serial number (BT-X-307). Fixed (new API, see CHANGELOG). Line documents with type code 130 go to BT-128 unless they carry data BT-128 cannot hold in EXTENDED (line ID, name, URI, date, attachment); `ReferenceTypeCode` is now written after `Name`/`AttachmentBinaryObject` as the schema requires. Left: ZUGFeRD 2.0 (26) | 1–6 each | CII reader/writer |
 | 24 | ZUGFeRD 1.0 EXTENDED: package quantity, product characteristics (with type code, new `ApplicableProductCharacteristic.TypeCode`), included products, allowance percentage and basis amount, payment discount period, header references, ship-to contact; service charge amounts lacked the currency. Fixed. Header reference type is UNCL 1153 in `TypeCode` (= `ReferenceTypeCode` in the model), package units are written as UNCL 7065 codes (`CT`, not `XCT`). Left: allowance basis quantity (not modelled); `ZUGFeRD_1p0_COMFORT_Rabatte` uses the allowance basis amount, which 1.0 allows in EXTENDED only | 2 | 1.0 reader/writer |
 | 25 | UBL credit notes with an invoice type code (326, 384 in the BR-DE-17 mutation tests) were counted as entirely lost because they are written as `Invoice`. Not a library issue: UBL allows only credit note codes in `CreditNote` (BR-CL-01), and both originals are invalid. The loss check now compares the UBL credit note element names (`CreditNote`, `CreditNoteLine`, `CreditedQuantity`, ...) as the invoice names; the remaining path is an empty `PartyTaxScheme` in the mutated originals | 2 (demodata) | loss check |

@@ -150,16 +150,16 @@ namespace Percheron.EInvoicing
         private static readonly HashSet<string> _XRechnungVariantIdentifiers = new HashSet<string>
         {
             "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
-            XRechnungExtensionSpecificationIdentifier
-            // XRechnungCvdSpecificationIdentifier is recognised when reading, but not kept: the CVD rules
-            // (BR-DE-CVD-*) need vehicle data that the model does not cover yet, so CVD invoices are written
-            // as standard XRechnung.
+            XRechnungExtensionSpecificationIdentifier,
+            // CVD uses existing elements: contract (BT-12) and tender reference (BT-17), the vehicle category as item
+            // classification with scheme CVD (BT-158) and the item attribute "cva" (BT-160/161)
+            XRechnungCvdSpecificationIdentifier
         };
 
 
         /// <summary>
         /// Specification identifier (BT-24) to write: the one read into <see cref="InvoiceDescriptor.SpecificationIdentifier"/>
-        /// if it is a known variant of the profile being written (XRechnung 3.0 standard, extension), otherwise the
+        /// if it is a known variant of the profile being written (XRechnung 3.0 standard, extension, CVD), otherwise the
         /// default identifier of the profile.
         /// </summary>
         internal static string GetSpecificationIdentifier(this InvoiceDescriptor descriptor, ZUGFeRDVersion version)
