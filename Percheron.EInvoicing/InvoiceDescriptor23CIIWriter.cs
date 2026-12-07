@@ -270,6 +270,9 @@ namespace Percheron.EInvoicing
                     _Writer.WriteEndElement(); // !ram:OriginTradeCountry
                 }
 
+                // ManufacturerTradeParty (EXTENDED, ZUGFeRD 2.5), between OriginTradeCountry and IncludedReferencedProduct
+                _writeOptionalParty(_Writer, PartyTypes.ManufacturerTradeParty, tradeLineItem.Manufacturer, Profile.Extended);
+
                 if ((descriptor.Profile == Profile.Extended) && (tradeLineItem.IncludedReferencedProducts?.Any() == true)) // BG-X-1
                 {
                     foreach (var includedItem in tradeLineItem.IncludedReferencedProducts)
@@ -1067,11 +1070,18 @@ namespace Percheron.EInvoicing
                         _Writer.WriteOptionalElementString("ram", "Information", this._Descriptor.PaymentMeans.Information, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
                     }
 
+                    // DebtorFinancialAccountType: IBANID (BT-91), AccountName only in EXTENDED (ZUGFeRD 2.5); no ProprietaryID in any profile
                     _Writer.WriteStartElement("ram", "PayerPartyDebtorFinancialAccount", ALL_PROFILES ^ Profile.Minimum);
-                    _Writer.WriteOptionalElementString("ram", "IBANID", account.IBAN); // BT-84 as IBAN, otherwise ProprietaryID
-                    _Writer.WriteOptionalElementString("ram", "AccountName", account.Name, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
-                    _Writer.WriteOptionalElementString("ram", "ProprietaryID", account.ID);
+                    _Writer.WriteOptionalElementString("ram", "IBANID", account.IBAN);
+                    _Writer.WriteOptionalElementString("ram", "AccountName", account.Name, Profile.Extended);
                     _Writer.WriteEndElement(); // !PayerPartyDebtorFinancialAccount
+
+                    if (!String.IsNullOrWhiteSpace(account.BIC))
+                    {
+                        _Writer.WriteStartElement("ram", "PayerSpecifiedDebtorFinancialInstitution", Profile.Extended); // ZUGFeRD 2.5
+                        _Writer.WriteElementString("ram", "BICID", account.BIC);
+                        _Writer.WriteEndElement(); // !PayerSpecifiedDebtorFinancialInstitution
+                    }
 
                     _Writer.WriteEndElement(); // !SpecifiedTradeSettlementPaymentMeans
                 }
@@ -1334,6 +1344,15 @@ namespace Percheron.EInvoicing
             _writeOptionalAmount(_Writer, "ram", "DuePayableAmount", this._Descriptor.DuePayableAmount);                                // Fälliger Zahlungsbetrag
             _Writer.WriteEndElement(); // !ram:SpecifiedTradeSettlementMonetarySummation
             #endregion
+
+            // SpecifiedFinancialAdjustment (EXTENDED, ZUGFeRD 2.5): reason and amount, the amount without currency
+            foreach (FinancialAdjustment adjustment in this._Descriptor.FinancialAdjustments ?? new List<FinancialAdjustment>())
+            {
+                _Writer.WriteStartElement("ram", "SpecifiedFinancialAdjustment", Profile.Extended);
+                _Writer.WriteElementString("ram", "Reason", adjustment.Reason ?? string.Empty);
+                _Writer.WriteElementString("ram", "ActualAmount", _formatDecimal(adjustment.ActualAmount));
+                _Writer.WriteEndElement(); // !ram:SpecifiedFinancialAdjustment
+            }
 
             #region InvoiceReferencedDocument
             foreach (InvoiceReferencedDocument invoiceReferencedDocument in this._Descriptor.GetInvoiceReferencedDocuments())
@@ -1959,6 +1978,7 @@ namespace Percheron.EInvoicing
                 case PartyTypes.SalesAgentTradeParty:
                 case PartyTypes.ShipFromTradeParty:
                 case PartyTypes.UltimateShipToTradeParty:
+                case PartyTypes.ManufacturerTradeParty:
                     if (this._Descriptor.Profile != Profile.Extended) { return; }
                     break;
                 default:
@@ -2042,6 +2062,9 @@ namespace Percheron.EInvoicing
                     break;
                 case PartyTypes.InvoicerTradeParty:
                     writer.WriteStartElement("ram", "InvoicerTradeParty", profile);
+                    break;
+                case PartyTypes.ManufacturerTradeParty:
+                    writer.WriteStartElement("ram", "ManufacturerTradeParty", profile);
                     break;
                 default:
                     return;

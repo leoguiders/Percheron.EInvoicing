@@ -27,6 +27,9 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   the invoice line's own ID. Package units are written as UNCL 7065 codes (`CT`, not `XCT`).
 - ZUGFeRD 1.0 reader: allowance basis amount and percentage stay `null` when absent (were `0`), a line allowance
   without basis amount takes the currency of its actual amount (was the enum default `AED`).
+- CII: the payer account (`PayerPartyDebtorFinancialAccount`) no longer gets `ProprietaryID` (not in any schema) and
+  gets `AccountName` only in EXTENDED (new in ZUGFeRD 2.5); both made COMFORT/BASIC invoices with a named or
+  ID-carrying debtor account schema-invalid.
 - CII (ZUGFeRD 2.x, not EXTENDED): for credit transfers (payment means 30, 58) a creditor account with both IBAN
   and `BankAccount.ID` is written with the IBAN only (CII-SR-470, ZUGFeRD 2.5); the ID was written as well.
 
@@ -60,4 +63,7 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   `TradeLineItem.QuotationReferencedDocument`/`SetQuotationReferencedDocument()`,
   `TradeLineItem.IndividualTradeProductInstances`/`AddIndividualTradeProductInstance()` (`TradeProductInstance`, BT-X-307)
 - `ApplicableProductCharacteristic.TypeCode` (written and read by ZUGFeRD 1.0 EXTENDED)
+- ZUGFeRD 2.5 EXTENDED: `InvoiceDescriptor.FinancialAdjustments`/`AddFinancialAdjustment()` (`FinancialAdjustment`,
+  counts into the amount due, BR-FXEXT-CO-16), `TradeLineItem.Manufacturer` (`ManufacturerTradeParty`); the payer's
+  `BankAccount.BIC` and `Name` are now written and read in EXTENDED
 - `InvoiceDescriptor.ThirdPartyPayments`/`AddThirdPartyPayment()` (`ThirdPartyPayment`, XRechnung extension BG-DEX-09, UBL invoices only)

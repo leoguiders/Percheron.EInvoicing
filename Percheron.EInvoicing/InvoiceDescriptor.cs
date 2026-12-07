@@ -74,6 +74,11 @@ namespace Percheron.EInvoicing
         public List<ThirdPartyPayment> ThirdPartyPayments { get; internal set; } = new List<ThirdPartyPayment>();
 
         /// <summary>
+        /// Financial adjustments on document level (EXTENDED, ZUGFeRD 2.5 / Factur-X 1.09)
+        /// </summary>
+        public List<FinancialAdjustment> FinancialAdjustments { get; internal set; } = new List<FinancialAdjustment>();
+
+        /// <summary>
         /// Detailed information about the corresponding despatch advice
         /// </summary>
         public DespatchAdviceReferencedDocument DespatchAdviceReferencedDocument { get; internal set; } = null;
@@ -1030,6 +1035,18 @@ namespace Percheron.EInvoicing
         {
             this.ThirdPartyPayments.Add(new ThirdPartyPayment() { TypeCode = typeCode, Amount = amount, Description = description });
         } // !AddThirdPartyPayment()
+
+
+        /// <summary>
+        /// Adds a financial adjustment on document level (EXTENDED, ZUGFeRD 2.5 / Factur-X 1.09).
+        /// The amount due (DuePayableAmount) has to include it (BR-FXEXT-CO-16).
+        /// </summary>
+        /// <param name="reason">Reason of the adjustment</param>
+        /// <param name="actualAmount">Amount of the adjustment</param>
+        public void AddFinancialAdjustment(string reason, decimal actualAmount)
+        {
+            this.FinancialAdjustments.Add(new FinancialAdjustment() { Reason = reason, ActualAmount = actualAmount });
+        } // !AddFinancialAdjustment()
 
 
         /// <summary>

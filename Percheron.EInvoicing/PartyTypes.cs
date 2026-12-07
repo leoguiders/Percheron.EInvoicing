@@ -39,7 +39,8 @@ namespace Percheron.EInvoicing
         BuyerAgentTradeParty,
         InvoicerTradeParty,
         PayerTradeParty,
-        SellerTaxRepresentativeTradeParty
+        SellerTaxRepresentativeTradeParty,
+        ManufacturerTradeParty
     }
 
     internal static class PartyTypeExtensions
