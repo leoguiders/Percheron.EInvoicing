@@ -45,8 +45,8 @@ the ZF 2.5 rules. None of the samples uses the new EXTENDED elements.
 
 ## Work items
 
-1. Code lists v17b (`CurrencyCodes.XCG`, `ANG`/`BGN` obsolete, ICD/EAS). The workbook may not be committed; check
-   whether the European Commission publishes it under a reusable licence and pin that copy instead.
+1. Code lists v17b (`CurrencyCodes.XCG`, `ANG`/`BGN` obsolete, ICD/EAS). Done: the generator reads the genericode
+   files of the European Commission (CC BY 4.0), committed in `documentation/en16931-codelists`.
 2. EXTENDED model: financial adjustments, manufacturer party, payer bank BIC and account name (reader + writer +
    profile gate + test).
 3. Optional line amounts and taxes for GROUP/INFORMATION lines (reader/writer, BR-FXEXT-*).

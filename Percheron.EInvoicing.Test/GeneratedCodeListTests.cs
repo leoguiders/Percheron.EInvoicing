@@ -109,6 +109,25 @@ namespace Percheron.EInvoicing.Test
 
 
         [TestMethod]
+        public void CodeListV17bCodesSurviveTheRoundtrip()
+        {
+            // EN 16931 code lists v17b (ZUGFeRD 2.5.2): XCG new, ANG/BGN dropped, new ICD and EAS codes
+            InvoiceDescriptor desc = new InvoiceProvider().CreateInvoice();
+            desc.Currency = CurrencyCodes.XCG;
+            desc.SetSellerElectronicAddress("SK2020123456", ElectronicAddressSchemeIdentifiers.TaxIdentificationNumberDiSlovakia);
+            desc.Seller.GlobalID = new GlobalID(GlobalIDSchemeIdentifiers.Icd0247, "4711");
+
+            InvoiceDescriptor loaded = _roundtrip(desc, ZUGFeRDVersion.Version23, Profile.Extended);
+            Assert.AreEqual(CurrencyCodes.XCG, loaded.Currency);
+            Assert.AreEqual(ElectronicAddressSchemeIdentifiers.TaxIdentificationNumberDiSlovakia, loaded.SellerElectronicAddress.ElectronicAddressSchemeID);
+            Assert.AreEqual(GlobalIDSchemeIdentifiers.Icd0247, loaded.Seller.GlobalID.SchemeID);
+
+            Assert.IsTrue(typeof(CurrencyCodes).GetField("ANG").GetCustomAttributes(typeof(System.ObsoleteAttribute), false).Any());
+            Assert.IsTrue(typeof(CurrencyCodes).GetField("BGN").GetCustomAttributes(typeof(System.ObsoleteAttribute), false).Any());
+        } // !CodeListV17bCodesSurviveTheRoundtrip()
+
+
+        [TestMethod]
         public void ExistingMembersKeepTheirValues()
         {
             // values are part of the public API (PublicAPI.Shipped.txt), the generator must never change them

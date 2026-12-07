@@ -29,6 +29,15 @@ The ZUGFeRD 2.5.2 / Factur-X 1.09.2 schemas and Schematron/XSLT files in
 Apache License, Version 2.0. The rest of that info package (specification,
 samples, code list workbooks, logos) is not included.
 
+The EN 16931 code lists in "documentation/en16931-codelists"
+(digital-genericodes-2026-05-15.zip, code list values v17b) are published by the
+European Commission, Digital Building Blocks, at
+https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931
+and reused under the Commission's reuse policy (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). The file is included unchanged;
+the code list enums of this library are generated from it. The codes themselves
+partly originate from ISO, UN/ECE and other code list owners.
+
 This product implements the ZUGFeRD/Factur-X specification, which is based on
 the European standard EN 16931 (EN 16931-1 and CEN/TS 16931-2). It is based on
 these publications with the permission of CEN and DIN as copyright holders.

@@ -18,6 +18,9 @@ Rules:
   - extraMembers: members that are deliberately not part of the list (e.g. Unknown = 0)
   - sources of kind xsd (UN/CEFACT code list schemas) only carry codes; names come from the existing docs
     or, for new codes, from names in codelists.json
+  - sources of kind genericode-zip: a zip of OASIS genericode files (the EN 16931 code lists as published by the
+    European Commission); "member" names the file, columns are addressed by their Id (Code, Name, Remark);
+    remarkLabels gives a remark column its documentation label, groupRules derive a group from the code
   - output is deterministic; --check fails if regenerating would change a file
 
 Only the Python standard library is used (the xlsx is read with zipfile/ElementTree).
@@ -200,6 +203,18 @@ def extract_block(rows, title, sheet):
     raise SystemExit("block '%s' not found in sheet '%s'" % (title, sheet))
 
 
+def read_genericode(path, member):
+    """Returns the rows of a genericode file inside a zip as a header row and value rows (None for absent values)."""
+    with zipfile.ZipFile(path) as z:
+        root = ET.fromstring(z.read(member))
+    columns = [c.get("Id") for c in root.iter("Column")]
+    rows = [columns]
+    for row in root.iter("Row"):
+        values = {v.get("ColumnRef"): v.findtext("SimpleValue") for v in row.findall("Value")}
+        rows.append([values.get(c) for c in columns])
+    return rows
+
+
 def generate(repo, cfg, spec, check):
     src = cfg["sources"][spec["source"]]
     src_path = os.path.join(repo, src["path"])
@@ -213,6 +228,8 @@ def generate(repo, cfg, spec, check):
         for code in re.findall(r'<xsd:enumeration value="([^"]+)"', open(src_path, encoding="utf-8").read()):
             entries[code] = {"name": spec.get("names", {}).get(code, ""), "group": "", "remarks": []}
         rows = []
+    elif src.get("kind") == "genericode-zip":
+        rows = read_genericode(src_path, spec["member"])
     else:
         rows = read_sheet(src_path, spec["sheet"])
         if spec.get("block"):
@@ -225,11 +242,16 @@ def generate(repo, cfg, spec, check):
             continue
         name = r[col[spec["nameColumn"]]] if col[spec["nameColumn"]] < len(r) else None
         group = r[col[spec["groupColumn"]]] if spec.get("groupColumn") and col[spec["groupColumn"]] < len(r) else None
+        for pattern, rule_group in spec.get("groupRules", []):
+            if re.fullmatch(pattern, code):
+                group = rule_group
+                break
         remarks = []
         for column in spec.get("remarkColumns", []):
             value = r[col[column]] if col[column] < len(r) else None
             if value and value.strip():
-                remarks.append("%s: %s" % (column, " ".join(value.split())))
+                label = spec.get("remarkLabels", {}).get(column, column)
+                remarks.append("%s: %s" % (label, " ".join(value.split())))
         if code in entries:
             raise SystemExit("%s: duplicate code %s" % (spec["name"], code))
         entries[code] = {"name": " ".join((name or "").split()), "group": (group or "").strip(), "remarks": remarks}
