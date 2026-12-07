@@ -54,3 +54,4 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   `TradeLineItem.QuotationReferencedDocument`/`SetQuotationReferencedDocument()`,
   `TradeLineItem.IndividualTradeProductInstances`/`AddIndividualTradeProductInstance()` (`TradeProductInstance`, BT-X-307)
 - `ApplicableProductCharacteristic.TypeCode` (written and read by ZUGFeRD 1.0 EXTENDED)
+- `InvoiceDescriptor.ThirdPartyPayments`/`AddThirdPartyPayment()` (`ThirdPartyPayment`, XRechnung extension BG-DEX-09, UBL invoices only)

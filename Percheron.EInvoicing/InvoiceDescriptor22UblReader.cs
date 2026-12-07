@@ -465,6 +465,13 @@ namespace Percheron.EInvoicing
             retval.GrandTotalAmount = XmlUtils.NodeAsDecimal(doc.DocumentElement, "//cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount", nsmgr);
             retval.RoundingAmount = XmlUtils.NodeAsDecimal(doc.DocumentElement, "//cac:LegalMonetaryTotal/cbc:PayableRoundingAmount", nsmgr);
             retval.TotalPrepaidAmount = XmlUtils.NodeAsDecimal(doc.DocumentElement, "//cac:LegalMonetaryTotal/cbc:PrepaidAmount", nsmgr);
+
+            foreach (XmlNode node in doc.SelectNodes("/*/cac:PrepaidPayment", nsmgr)) // BG-DEX-09
+            {
+                retval.AddThirdPartyPayment(XmlUtils.NodeAsString(node, "cbc:ID", nsmgr),
+                                            XmlUtils.NodeAsDecimal(node, "cbc:PaidAmount", nsmgr, 0).Value,
+                                            XmlUtils.NodeAsString(node, "cbc:InstructionID", nsmgr));
+            }
             retval.DuePayableAmount = XmlUtils.NodeAsDecimal(doc.DocumentElement, "//cac:LegalMonetaryTotal/cbc:PayableAmount", nsmgr);
 
             foreach (XmlNode node in doc.SelectNodes("/*/cbc:AccountingCost", nsmgr)) // nur Kopf (BT-19), BT-133 gehört zur Position

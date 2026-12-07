@@ -343,7 +343,7 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extens
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.03a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,11
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.04a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/04.05a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,8
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/05.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,invalid,BR-CO-16 BR-DEX-09,8
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/extension/05.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,BR-CO-16,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.01a-INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/business-cases/standard/01.02a-INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,0

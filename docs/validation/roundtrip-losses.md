@@ -12,10 +12,6 @@ are missing after load + save, although the written document may still be valid.
 | 3 | 3 | `CII:/ApplicableHeaderTradeAgreement/AdditionalReferencedDocument/AttachmentBinaryObject/@filename` | `xrechnung with trade line settlement data.xml` |
 | 3 | 2 | `CII:/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeSettlement/ApplicableTradeTax/ExemptionReason` | `non_rsm_zugferd-invoice.xml` |
 | 2 | 2 | `CII:/ApplicableHeaderTradeAgreement/SellerTradeParty/GlobalID` | `xRechnung CII.xml` |
-| 2 | 1 | `UBL:/PrepaidPayment/ID` | `05.01a-INVOICE_ubl.xml` |
-| 2 | 1 | `UBL:/PrepaidPayment/PaidAmount` | `05.01a-INVOICE_ubl.xml` |
-| 2 | 1 | `UBL:/PrepaidPayment/PaidAmount/@currencyID` | `05.01a-INVOICE_ubl.xml` |
-| 2 | 1 | `UBL:/PrepaidPayment/InstructionID` | `05.01a-INVOICE_ubl.xml` |
 | 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeAgreement/GrossPriceProductTradePrice/AppliedTradeAllowanceCharge/BasisQuantity` | `ZUGFeRD-invoice-1.0.xml` |
 | 2 | 2 | `/CrossIndustryDocument/SpecifiedSupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedSupplyChainTradeAgreement/GrossPriceProductTradePrice/AppliedTradeAllowanceCharge/BasisQuantity/@unitCode` | `ZUGFeRD-invoice-1.0.xml` |
 | 2 | 2 | `UBL:/@schemaLocation` | `01.01a-INVOICE_ubl.xml` |
