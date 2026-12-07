@@ -1036,10 +1036,15 @@ namespace Percheron.EInvoicing
                         }
                     }
 
+                    // CII-SR-470 (ZUGFeRD 2.5, not in EXTENDED): credit transfers (30, 58) carry either the IBAN or the proprietary ID
+                    bool creditTransfer = (this._Descriptor.PaymentMeans?.TypeCode == PaymentMeansTypeCodes.CreditTransferNonSEPA)
+                                          || (this._Descriptor.PaymentMeans?.TypeCode == PaymentMeansTypeCodes.SEPACreditTransfer);
+                    string proprietaryId = (creditTransfer && (descriptor.Profile != Profile.Extended) && !String.IsNullOrWhiteSpace(account.IBAN)) ? null : account.ID;
+
                     _Writer.WriteStartElement("ram", "PayeePartyCreditorFinancialAccount", ALL_PROFILES ^ Profile.Minimum);
                     _Writer.WriteOptionalElementString("ram", "IBANID", account.IBAN); // BT-84 as IBAN, otherwise ProprietaryID
                     _Writer.WriteOptionalElementString("ram", "AccountName", account.Name, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
-                    _Writer.WriteOptionalElementString("ram", "ProprietaryID", account.ID);
+                    _Writer.WriteOptionalElementString("ram", "ProprietaryID", proprietaryId);
                     _Writer.WriteEndElement(); // !PayeePartyCreditorFinancialAccount
 
                     if (!String.IsNullOrWhiteSpace(account.BIC))

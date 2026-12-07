@@ -27,6 +27,8 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   the invoice line's own ID. Package units are written as UNCL 7065 codes (`CT`, not `XCT`).
 - ZUGFeRD 1.0 reader: allowance basis amount and percentage stay `null` when absent (were `0`), a line allowance
   without basis amount takes the currency of its actual amount (was the enum default `AED`).
+- CII (ZUGFeRD 2.x, not EXTENDED): for credit transfers (payment means 30, 58) a creditor account with both IBAN
+  and `BankAccount.ID` is written with the IBAN only (CII-SR-470, ZUGFeRD 2.5); the ID was written as well.
 
 ### Code lists
 
