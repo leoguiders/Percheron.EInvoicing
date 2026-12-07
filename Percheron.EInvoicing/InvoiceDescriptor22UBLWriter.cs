@@ -530,6 +530,19 @@ namespace Percheron.EInvoicing
                 _Writer.WriteEndElement(); // !PaymentTerms
             }
 
+            // BG-DEX-09 third party payments (XRechnung extension); UBL CreditNote has no PrepaidPayment
+            if (isInvoice)
+            {
+                foreach (ThirdPartyPayment payment in this._Descriptor.ThirdPartyPayments ?? new List<ThirdPartyPayment>())
+                {
+                    _Writer.WriteStartElement("cac", "PrepaidPayment");
+                    _Writer.WriteOptionalElementString("cbc", "ID", payment.TypeCode); // BT-DEX-001
+                    _writeOptionalAmount(_Writer, "cbc", "PaidAmount", payment.Amount, forceCurrency: true); // BT-DEX-002
+                    _Writer.WriteOptionalElementString("cbc", "InstructionID", payment.Description); // BT-DEX-003
+                    _Writer.WriteEndElement(); // !PrepaidPayment
+                }
+            }
+
             #region AllowanceCharge
             foreach (TradeAllowance allowance in descriptor.GetTradeAllowances())
             {

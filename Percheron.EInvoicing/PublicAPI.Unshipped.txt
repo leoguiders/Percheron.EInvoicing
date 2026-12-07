@@ -3191,3 +3191,13 @@ Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.set -> void
 Percheron.EInvoicing.TradeProductInstance.TradeProductInstance() -> void
 Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.get -> string
 Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.set -> void
+Percheron.EInvoicing.InvoiceDescriptor.AddThirdPartyPayment(string typeCode, decimal amount, string description) -> void
+Percheron.EInvoicing.InvoiceDescriptor.ThirdPartyPayments.get -> System.Collections.Generic.List<Percheron.EInvoicing.ThirdPartyPayment>
+Percheron.EInvoicing.ThirdPartyPayment
+Percheron.EInvoicing.ThirdPartyPayment.Amount.get -> decimal
+Percheron.EInvoicing.ThirdPartyPayment.Amount.set -> void
+Percheron.EInvoicing.ThirdPartyPayment.Description.get -> string
+Percheron.EInvoicing.ThirdPartyPayment.Description.set -> void
+Percheron.EInvoicing.ThirdPartyPayment.ThirdPartyPayment() -> void
+Percheron.EInvoicing.ThirdPartyPayment.TypeCode.get -> string
+Percheron.EInvoicing.ThirdPartyPayment.TypeCode.set -> void

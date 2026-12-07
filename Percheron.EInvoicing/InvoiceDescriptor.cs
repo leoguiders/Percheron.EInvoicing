@@ -69,6 +69,11 @@ namespace Percheron.EInvoicing
         public List<AdditionalReferencedDocument> AdditionalReferencedDocuments { get; internal set; } = new List<AdditionalReferencedDocument>();
 
         /// <summary>
+        /// Third party payments (XRechnung extension, BG-DEX-09), UBL invoices only
+        /// </summary>
+        public List<ThirdPartyPayment> ThirdPartyPayments { get; internal set; } = new List<ThirdPartyPayment>();
+
+        /// <summary>
         /// Detailed information about the corresponding despatch advice
         /// </summary>
         public DespatchAdviceReferencedDocument DespatchAdviceReferencedDocument { get; internal set; } = null;
@@ -1012,6 +1017,19 @@ namespace Percheron.EInvoicing
                 ElectronicAddressSchemeID = electronicAddressSchemeID
             };
         } // !SetShipToElectronicAddress()
+
+
+        /// <summary>
+        /// Adds a third party payment (XRechnung extension, BG-DEX-09). It is written to UBL invoices only and requires
+        /// the XRechnung extension specification identifier; the amount due (BT-115) includes it (BR-DEX-09).
+        /// </summary>
+        /// <param name="typeCode">Third party payment type, BT-DEX-001</param>
+        /// <param name="amount">Amount in invoice currency, BT-DEX-002</param>
+        /// <param name="description">Description, BT-DEX-003</param>
+        public void AddThirdPartyPayment(string typeCode, decimal amount, string description)
+        {
+            this.ThirdPartyPayments.Add(new ThirdPartyPayment() { TypeCode = typeCode, Amount = amount, Description = description });
+        } // !AddThirdPartyPayment()
 
 
         /// <summary>
