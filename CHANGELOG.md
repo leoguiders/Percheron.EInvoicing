@@ -27,6 +27,8 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   the invoice line's own ID. Package units are written as UNCL 7065 codes (`CT`, not `XCT`).
 - ZUGFeRD 1.0 reader: allowance basis amount and percentage stay `null` when absent (were `0`), a line allowance
   without basis amount takes the currency of its actual amount (was the enum default `AED`).
+- XRechnung CVD: the CVD specification identifier (BT-24) is kept on write; CVD invoices were written as standard
+  XRechnung, so validators no longer applied the CVD rules.
 - CII: the payer account (`PayerPartyDebtorFinancialAccount`) no longer gets `ProprietaryID` (not in any schema) and
   gets `AccountName` only in EXTENDED (new in ZUGFeRD 2.5); both made COMFORT/BASIC invoices with a named or
   ID-carrying debtor account schema-invalid.
@@ -52,6 +54,7 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   from the genericode files published by the European Commission: `CurrencyCodes.XCG` added, `ANG` and `BGN` marked
   `[Obsolete]`; `GlobalIDSchemeIdentifiers` +4 (0245 to 0248, `Icd0247` for the code without a name),
   `ElectronicAddressSchemeIdentifiers` +4 (0242, 0245, 0246, 0248).
+- `DesignatedProductClassificationClassCodes.CVD`: vehicle category scheme of XRechnung CVD (not part of UNTDID 7143).
 - `TaxTypes.SIT` is not a UNTDID 5153 code (misspelling of `STT`, state/provincial sales tax). `TaxTypes.STT` was
   added, `SIT` is marked `[Obsolete]`.
 

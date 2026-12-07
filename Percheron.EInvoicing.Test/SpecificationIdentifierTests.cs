@@ -19,7 +19,7 @@ using System.Xml.Linq;
 namespace Percheron.EInvoicing.Test
 {
     /// <summary>
-    /// Specification identifier (BT-24): XRechnung 3.0 extension is kept, CVD is recognised.
+    /// Specification identifier (BT-24): XRechnung 3.0 extension and CVD are kept.
     /// See docs/validation/baseline.md, finding 8.
     /// </summary>
     [TestClass]
@@ -52,7 +52,7 @@ namespace Percheron.EInvoicing.Test
 
 
         [TestMethod]
-        public void CiiCvdInvoiceCanBeLoadedAndIsWrittenAsStandardXRechnung()
+        public void CiiCvdInvoiceKeepsItsIdentifier()
         {
             string standardXml = _Save(new InvoiceProvider().CreateInvoice(), Profile.XRechnung, ZUGFeRDFormats.CII);
             string cvdXml = standardXml.Replace($">{Standard}<", $">{Cvd}<");
@@ -62,9 +62,9 @@ namespace Percheron.EInvoicing.Test
             Assert.AreEqual(Profile.XRechnung, loaded.Profile);
             Assert.AreEqual(Cvd, loaded.SpecificationIdentifier);
 
-            // CVD data is not modelled, so the invoice is written as standard XRechnung
-            Assert.AreEqual(Standard, _WrittenIdentifier(_Save(loaded, Profile.XRechnung, ZUGFeRDFormats.CII), ZUGFeRDFormats.CII));
-        } // !CiiCvdInvoiceCanBeLoadedAndIsWrittenAsStandardXRechnung()
+            // CVD uses existing elements (BT-12, BT-17, BT-158 with scheme CVD, BT-160/161), so the identifier is kept
+            Assert.AreEqual(Cvd, _WrittenIdentifier(_Save(loaded, Profile.XRechnung, ZUGFeRDFormats.CII), ZUGFeRDFormats.CII));
+        } // !CiiCvdInvoiceKeepsItsIdentifier()
 
 
         [TestMethod]

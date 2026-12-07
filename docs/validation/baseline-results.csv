@@ -422,8 +422,8 @@ roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.05_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,0
 roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cius/01.06_minimal_test_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,0
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,,2
-roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,,3
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_ubl.xml,Version23,XRechnung,UBL,kosit,valid,BR-CL-13,0
+roundtrip,xrechnung-testsuite,xrechnung-testsuite/src/test/technical-cases/cvd/02.01a-cvd_INVOICE_uncefact.xml,Version23,XRechnung,CII,kosit,valid,BR-CL-13,1
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml,Version23,Minimum,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml,Version23,Minimum,CII,mustang,valid,,0
 roundtrip,zugferd-2.3.3,documentation/zugferd233de/Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml,Version23,BasicWL,CII,mustang,valid,,0

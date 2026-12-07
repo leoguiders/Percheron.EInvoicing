@@ -329,9 +329,11 @@ namespace Percheron.EInvoicing
         /// Specification identifier (BT-24) as read from the document (CII GuidelineSpecifiedDocumentContextParameter/ID,
         /// UBL CustomizationID). It distinguishes variants of a profile, e.g. XRechnung 3.0 standard, extension and CVD.
         ///
-        /// When saving with <see cref="Profile.XRechnung"/>, the XRechnung 3.0 extension identifier set here is written
-        /// instead of the default; any other value is ignored and the default identifier of the profile is written.
-        /// XRechnung CVD is recognised when reading but written as standard XRechnung (CVD data is not modelled yet).
+        /// When saving with <see cref="Profile.XRechnung"/>, the XRechnung 3.0 extension or CVD identifier set here is
+        /// written instead of the default; any other value is ignored and the default identifier of the profile is written.
+        /// A CVD invoice (Clean Vehicles Directive) needs the contract reference (BT-12), the tender or lot reference
+        /// (BT-17) and at least one line with the vehicle category as item classification with scheme
+        /// <see cref="DesignatedProductClassificationClassCodes.CVD"/> and the item attribute "cva" (BR-DE-CVD-01 to -05).
         /// </summary>
         public string SpecificationIdentifier { get; set; }
 

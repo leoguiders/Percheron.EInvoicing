@@ -252,7 +252,16 @@
       "summary": [
         "Item classification identifier scheme (BT-158-1): UNTDID 7143."
       ],
-      "member": "Item.gc"
+      "member": "Item.gc",
+      "extraMembers": [
+        "CVD"
+      ],
+      "extraMemberDocs": {
+        "CVD": [
+          "Vehicle category of the Clean Vehicles Directive (XRechnung CVD, BR-DE-CVD-04).",
+          "Not part of UNTDID 7143: the classification code (BT-158) carries the vehicle category, e.g. M1, M2, N3."
+        ]
+      }
     },
     {
       "name": "LineStatusCodes",

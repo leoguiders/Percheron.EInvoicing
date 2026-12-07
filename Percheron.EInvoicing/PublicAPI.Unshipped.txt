@@ -3220,3 +3220,4 @@ Percheron.EInvoicing.InvoiceDescriptor.AddFinancialAdjustment(string reason, dec
 Percheron.EInvoicing.InvoiceDescriptor.FinancialAdjustments.get -> System.Collections.Generic.List<Percheron.EInvoicing.FinancialAdjustment>
 Percheron.EInvoicing.TradeLineItem.Manufacturer.get -> Percheron.EInvoicing.Party
 Percheron.EInvoicing.TradeLineItem.Manufacturer.set -> void
+Percheron.EInvoicing.DesignatedProductClassificationClassCodes.CVD = 185 -> Percheron.EInvoicing.DesignatedProductClassificationClassCodes

@@ -376,6 +376,13 @@ namespace Percheron.EInvoicing
         CV = 56,
 
         /// <summary>
+        /// Vehicle category of the Clean Vehicles Directive (XRechnung CVD, BR-DE-CVD-04).
+        /// Not part of UNTDID 7143: the classification code (BT-158) carries the vehicle category, e.g. M1, M2, N3.
+        /// </summary>
+        [EnumStringValue("CVD")]
+        CVD = 185,
+
+        /// <summary>
         /// Drawing revision number
         /// </summary>
         [EnumStringValue("DR")]
