@@ -1,13 +1,31 @@
+Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.get -> string
+Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.set -> void
 Percheron.EInvoicing.CurrencyCodes.CNH = 178 -> Percheron.EInvoicing.CurrencyCodes
+Percheron.EInvoicing.CurrencyCodes.XCG = 179 -> Percheron.EInvoicing.CurrencyCodes
+Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers.GermanElectronicBusinessAddress = 100 -> Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers
+Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers.OmanValueAddedTaxIdentificationNumberVatin = 101 -> Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers
+Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers.OpenpeppolServiceProviderIdentificationSchemeSpis = 98 -> Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers
+Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers.TaxIdentificationNumberDiSlovakia = 99 -> Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers
 Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers.TaxIdentificationTaxIdNigeria = 97 -> Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers
 Percheron.EInvoicing.FinancialCard.NetworkId.get -> string
 Percheron.EInvoicing.FinancialCard.NetworkId.set -> void
+Percheron.EInvoicing.GlobalIDSchemeIdentifiers.GermanElectronicBusinessAddress = 240 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
 Percheron.EInvoicing.GlobalIDSchemeIdentifiers.Icd0241 = 235 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
 Percheron.EInvoicing.GlobalIDSchemeIdentifiers.Icd0243 = 237 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
+Percheron.EInvoicing.GlobalIDSchemeIdentifiers.Icd0247 = 241 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
+Percheron.EInvoicing.GlobalIDSchemeIdentifiers.OmanValueAddedTaxIdentificationNumberVatin = 242 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
 Percheron.EInvoicing.GlobalIDSchemeIdentifiers.OpenpeppolServiceProviderIdentificationSchemeSpis = 236 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
+Percheron.EInvoicing.GlobalIDSchemeIdentifiers.TaxIdentificationNumberDiSlovakia = 239 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
 Percheron.EInvoicing.GlobalIDSchemeIdentifiers.TaxIdentificationTaxIdNigeria = 238 -> Percheron.EInvoicing.GlobalIDSchemeIdentifiers
+Percheron.EInvoicing.InvoiceDescriptor.AddThirdPartyPayment(string typeCode, decimal amount, string description) -> void
+Percheron.EInvoicing.InvoiceDescriptor.SetShipToElectronicAddress(string address, Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers electronicAddressSchemeID) -> void
+Percheron.EInvoicing.InvoiceDescriptor.ShipToElectronicAddress.get -> Percheron.EInvoicing.ElectronicAddress
+Percheron.EInvoicing.InvoiceDescriptor.ShipToElectronicAddress.set -> void
 Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.get -> string
 Percheron.EInvoicing.InvoiceDescriptor.SpecificationIdentifier.set -> void
+Percheron.EInvoicing.InvoiceDescriptor.TaxApplicableTradeCurrencyExchange.get -> Percheron.EInvoicing.TradeCurrencyExchange
+Percheron.EInvoicing.InvoiceDescriptor.TaxApplicableTradeCurrencyExchange.set -> void
+Percheron.EInvoicing.InvoiceDescriptor.ThirdPartyPayments.get -> System.Collections.Generic.List<Percheron.EInvoicing.ThirdPartyPayment>
 Percheron.EInvoicing.InvoiceFormatOptions.SkipValidation.get -> bool
 Percheron.EInvoicing.InvoiceOptionsBuilder.SkipValidation() -> Percheron.EInvoicing.InvoiceOptionsBuilder
 Percheron.EInvoicing.InvoiceType.CustomsInvoice = 61 -> Percheron.EInvoicing.InvoiceType
@@ -2012,6 +2030,10 @@ Percheron.EInvoicing.QuantityCodes.YDK = 2158 -> Percheron.EInvoicing.QuantityCo
 Percheron.EInvoicing.QuantityCodes.YDQ = 2159 -> Percheron.EInvoicing.QuantityCodes
 Percheron.EInvoicing.QuantityCodes.YRD = 2160 -> Percheron.EInvoicing.QuantityCodes
 Percheron.EInvoicing.QuantityCodes.Z11 = 2161 -> Percheron.EInvoicing.QuantityCodes
+Percheron.EInvoicing.QuotationReferencedDocument
+Percheron.EInvoicing.QuotationReferencedDocument.LineID.get -> string
+Percheron.EInvoicing.QuotationReferencedDocument.LineID.set -> void
+Percheron.EInvoicing.QuotationReferencedDocument.QuotationReferencedDocument() -> void
 Percheron.EInvoicing.ReferenceTypeCodes.AAC = 38 -> Percheron.EInvoicing.ReferenceTypeCodes
 Percheron.EInvoicing.ReferenceTypeCodes.AAD = 39 -> Percheron.EInvoicing.ReferenceTypeCodes
 Percheron.EInvoicing.ReferenceTypeCodes.AAE = 40 -> Percheron.EInvoicing.ReferenceTypeCodes
@@ -3168,15 +3190,14 @@ Percheron.EInvoicing.SubjectCodes.TRA = 399 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.SubjectCodes.TRR = 400 -> Percheron.EInvoicing.SubjectCodes
 Percheron.EInvoicing.TaxExemptionReasonCodes.VATEX_EU_135_1 = 87 -> Percheron.EInvoicing.TaxExemptionReasonCodes
 Percheron.EInvoicing.TaxTypes.STT = 54 -> Percheron.EInvoicing.TaxTypes
-Percheron.EInvoicing.InvoiceDescriptor.SetShipToElectronicAddress(string address, Percheron.EInvoicing.ElectronicAddressSchemeIdentifiers electronicAddressSchemeID) -> void
-Percheron.EInvoicing.InvoiceDescriptor.ShipToElectronicAddress.get -> Percheron.EInvoicing.ElectronicAddress
-Percheron.EInvoicing.InvoiceDescriptor.ShipToElectronicAddress.set -> void
-Percheron.EInvoicing.InvoiceDescriptor.TaxApplicableTradeCurrencyExchange.get -> Percheron.EInvoicing.TradeCurrencyExchange
-Percheron.EInvoicing.InvoiceDescriptor.TaxApplicableTradeCurrencyExchange.set -> void
-Percheron.EInvoicing.QuotationReferencedDocument
-Percheron.EInvoicing.QuotationReferencedDocument.LineID.get -> string
-Percheron.EInvoicing.QuotationReferencedDocument.LineID.set -> void
-Percheron.EInvoicing.QuotationReferencedDocument.QuotationReferencedDocument() -> void
+Percheron.EInvoicing.ThirdPartyPayment
+Percheron.EInvoicing.ThirdPartyPayment.Amount.get -> decimal
+Percheron.EInvoicing.ThirdPartyPayment.Amount.set -> void
+Percheron.EInvoicing.ThirdPartyPayment.Description.get -> string
+Percheron.EInvoicing.ThirdPartyPayment.Description.set -> void
+Percheron.EInvoicing.ThirdPartyPayment.ThirdPartyPayment() -> void
+Percheron.EInvoicing.ThirdPartyPayment.TypeCode.get -> string
+Percheron.EInvoicing.ThirdPartyPayment.TypeCode.set -> void
 Percheron.EInvoicing.TradeLineItem.AddIndividualTradeProductInstance(string supplierAssignedSerialId, string batchId = null) -> Percheron.EInvoicing.TradeLineItem
 Percheron.EInvoicing.TradeLineItem.IndividualTradeProductInstances.get -> System.Collections.Generic.List<Percheron.EInvoicing.TradeProductInstance>
 Percheron.EInvoicing.TradeLineItem.IndividualTradeProductInstances.set -> void
@@ -3189,15 +3210,3 @@ Percheron.EInvoicing.TradeProductInstance.BatchID.set -> void
 Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.get -> string
 Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.set -> void
 Percheron.EInvoicing.TradeProductInstance.TradeProductInstance() -> void
-Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.get -> string
-Percheron.EInvoicing.ApplicableProductCharacteristic.TypeCode.set -> void
-Percheron.EInvoicing.InvoiceDescriptor.AddThirdPartyPayment(string typeCode, decimal amount, string description) -> void
-Percheron.EInvoicing.InvoiceDescriptor.ThirdPartyPayments.get -> System.Collections.Generic.List<Percheron.EInvoicing.ThirdPartyPayment>
-Percheron.EInvoicing.ThirdPartyPayment
-Percheron.EInvoicing.ThirdPartyPayment.Amount.get -> decimal
-Percheron.EInvoicing.ThirdPartyPayment.Amount.set -> void
-Percheron.EInvoicing.ThirdPartyPayment.Description.get -> string
-Percheron.EInvoicing.ThirdPartyPayment.Description.set -> void
-Percheron.EInvoicing.ThirdPartyPayment.ThirdPartyPayment() -> void
-Percheron.EInvoicing.ThirdPartyPayment.TypeCode.get -> string
-Percheron.EInvoicing.ThirdPartyPayment.TypeCode.set -> void

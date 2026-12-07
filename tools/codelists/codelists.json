@@ -1,9 +1,10 @@
 {
   "sources": {
     "en16931": {
-      "path": "documentation/zugferd240en/Documentation/2_EN16931 code lists values v16 - used from 2025-11-15.xlsx",
-      "sha256": "727bf8607044f4cedeed774b7d653ff49bca3469bd29b981b1f5acfe8876252e",
-      "title": "EN16931 code lists values v16 (used from 2025-11-15)",
+      "kind": "genericode-zip",
+      "path": "documentation/en16931-codelists/digital-genericodes-2026-05-15.zip",
+      "sha256": "b10ac254517f3173311498e200829483cdca3c11f4d8046820c72e53ced0c926",
+      "title": "EN16931 code lists values v17b (used from 2026-05-15), genericode",
       "url": "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Registry+of+supporting+artefacts+to+implement+EN16931"
     },
     "facturx": {
@@ -38,10 +39,8 @@
       "name": "QuantityCodes",
       "file": "Percheron.EInvoicing/QuantityCodes.cs",
       "source": "en16931",
-      "sheet": "Unit",
       "codeColumn": "Code",
       "nameColumn": "Name",
-      "groupColumn": "Source",
       "summary": [
         "Unit of measure codes (BT-130, BT-150): UN/ECE Recommendation 20 and Recommendation 21.",
         "Rec 21 codes (packaging) start with X and have three characters."
@@ -71,83 +70,97 @@
         "XPX": [
           "PX"
         ]
-      }
+      },
+      "member": "Unit.gc",
+      "groupRules": [
+        [
+          "X[0-9A-Z]{2}",
+          "rec21"
+        ],
+        [
+          ".+",
+          "rec20"
+        ]
+      ]
     },
     {
       "name": "CountryCodes",
       "file": "Percheron.EInvoicing/CountryCodes.cs",
       "source": "en16931",
-      "sheet": "Country",
-      "codeColumn": "Alpha-2 code",
-      "nameColumn": "English short name",
+      "codeColumn": "Code",
+      "nameColumn": "Name",
       "summary": [
         "Country codes (BT-40, BT-55, BT-69, BT-80, BT-159): ISO 3166-1 alpha-2, extended by the EN 16931 code list (e.g. 1A for Kosovo)."
-      ]
+      ],
+      "member": "Country.gc"
     },
     {
       "name": "CurrencyCodes",
       "file": "Percheron.EInvoicing/CurrencyCodes.cs",
       "source": "en16931",
-      "sheet": "Currency",
-      "codeColumn": "Alphabetic Code",
-      "nameColumn": "Currency",
+      "codeColumn": "Code",
+      "nameColumn": "Name",
       "summary": [
         "Currency codes (BT-5, BT-6): ISO 4217 alphabetic codes."
-      ]
+      ],
+      "member": "Currency.gc"
     },
     {
       "name": "TaxExemptionReasonCodes",
       "file": "Percheron.EInvoicing/TaxExemptionReasonCodes.cs",
       "source": "en16931",
-      "sheet": "VATEX",
-      "codeColumn": "CODE",
-      "nameColumn": "Code name (english)",
+      "codeColumn": "Code",
+      "nameColumn": "Name",
       "remarkColumns": [
         "Remark"
       ],
       "summary": [
         "VAT exemption reason codes (BT-121): CEF VATEX code list."
-      ]
+      ],
+      "member": "VATEX.gc",
+      "remarkLabels": {
+        "Remark": "Remark"
+      }
     },
     {
       "name": "ElectronicAddressSchemeIdentifiers",
       "file": "Percheron.EInvoicing/ElectronicAddressSchemeIdentifiers.cs",
       "source": "en16931",
-      "sheet": "EAS",
-      "codeColumn": "AES",
-      "nameColumn": "Scheme name",
+      "codeColumn": "Code",
+      "nameColumn": "Name",
       "naming": "pascalName",
       "sort": "numeric",
       "summary": [
         "Electronic address scheme identifiers (BT-34-1, BT-49-1): CEF EAS code list."
-      ]
+      ],
+      "member": "EAS.gc"
     },
     {
       "name": "GlobalIDSchemeIdentifiers",
       "file": "Percheron.EInvoicing/GlobalIDSchemeIdentifiers.cs",
       "source": "en16931",
-      "sheet": "ICD",
       "codeColumn": "Code",
-      "nameColumn": "Identifier scheme name",
+      "nameColumn": "Name",
       "naming": "pascalName",
       "sort": "numeric",
       "memberNames": {
         "0241": "Icd0241",
-        "0243": "Icd0243"
+        "0243": "Icd0243",
+        "0247": "Icd0247"
       },
       "summary": [
         "Identifier scheme codes (e.g. BT-29-1, BT-46-1, BT-157-1): ISO/IEC 6523 ICD code list."
-      ]
+      ],
+      "member": "ICD.gc"
     },
     {
       "name": "PaymentMeansTypeCodes",
       "file": "Percheron.EInvoicing/PaymentMeansTypeCodes.cs",
       "source": "en16931",
-      "sheet": "Payment",
       "codeColumn": "Code",
-      "nameColumn": "Code name",
+      "nameColumn": "Name",
       "remarkColumns": [
-        "Usage in EN16931"
+        "Remark"
       ],
       "naming": "pascalName",
       "sort": "numeric",
@@ -156,83 +169,90 @@
       ],
       "summaryXml": [
         "Most frequently used: <see cref=\"CreditTransferNonSEPA\"/> (30), <see cref=\"SEPACreditTransfer\"/> (58), <see cref=\"SEPADirectDebit\"/> (59)."
-      ]
+      ],
+      "member": "Payment.gc",
+      "remarkLabels": {
+        "Remark": "Usage in EN16931"
+      }
     },
     {
       "name": "AllowanceReasonCodes",
       "file": "Percheron.EInvoicing/AllowanceReasonCodes.cs",
       "source": "en16931",
-      "sheet": "Allowance",
       "codeColumn": "Code",
-      "nameColumn": "Description",
+      "nameColumn": "Name",
       "naming": "pascalName",
       "sort": "numeric",
       "obsoleteMissing": false,
       "summary": [
         "Allowance reason codes (BT-98, BT-140): the EN 16931 subset of UNTDID 5189."
-      ]
+      ],
+      "member": "Allowance.gc"
     },
     {
       "name": "ChargeReasonCodes",
       "file": "Percheron.EInvoicing/ChargeReasonCodes.cs",
       "source": "en16931",
-      "sheet": "Charge",
       "codeColumn": "Code",
-      "nameColumn": "Code name",
+      "nameColumn": "Name",
       "naming": "pascalName",
       "summary": [
         "Charge reason codes (BT-105, BT-145): UNTDID 7161."
-      ]
+      ],
+      "member": "Charge.gc"
     },
     {
       "name": "SubjectCodes",
       "file": "Percheron.EInvoicing/SubjectCodes.cs",
       "source": "en16931",
-      "sheet": "Text",
       "codeColumn": "Code",
-      "nameColumn": "Code name",
+      "nameColumn": "Name",
       "summary": [
         "Text subject qualifiers (BT-21): UNTDID 4451."
-      ]
+      ],
+      "member": "Text.gc"
     },
     {
       "name": "ReferenceTypeCodes",
       "file": "Percheron.EInvoicing/ReferenceTypeCodes.cs",
       "source": "en16931",
-      "sheet": "1153",
-      "codeColumn": "Code Values",
+      "codeColumn": "Code",
       "nameColumn": "Name",
       "summary": [
         "Reference code qualifiers (e.g. BT-18-1, BT-128-1): UNTDID 1153."
-      ]
+      ],
+      "member": "1153.gc"
     },
     {
       "name": "InvoiceType",
       "file": "Percheron.EInvoicing/InvoiceType.cs",
       "source": "en16931",
-      "sheet": "1001",
       "codeColumn": "Code",
       "nameColumn": "Name",
       "remarkColumns": [
-        "EN16931 interpretation"
+        "Remark"
       ],
       "naming": "pascalName",
       "sort": "numeric",
       "obsoleteMissing": false,
       "summary": [
         "Document type codes (BT-3): the EN 16931 subset of UNTDID 1001."
-      ]
+      ],
+      "member": "1001.gc",
+      "remarkLabels": {
+        "Remark": "EN16931 interpretation"
+      }
     },
     {
       "name": "DesignatedProductClassificationClassCodes",
       "file": "Percheron.EInvoicing/DesignatedProductClassificationClassCodes.cs",
       "source": "en16931",
-      "sheet": "Item",
       "codeColumn": "Code",
-      "nameColumn": "Code name",
+      "nameColumn": "Name",
       "summary": [
         "Item classification identifier scheme (BT-158-1): UNTDID 7143."
-      ]
+      ],
+      "member": "Item.gc"
     },
     {
       "name": "LineStatusCodes",

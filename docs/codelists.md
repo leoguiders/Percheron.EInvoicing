@@ -25,11 +25,18 @@ To update a list: put the new official file into `documentation/`, change `path`
 `codelists.json`, run the generator, build (the PublicAPI analyzers check the new members), run the tests and
 the validation baseline.
 
+The EN 16931 lists come from the genericode zip (`digital-genericodes-<date>.zip`) of the European Commission's
+registry of supporting artefacts; it is committed unchanged (CC BY 4.0, see `NOTICE.txt`). Each enum names its file
+in the zip (`member`, e.g. `Unit.gc`); columns are `Code`, `Name` and `Remark` (`remarkLabels` keeps the former
+documentation label). `QuantityCodes` derives Rec 20/Rec 21 from the code (`groupRules`), since the genericode file
+has no source column. Use the version that the supported ZUGFeRD/Factur-X release is based on (currently v17b for
+ZUGFeRD 2.5.2); a newer EU version can make codes `[Obsolete]` that the current FeRD rules still accept.
+
 Sources (all already in `documentation/`):
 
 | Source | Enums |
 |---|---|
-| EN 16931 code lists v16 (xlsx) | `QuantityCodes`, `CountryCodes`, `CurrencyCodes`, `TaxExemptionReasonCodes`, `ElectronicAddressSchemeIdentifiers`, `GlobalIDSchemeIdentifiers`, `PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes`, `ReferenceTypeCodes`, `InvoiceType`, `DesignatedProductClassificationClassCodes` |
+| EN 16931 code lists v17b (genericode zip of the European Commission, `documentation/en16931-codelists`) | `QuantityCodes`, `CountryCodes`, `CurrencyCodes`, `TaxExemptionReasonCodes`, `ElectronicAddressSchemeIdentifiers`, `GlobalIDSchemeIdentifiers`, `PaymentMeansTypeCodes`, `AllowanceReasonCodes`, `ChargeReasonCodes`, `SubjectCodes`, `ReferenceTypeCodes`, `InvoiceType`, `DesignatedProductClassificationClassCodes` |
 | Factur-X 1.08 workbook, sheet "Codelists for XML" (EXTENDED lists) | `LineStatusCodes`, `TransportModeCodes`, `TradeDeliveryTermCodes` |
 | UN/CEFACT code list schemas (Order-X 1.0, xsd) | `TaxCategoryCodes` (UNTDID 5305), `TaxTypes` (UNTDID 5153), `AccountingAccountTypeCodes` (EDIFICAS-EU) |
 

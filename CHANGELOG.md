@@ -42,6 +42,10 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
   enums now carries the official code names instead of the former hand-written texts.
 - Further generated: `DesignatedProductClassificationClassCodes`, `LineStatusCodes` (+8), `TransportModeCodes`,
   `TradeDeliveryTermCodes`, `TaxCategoryCodes`, `TaxTypes`, `AccountingAccountTypeCodes`.
+- Code lists updated to EN16931 code lists v17b (used from 2026-05-15, as in ZUGFeRD 2.5.2 / Factur-X 1.09.2), now read
+  from the genericode files published by the European Commission: `CurrencyCodes.XCG` added, `ANG` and `BGN` marked
+  `[Obsolete]`; `GlobalIDSchemeIdentifiers` +4 (0245 to 0248, `Icd0247` for the code without a name),
+  `ElectronicAddressSchemeIdentifiers` +4 (0242, 0245, 0246, 0248).
 - `TaxTypes.SIT` is not a UNTDID 5153 code (misspelling of `STT`, state/provincial sales tax). `TaxTypes.STT` was
   added, `SIT` is marked `[Obsolete]`.
 
