@@ -23,8 +23,9 @@ Generated with `tools/specdiff/specdiff.py`, full output in [specdiff-2.4-2.5.2.
 
 - MINIMUM no longer checks the VAT category rules BR-IC-* / BR-O-* and the PersonName/DepartmentName rule.
 - BASIC WL to EXTENDED: new CII syntax rules CII-SR-467 to CII-SR-476 (one payment means type code/text across all
-  payment means, payment reference at most once, VAT category code on every allowance/charge, one ActualAmount,
-  at most one line reference document with type 130, one name/attachment per document with type 916);
+  payment means, payment reference at most once, IBAN or proprietary ID for credit transfers (not in EXTENDED),
+  at most one tax category, rate and ActualAmount per allowance/charge; EN16931 warnings: at most one line
+  reference document with type 130, at most one name/attachment over all documents with type 916);
   BR-CO-25 and BR-CO-27 and BR-FX-EN-04 removed; several rules made stricter (e.g. BR-18 now requires a non-empty name).
 - EXTENDED: the VAT breakdown and total rules are replaced by BR-FXEXT-* variants that only sum lines with BT-X-8
   `DETAIL` (or no subtype), BR-FXEXT-12 for GROUP lines, BR-FXEXT-CO-16 includes amounts collected on behalf of
@@ -49,5 +50,8 @@ the ZF 2.5 rules. None of the samples uses the new EXTENDED elements.
 2. EXTENDED model: financial adjustments, manufacturer party, payer bank BIC and account name (reader + writer +
    profile gate + test).
 3. Optional line amounts and taxes for GROUP/INFORMATION lines (reader/writer, BR-FXEXT-*).
-4. Writer checks for CII-SR-467 to CII-SR-476.
-5. Data that is silently lost on a roundtrip although the result still validates (see the validation baseline).
+4. Writer checks for CII-SR-467 to CII-SR-476. Done: the CII writer already met all rules except CII-SR-470; for
+   credit transfers (30, 58) outside EXTENDED it now writes the proprietary ID only when there is no IBAN.
+   CII-SR-474 is met (one line object identifier outside EXTENDED). CII-SR-475/476 are warnings counting over all
+   supporting documents; the writer keeps several named documents and attachments.
+5. Data that is silently lost on a roundtrip although the result still validates. Done for findings 20 to 26 (see the validation baseline).
