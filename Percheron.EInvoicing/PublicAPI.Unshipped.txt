@@ -3210,3 +3210,13 @@ Percheron.EInvoicing.TradeProductInstance.BatchID.set -> void
 Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.get -> string
 Percheron.EInvoicing.TradeProductInstance.SupplierAssignedSerialID.set -> void
 Percheron.EInvoicing.TradeProductInstance.TradeProductInstance() -> void
+Percheron.EInvoicing.FinancialAdjustment
+Percheron.EInvoicing.FinancialAdjustment.ActualAmount.get -> decimal
+Percheron.EInvoicing.FinancialAdjustment.ActualAmount.set -> void
+Percheron.EInvoicing.FinancialAdjustment.FinancialAdjustment() -> void
+Percheron.EInvoicing.FinancialAdjustment.Reason.get -> string
+Percheron.EInvoicing.FinancialAdjustment.Reason.set -> void
+Percheron.EInvoicing.InvoiceDescriptor.AddFinancialAdjustment(string reason, decimal actualAmount) -> void
+Percheron.EInvoicing.InvoiceDescriptor.FinancialAdjustments.get -> System.Collections.Generic.List<Percheron.EInvoicing.FinancialAdjustment>
+Percheron.EInvoicing.TradeLineItem.Manufacturer.get -> Percheron.EInvoicing.Party
+Percheron.EInvoicing.TradeLineItem.Manufacturer.set -> void

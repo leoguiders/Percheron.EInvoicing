@@ -289,6 +289,11 @@ namespace Percheron.EInvoicing
         public List<TradeProductInstance> IndividualTradeProductInstances { get; set; } = new List<TradeProductInstance>();
 
         /// <summary>
+        /// Manufacturer of the product (EXTENDED, ZUGFeRD 2.5 / Factur-X 1.09)
+        /// </summary>
+        public Party Manufacturer { get; set; }
+
+        /// <summary>
         /// Details of an additional document reference
         ///
         /// Marked as internal so it can be accessed by the readers and writers

@@ -298,6 +298,12 @@ namespace Percheron.EInvoicing
 
             retval.Payee = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty", nsmgr);
 
+            foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableHeaderTradeSettlement/ram:SpecifiedFinancialAdjustment", nsmgr)) // EXTENDED, ZUGFeRD 2.5
+            {
+                retval.AddFinancialAdjustment(XmlUtils.NodeAsString(node, "ram:Reason", nsmgr),
+                                              XmlUtils.NodeAsDecimal(node, "ram:ActualAmount", nsmgr, 0).Value);
+            }
+
             XmlNode exchangeNode = doc.SelectSingleNode("//ram:ApplicableHeaderTradeSettlement/ram:TaxApplicableTradeCurrencyExchange", nsmgr);
             if (exchangeNode != null)
             {
@@ -383,6 +389,8 @@ namespace Percheron.EInvoicing
                     IBAN = XmlUtils.NodeAsString(payerPartyDebtorFinancialAccountNode, ".//ram:IBANID", nsmgr),
                     Bankleitzahl = XmlUtils.NodeAsString(payerPartyDebtorFinancialAccountNode, ".//ram:GermanBankleitzahlID", nsmgr),
                     BankName = XmlUtils.NodeAsString(payerPartyDebtorFinancialAccountNode, ".//ram:Name", nsmgr),
+                    Name = XmlUtils.NodeAsString(payerPartyDebtorFinancialAccountNode, "ram:AccountName", nsmgr), // EXTENDED, ZUGFeRD 2.5
+                    BIC = XmlUtils.NodeAsString(specifiedTradeSettlementPaymentMeansNode, "ram:PayerSpecifiedDebtorFinancialInstitution/ram:BICID", nsmgr) // EXTENDED, ZUGFeRD 2.5
                 };
 
                 retval._AddDebitorFinancialAccount(account);
@@ -934,6 +942,8 @@ namespace Percheron.EInvoicing
             {
                 item.OriginTradeCountry = EnumExtensions.StringToNullableEnum<CountryCodes>(XmlUtils.NodeAsString(tradeLineItem, ".//ram:OriginTradeCountry//ram:ID", nsmgr));
             }
+
+            item.Manufacturer = _nodeAsParty(tradeLineItem, "./ram:SpecifiedTradeProduct/ram:ManufacturerTradeParty", nsmgr); // EXTENDED, ZUGFeRD 2.5
 
 
             return item;

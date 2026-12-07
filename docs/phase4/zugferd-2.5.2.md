@@ -48,7 +48,8 @@ the ZF 2.5 rules. None of the samples uses the new EXTENDED elements.
 1. Code lists v17b (`CurrencyCodes.XCG`, `ANG`/`BGN` obsolete, ICD/EAS). Done: the generator reads the genericode
    files of the European Commission (CC BY 4.0), committed in `documentation/en16931-codelists`.
 2. EXTENDED model: financial adjustments, manufacturer party, payer bank BIC and account name (reader + writer +
-   profile gate + test).
+   profile gate + test). Done (CII writer/reader). Found on the way: the payer account carried `ProprietaryID` (no
+   schema allows it) and `AccountName` from COMFORT up (only EXTENDED 2.5 allows it); both fixed.
 3. Optional line amounts and taxes for GROUP/INFORMATION lines (reader/writer, BR-FXEXT-*).
 4. Writer checks for CII-SR-467 to CII-SR-476. Done: the CII writer already met all rules except CII-SR-470; for
    credit transfers (30, 58) outside EXTENDED it now writes the proprietary ID only when there is no IBAN.
