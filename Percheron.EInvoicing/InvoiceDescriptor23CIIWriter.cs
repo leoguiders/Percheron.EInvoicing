@@ -604,29 +604,42 @@ namespace Percheron.EInvoicing
 
                 #region SpecifiedTradeSettlementLineMonetarySummation (Basic, Comfort, Extended)
                 //Detailinformationen zu Positionssummen
-                _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementLineMonetarySummationComment);
-                _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementLineMonetarySummation");
-                decimal lineTotalAmount = 0m;
-                if (tradeLineItem.LineTotalAmount.HasValue)
+                // ZUGFeRD 2.5 EXTENDED: GROUP and INFORMATION lines (BT-X-8) may come without a line net amount;
+                // then nothing is calculated, the amount stays absent
+                bool groupOrInformation = (descriptor.Profile == Profile.Extended)
+                                          && (tradeLineItem.AssociatedDocument?.LineStatusReasonCode == LineStatusReasonCodes.GROUP
+                                              || tradeLineItem.AssociatedDocument?.LineStatusReasonCode == LineStatusReasonCodes.INFORMATION);
+                bool writeLineTotal = tradeLineItem.LineTotalAmount.HasValue || !groupOrInformation;
+
+                if (writeLineTotal || tradeLineItem.TotalAllowanceChargeAmount.HasValue)
                 {
-                    lineTotalAmount = tradeLineItem.LineTotalAmount.Value;
-                }
-                else
-                {
-                    lineTotalAmount = tradeLineItem.NetUnitPrice * tradeLineItem.BilledQuantity;
-                    if (tradeLineItem.NetQuantity.HasValue && (tradeLineItem.NetQuantity.Value != 0))
+                    _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementLineMonetarySummationComment);
+                    _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementLineMonetarySummation");
+                    if (writeLineTotal)
                     {
-                        lineTotalAmount /= tradeLineItem.NetQuantity.Value;
+                        decimal lineTotalAmount = 0m;
+                        if (tradeLineItem.LineTotalAmount.HasValue)
+                        {
+                            lineTotalAmount = tradeLineItem.LineTotalAmount.Value;
+                        }
+                        else
+                        {
+                            lineTotalAmount = tradeLineItem.NetUnitPrice * tradeLineItem.BilledQuantity;
+                            if (tradeLineItem.NetQuantity.HasValue && (tradeLineItem.NetQuantity.Value != 0))
+                            {
+                                lineTotalAmount /= tradeLineItem.NetQuantity.Value;
+                            }
+                        }
+
+                        _Writer.WriteStartElement("ram", "LineTotalAmount", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
+                        _Writer.WriteValue(_formatDecimal(lineTotalAmount));
+                        _Writer.WriteEndElement(); // !ram:LineTotalAmount
                     }
+
+                    // Gesamtbetrag der Positionszu- und Abschläge; nur Extended, in EN 16931 nicht verwendet.
+                    _writeOptionalAmount(_Writer, "ram", "TotalAllowanceChargeAmount", tradeLineItem.TotalAllowanceChargeAmount, 2, false, Profile.Extended);
+                    _Writer.WriteEndElement(); // ram:SpecifiedTradeSettlementMonetarySummation
                 }
-
-                _Writer.WriteStartElement("ram", "LineTotalAmount", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                _Writer.WriteValue(_formatDecimal(lineTotalAmount));
-                _Writer.WriteEndElement(); // !ram:LineTotalAmount
-
-                // Gesamtbetrag der Positionszu- und Abschläge; nur Extended, in EN 16931 nicht verwendet.
-                _writeOptionalAmount(_Writer, "ram", "TotalAllowanceChargeAmount", tradeLineItem.TotalAllowanceChargeAmount, 2, false, Profile.Extended);
-                _Writer.WriteEndElement(); // ram:SpecifiedTradeSettlementMonetarySummation
                 #endregion                
 
                 #region AdditionalReferencedDocument

@@ -30,6 +30,9 @@ Bug fixes from the validation baseline are listed in `docs/validation/baseline.m
 - CII: the payer account (`PayerPartyDebtorFinancialAccount`) no longer gets `ProprietaryID` (not in any schema) and
   gets `AccountName` only in EXTENDED (new in ZUGFeRD 2.5); both made COMFORT/BASIC invoices with a named or
   ID-carrying debtor account schema-invalid.
+- CII EXTENDED: a GROUP or INFORMATION line (BT-X-8) without `LineTotalAmount` is written without line net amount
+  (ZUGFeRD 2.5); the writer used to calculate one from price and quantity. Set `LineTotalAmount` when the invoice
+  must also validate against ZUGFeRD 2.4 rules, which still require it.
 - CII (ZUGFeRD 2.x, not EXTENDED): for credit transfers (payment means 30, 58) a creditor account with both IBAN
   and `BankAccount.ID` is written with the IBAN only (CII-SR-470, ZUGFeRD 2.5); the ID was written as well.
 
