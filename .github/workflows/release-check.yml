@@ -1,0 +1,26 @@
+name: Release check
+
+# Weekly check for new KoSIT (validator, XRechnung configuration, test suite), Mustang, ZUGFeRD (FeRD)
+# and EN16931 code list releases. Opens one issue per new release; see tools/upstream/check_releases.py.
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check upstream releases
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Check releases
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: python3 tools/upstream/check_releases.py --repo-root .
